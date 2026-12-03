@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Phone, useToast } from "@/components/Phone";
-import { bn, tk } from "@/lib/bn";
+import { LangSwitch, Phone, useToast } from "@/components/Phone";
+import { Tilt } from "@/components/Fx";
+import { useLang } from "@/lib/i18n";
 
 type Traffic = "light" | "mid" | "heavy";
-const TRAFFIC: { id: Traffic; label: string }[] = [
-  { id: "light", label: "হালকা" },
-  { id: "mid", label: "মাঝারি" },
-  { id: "heavy", label: "বেশি" },
+const TRAFFIC: { id: Traffic; bn: string; en: string }[] = [
+  { id: "light", bn: "হালকা", en: "Light" },
+  { id: "mid", bn: "মাঝারি", en: "Medium" },
+  { id: "heavy", bn: "বেশি", en: "Heavy" },
 ];
 
 /* Demo data: ETAs per traffic level are hard-coded. */
@@ -18,6 +19,10 @@ const ETA = {
   B: { light: 17, mid: 26, heavy: 44 },
   C: { light: 4, mid: 6, heavy: 11 },
 };
+
+const W = 400, H = 360;
+const ROUTE = [[130, 290], [160, 245], [250, 215], [285, 170], [340, 125]];
+const pct = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
 
 export default function Hospital() {
   return (
@@ -29,134 +34,163 @@ export default function Hospital() {
 
 function HospitalBody() {
   const toast = useToast();
+  const { t, n, money } = useLang();
   const [traffic, setTraffic] = useState<Traffic>("mid");
+  const [is3d, setIs3d] = useState(true);
   const [sheet, setSheet] = useState<null | "alert" | "sent">(null);
   const etaA = ETA.A[traffic];
+  const trafficColor = traffic === "heavy" ? "#FF4D61" : traffic === "mid" ? "#FFB547" : "#22D39B";
+  const d = ROUTE.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
 
   return (
     <>
-      {/* Map */}
-      <div style={{ height: 300, position: "relative", background: "#0D1A17", overflow: "hidden" }}>
-        <svg width="100%" height="300" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0 }}>
-          <g stroke="#1B2C27" strokeWidth="14" fill="none">
-            <path d="M-10 230 L400 170" /><path d="M60 -10 L170 310" /><path d="M250 -10 L330 310" /><path d="M-10 90 L400 60" />
-          </g>
-          <g stroke="#15241F" strokeWidth="6" fill="none">
-            <path d="M-10 140 L400 120" /><path d="M200 -10 L180 310" /><path d="M-10 280 L400 250" />
-          </g>
-          <path d="M120 245 L150 205 L245 180 L275 140 L330 105" stroke={traffic === "heavy" ? "#FF4D61" : traffic === "mid" ? "#FFB547" : "#22D39B"} strokeOpacity=".35" strokeWidth="12" fill="none" strokeLinecap="round" />
-          <path className="route" d="M120 245 L150 205 L245 180 L275 140 L330 105" stroke="#22D39B" strokeWidth="6" fill="none" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px #22D39B)" }} />
-          <circle className="pulse-dot" cx="120" cy="245" r="10" fill="#5AB8FF" />
-          <circle cx="120" cy="245" r="9" fill="#5AB8FF" stroke="#08110F" strokeWidth="3" />
-          <circle cx="160" cy="272" r="8" fill="#3A4A45" />
-          <circle cx="60" cy="150" r="8" fill="#1E6B52" />
-          <circle cx="330" cy="105" r="12" fill="#22D39B" stroke="#08110F" strokeWidth="3" />
-          <text x="330" y="109" textAnchor="middle" fontSize="11" fontWeight="700" fill="#04221A">A</text>
-          <text x="60" y="154" textAnchor="middle" fontSize="9" fontWeight="700" fill="#ECF4F1">B</text>
-        </svg>
-        <div style={{ position: "absolute", top: 16, left: 14, right: 14 }} className="row">
-          <Link href="/triage/" className="back" aria-label="ফিরে যান" style={{ background: "rgba(17,28,25,.9)" }}>‹</Link>
-          <div style={{ background: "rgba(17,28,25,.92)", border: "1px solid var(--line)", borderRadius: 14, padding: "6px 12px" }}>
-            <b style={{ fontSize: 16 }}>ঠিক হাসপাতাল</b>
-            <div className="muted" style={{ fontSize: 11 }}>স্ট্রোক · দরকার CT + নিউরোলজিস্ট</div>
+      {/* 3D map */}
+      <div className={"map3d" + (is3d ? " is3d" : "")}>
+        <div className="map-plane">
+          <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0 }}>
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12201c" strokeWidth="1" /></pattern>
+            </defs>
+            <rect width={W} height={H} fill="url(#grid)" />
+            <path d="M0 210 Q120 150 200 190 T400 160 L400 200 Q300 230 200 230 T0 250Z" fill="#0d2a33" opacity=".8" />
+            <g stroke="#1B2C27" strokeWidth="16" fill="none" strokeLinecap="round">
+              <path d="M-10 300 L410 230" /><path d="M70 -10 L190 370" /><path d="M260 -10 L340 370" /><path d="M-10 110 L410 80" />
+            </g>
+            <g stroke="#15241F" strokeWidth="7" fill="none">
+              <path d="M-10 170 L410 150" /><path d="M210 -10 L190 370" /><path d="M-10 345 L410 320" /><path d="M120 -10 L60 370" />
+            </g>
+            {[[40, 30, 26, 18], [300, 30, 34, 22], [20, 200, 30, 20], [350, 260, 30, 26], [230, 290, 22, 18], [100, 120, 20, 16]].map(([x, y, w, h], i) => (
+              <rect key={i} x={x} y={y} width={w} height={h} rx="3" fill="#13231f" stroke="#1c312b" />
+            ))}
+            <path d={d} stroke={trafficColor} strokeOpacity=".35" strokeWidth="14" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke .4s" }} />
+            <path className="route" d={d} stroke="#22D39B" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 6px #22D39B)" }} />
+            <circle className="pulse-dot" cx="130" cy="290" r="12" fill="#5AB8FF" />
+            <circle cx="130" cy="290" r="8" fill="#5AB8FF" stroke="#08110F" strokeWidth="3" />
+          </svg>
+          <div className="pin" style={pct(340, 125)}>
+            <span className="lbl" style={{ color: "var(--g)" }}>A · {n(etaA)} {t("মি", "min")}</span>
+            <div className="head" style={{ background: "linear-gradient(135deg,#2BE3A8,#0FA97A)", boxShadow: "0 0 18px rgba(34,211,155,.7)" }}><b style={{ color: "#04221A" }}>🏥</b></div>
+          </div>
+          <div className="pin" style={pct(70, 180)}>
+            <span className="lbl">B · {n(ETA.B[traffic])} {t("মি", "min")}</span>
+            <div className="head" style={{ background: "#1E6B52" }}><b>🏥</b></div>
+          </div>
+          <div className="pin" style={pct(175, 330)}>
+            <span className="lbl muted">C · {t("CT নেই", "no CT")}</span>
+            <div className="head" style={{ background: "#3A4A45" }}><b>✚</b></div>
+          </div>
+          <div className="pin" style={pct(130, 282)}>
+            <span className="lbl" style={{ color: "var(--b)" }}>{t("আপনি", "You")}</span>
           </div>
         </div>
-        <span style={{ position: "absolute", left: 92, top: 262, fontSize: 11, color: "#5AB8FF", fontWeight: 700 }}>আপনি · মিরপুর ১০</span>
-        <span style={{ position: "absolute", left: 172, top: 280, fontSize: 10 }} className="muted">C · CT নেই</span>
-        <span className="demo" style={{ position: "absolute", right: 12, bottom: 10 }}>ডেমো ডেটা</span>
+
+        <div style={{ position: "absolute", top: 14, left: 14, right: 14 }} className="row">
+          <Link href="/triage/" className="back glass" aria-label={t("ফিরে যান", "Go back")}>‹</Link>
+          <div className="glass" style={{ border: "1px solid var(--line)", borderRadius: 14, padding: "6px 12px", flex: 1, minWidth: 0 }}>
+            <b style={{ fontSize: 16 }}>{t("ঠিক হাসপাতাল", "Thik Hospital")}</b>
+            <div className="muted" style={{ fontSize: 11 }}>{t("স্ট্রোক · দরকার CT + নিউরোলজিস্ট", "Stroke · needs CT + neurologist")}</div>
+          </div>
+          <LangSwitch compact />
+        </div>
+        <button className="pill glass" style={{ position: "absolute", left: 14, bottom: 12, color: "var(--t)" }} onClick={() => setIs3d(!is3d)}>
+          {is3d ? "🗺️ 2D" : "🧊 3D"}
+        </button>
+        <span className="demo" style={{ position: "absolute", right: 12, bottom: 14 }}>{t("ডেমো ডেটা", "Demo data")}</span>
       </div>
 
       {/* Traffic */}
       <div className="row" style={{ padding: "12px 14px 10px", gap: 8 }}>
-        <b className="muted" style={{ fontSize: 13 }}>ট্রাফিক</b>
-        {TRAFFIC.map((t) => (
-          <button key={t.id} className={"pill" + (traffic === t.id ? (t.id === "heavy" ? " on-r" : t.id === "mid" ? " on-a" : " on") : "")} onClick={() => setTraffic(t.id)}>
-            {t.label}
+        <b className="muted" style={{ fontSize: 13 }}>{t("ট্রাফিক", "Traffic")}</b>
+        {TRAFFIC.map((x) => (
+          <button key={x.id} className={"pill" + (traffic === x.id ? (x.id === "heavy" ? " on-r" : x.id === "mid" ? " on-a" : " on") : "")} onClick={() => setTraffic(x.id)}>
+            {t(x.bn, x.en)}
           </button>
         ))}
         <div className="sp" />
-        <span style={{ fontSize: 11, color: "var(--g)" }}>● লাইভ</span>
+        <span style={{ fontSize: 11, color: "var(--g)" }}>● {t("লাইভ", "Live")}</span>
       </div>
 
       {/* Best match */}
-      <div className="card" style={{ border: "1.5px solid var(--g)", boxShadow: "0 0 0 4px rgba(34,211,155,.08),0 12px 30px rgba(0,0,0,.4)" }}>
-        <div className="row">
-          <div>
-            <span className="chip">★ সেরা মিল · A</span>
-            <div style={{ fontSize: 18, fontWeight: 700, marginTop: 6 }}>সেবা নিউরো হাসপাতাল</div>
-            <div className="muted small">আগারগাঁও · ৬.২ কিমি · আপডেট ৪ মিনিট আগে</div>
+      <div style={{ margin: "0 14px 12px" }}>
+        <Tilt max={7} className="card" style={{ margin: 0, border: "1.5px solid var(--g)", boxShadow: "0 0 0 4px rgba(34,211,155,.08),0 12px 30px rgba(0,0,0,.4)" }}>
+          <div className="row z1">
+            <div style={{ minWidth: 0 }}>
+              <span className="chip">★ {t("সেরা মিল", "Best match")} · A</span>
+              <div style={{ fontSize: 18, fontWeight: 700, marginTop: 6 }}>{t("সেবা নিউরো হাসপাতাল", "Sheba Neuro Hospital")}</div>
+              <div className="muted small">{t("আগারগাঁও · ৬.২ কিমি · আপডেট ৪ মিনিট আগে", "Agargaon · 6.2 km · updated 4 min ago")}</div>
+            </div>
+            <div className="sp" />
+            <div style={{ textAlign: "center" }}>
+              <div key={etaA} className="fade-in" style={{ fontSize: 40, fontWeight: 700, color: "var(--g)", lineHeight: 1, textShadow: "0 0 18px rgba(34,211,155,.5)" }}>{n(etaA)}</div>
+              <div className="muted" style={{ fontSize: 11 }}>{t("মিনিট", "min")}</div>
+            </div>
           </div>
-          <div className="sp" />
-          <div style={{ textAlign: "center" }}>
-            <div key={etaA} className="fade-in" style={{ fontSize: 38, fontWeight: 700, color: "var(--g)", lineHeight: 1 }}>{bn(etaA)}</div>
-            <div className="muted" style={{ fontSize: 11 }}>মিনিট</div>
+          <div className="z1" style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "10px 0" }}>
+            <span className="chip">CT ✓</span><span className="chip">{t("নিউরোলজিস্ট ডিউটিতে", "Neurologist on duty")}</span><span className="chip">{t("ICU ২ বেড", "ICU 2 beds")}</span>
           </div>
-        </div>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "10px 0" }}>
-          <span className="chip">CT ✓</span><span className="chip">নিউরোলজিস্ট ডিউটিতে</span><span className="chip">ICU ২ বেড</span>
-        </div>
-        <div className="muted small" style={{ marginBottom: 4 }}>কেন: CT আর নিউরোলজিস্ট দুটোই আছে, {bn(etaA)} মিনিটে পৌঁছানো যাবে</div>
-        <div className="muted small" style={{ marginBottom: 10 }}>জরুরি ভর্তি আনুমানিক ৳{tk(8000)} থেকে ৳{tk(15000)}</div>
-        <button className="btn g" onClick={() => setSheet("alert")}>🔔 ER কে আগে জানান</button>
+          <div className="muted small z1" style={{ marginBottom: 4 }}>{t(`কেন: CT আর নিউরোলজিস্ট দুটোই আছে, ${n(etaA)} মিনিটে পৌঁছানো যাবে`, `Why: has both CT and a neurologist, reachable in ${etaA} min`)}</div>
+          <div className="muted small z1" style={{ marginBottom: 10 }}>{t("জরুরি ভর্তি আনুমানিক ", "Emergency admission about ")}{money(8000)}{t(" থেকে ", " to ")}{money(15000)}</div>
+          <button className="btn g z1" onClick={() => setSheet("alert")}>🔔 {t("ER কে আগে জানান", "Pre-alert the ER")}</button>
+        </Tilt>
       </div>
 
       <div className="card" style={{ padding: "11px 14px" }}>
         <div className="row">
           <div>
-            <b style={{ fontSize: 14 }}>B · রূপনগর জেনারেল</b>
-            <div style={{ marginTop: 4, display: "flex", gap: 5 }}><span className="chip">CT ✓</span><span className="chip a">নিউরো ৪০ মিনিটে</span></div>
+            <b style={{ fontSize: 14 }}>B · {t("রূপনগর জেনারেল", "Rupnagar General")}</b>
+            <div style={{ marginTop: 4, display: "flex", gap: 5 }}><span className="chip">CT ✓</span><span className="chip a">{t("নিউরো ৪০ মিনিটে", "Neuro in 40 min")}</span></div>
           </div>
           <div className="sp" />
-          <b style={{ fontSize: 22 }}>{bn(ETA.B[traffic])}<small className="muted" style={{ fontSize: 11 }}> মি</small></b>
+          <b style={{ fontSize: 22 }}>{n(ETA.B[traffic])}<small className="muted" style={{ fontSize: 11 }}> {t("মি", "min")}</small></b>
         </div>
       </div>
 
       <div className="card" style={{ padding: "10px 14px", opacity: 0.6, borderStyle: "dashed" }}>
-        <div style={{ fontSize: 13 }}><b>C · পল্লবী ক্লিনিক · {bn(ETA.C[traffic])} মিনিট</b></div>
-        <div className="muted small">সবচেয়ে কাছে, কিন্তু CT নেই। স্ট্রোকের জন্য উপযুক্ত নয়।</div>
+        <div style={{ fontSize: 13 }}><b>C · {t("পল্লবী ক্লিনিক", "Pallabi Clinic")} · {n(ETA.C[traffic])} {t("মিনিট", "min")}</b></div>
+        <div className="muted small">{t("সবচেয়ে কাছে, কিন্তু CT নেই। স্ট্রোকের জন্য উপযুক্ত নয়।", "Closest, but has no CT. Not suitable for stroke.")}</div>
       </div>
 
       <div className="row" style={{ padding: "0 14px", gap: 8 }}>
-        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast("🚑 ৩টি যাচাই করা অ্যাম্বুলেন্স কাছে আছে (ডেমো)")}>🚑 অ্যাম্বুলেন্স</button>
-        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast("📍 লোকেশন পরিবারকে পাঠানো হয়েছে (ডেমো)")}>📍 শেয়ার</button>
-        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>📞 ৯৯৯</a>
+        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("🚑 ৩টি যাচাই করা অ্যাম্বুলেন্স কাছে আছে (ডেমো)", "🚑 3 verified ambulances nearby (demo)"))}>🚑 {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
+        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("📍 লোকেশন পরিবারকে পাঠানো হয়েছে (ডেমো)", "📍 Location sent to family (demo)"))}>📍 {t("শেয়ার", "Share")}</button>
+        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>📞 {t("৯৯৯", "999")}</a>
       </div>
-      <div className="disclaimer" style={{ paddingTop: 12 }}>এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়</div>
+      <div className="disclaimer" style={{ paddingTop: 12 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়", "For information only, not a substitute for a doctor")}</div>
 
       {sheet && <div className="scrim" onClick={() => setSheet(null)} />}
       {sheet === "alert" && (
         <div className="sheet" role="dialog" aria-label="ER Pre-Alert">
           <div className="grab" />
-          <b style={{ fontSize: 18 }}>সেবা নিউরো হাসপাতালকে জানাবো?</b>
-          <div className="muted small" style={{ margin: "4px 0 12px" }}>এই তথ্য ER টিমের কাছে যাবে, যাতে তারা CT প্রস্তুত রাখে।</div>
+          <b style={{ fontSize: 18 }}>{t("সেবা নিউরো হাসপাতালকে জানাবো?", "Alert Sheba Neuro Hospital?")}</b>
+          <div className="muted small" style={{ margin: "4px 0 12px" }}>{t("এই তথ্য ER টিমের কাছে যাবে, যাতে তারা CT প্রস্তুত রাখে।", "This goes to the ER team so they can get the CT ready.")}</div>
           <div className="card" style={{ margin: "0 0 14px", background: "var(--s2)" }}>
             {[
-              ["রোগী", "পুরুষ, ৬৪"],
-              ["লক্ষণ", "মুখ বেঁকে যাওয়া + ডান হাত দুর্বল"],
-              ["শুরু", "২০ মিনিট আগে"],
-              ["ETA", `${bn(etaA)} মিনিট`],
+              [t("রোগী", "Patient"), t("পুরুষ, ৬৪", "Male, 64")],
+              [t("লক্ষণ", "Symptoms"), t("মুখ বেঁকে যাওয়া + ডান হাত দুর্বল", "Face drooping + right arm weak")],
+              [t("শুরু", "Started"), t("২০ মিনিট আগে", "20 min ago")],
+              ["ETA", `${n(etaA)} ${t("মিনিট", "min")}`],
             ].map(([k, v]) => (
               <div key={k} className="row" style={{ padding: "5px 0", fontSize: 14 }}>
-                <span className="muted" style={{ width: 60 }}>{k}</span><b>{v}</b>
+                <span className="muted" style={{ width: 72 }}>{k}</span><b>{v}</b>
               </div>
             ))}
           </div>
-          <button className="btn g" onClick={() => setSheet("sent")}>পাঠান</button>
-          <button className="btn o" style={{ marginTop: 8 }} onClick={() => setSheet(null)}>বাতিল</button>
+          <button className="btn g" onClick={() => { navigator.vibrate?.(60); setSheet("sent"); }}>{t("পাঠান", "Send")}</button>
+          <button className="btn o" style={{ marginTop: 8 }} onClick={() => setSheet(null)}>{t("বাতিল", "Cancel")}</button>
         </div>
       )}
       {sheet === "sent" && (
         <div className="sheet" role="dialog" aria-label="Pre-Alert sent" style={{ textAlign: "center" }}>
           <div className="grab" />
-          <div style={{ width: 72, height: 72, borderRadius: "50%", background: "var(--gd)", border: "2px solid var(--g)", display: "grid", placeItems: "center", fontSize: 34, margin: "4px auto 10px", boxShadow: "0 0 30px rgba(34,211,155,.5)" }}>✓</div>
-          <b style={{ fontSize: 20 }}>হাসপাতাল জানে আপনি আসছেন</b>
-          <div className="muted" style={{ margin: "4px 0 14px" }}>ETA {bn(etaA)} মিনিট · CT টিম প্রস্তুত হচ্ছে</div>
+          <div style={{ width: 76, height: 76, borderRadius: "50%", background: "var(--gd)", border: "2px solid var(--g)", display: "grid", placeItems: "center", fontSize: 36, margin: "4px auto 10px", boxShadow: "0 0 30px rgba(34,211,155,.5)", animation: "corePulse 1.6s ease-in-out infinite" }}>✓</div>
+          <b style={{ fontSize: 20 }}>{t("হাসপাতাল জানে আপনি আসছেন", "The hospital knows you're coming")}</b>
+          <div className="muted" style={{ margin: "4px 0 14px" }}>ETA {n(etaA)} {t("মিনিট · CT টিম প্রস্তুত হচ্ছে", "min · CT team getting ready")}</div>
           <div className="row" style={{ gap: 8 }}>
-            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast("🚑 অ্যাম্বুলেন্স খোঁজা হচ্ছে (ডেমো)")}>🚑 অ্যাম্বুলেন্স</button>
-            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast("👪 পরিবারকে ট্রিপ শেয়ার করা হয়েছে (ডেমো)")}>👪 পরিবারকে জানান</button>
+            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("🚑 অ্যাম্বুলেন্স খোঁজা হচ্ছে (ডেমো)", "🚑 Finding an ambulance (demo)"))}>🚑 {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
+            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("👪 পরিবারকে ট্রিপ শেয়ার করা হয়েছে (ডেমো)", "👪 Trip shared with family (demo)"))}>👪 {t("পরিবারকে জানান", "Tell family")}</button>
           </div>
-          <Link href="/partner/" className="btn g" style={{ marginTop: 10 }}>হাসপাতাল কী দেখছে →</Link>
-          <div className="disclaimer">চিন্তা করবেন না, আমরা পথ দেখাচ্ছি</div>
+          <Link href="/partner/" className="btn g" style={{ marginTop: 10 }}>{t("হাসপাতাল কী দেখছে →", "See what the hospital sees →")}</Link>
+          <div className="disclaimer">{t("চিন্তা করবেন না, আমরা পথ দেখাচ্ছি", "Don't worry, we're showing the way")}</div>
         </div>
       )}
     </>

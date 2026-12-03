@@ -11,16 +11,23 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 
 | # | Route | Screen | What you can tap |
 |---|---|---|---|
-| 1 | `/` | Home | Family member switcher, বাং / EN toggle, SOS card, Rog Radar banner, quick actions, tick off today's medicines (progress ring updates) |
-| 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo Bangla voice input, toggle symptom chips, watch the result card change, go to Thik Hospital |
-| 3 | `/hospital/` | Thik Hospital | Traffic level (হালকা / মাঝারি / বেশি) changes ETAs, ER Pre-Alert flow with confirmation sheet, ambulance and share buttons |
-| 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Reading level (সহজ / সাধারণ / বিস্তারিত) changes the explanation, expand medicines, confirm a low-confidence reading, reminder toggle, শুনুন button |
-| 5 | `/dengue/` | Dengue Shield | Pick the fever day, answer warning signs (the red "go to hospital" banner appears only when a sign is "yes"), platelet trend, water/ORS counter |
-| 6 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, ICU and dengue ward bed counters |
+| 1 | `/` | Home | Family member switcher, বাং / EN switch, 3D SOS card, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
+| 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
+| 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
+| 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Reading level changes the explanation, expand medicines, confirm a low-confidence reading, turn on alarms |
+| 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
+| 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
+| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, snakebite, health vault, Probashi care, cost comparison, Dengue Shield |
+| 8 | `/dengue/` | Dengue Shield | Pick the fever day, answer warning signs (red banner only when a sign is "yes"), platelet trend, water/ORS counter |
+| 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 
-On a desktop browser the patient screens show inside a phone frame, with a screen list on the left so judges can jump between them. On a phone they fill the screen. The hospital dashboard is a full-width desktop page.
+Every screen works in **বাংলা and English**. The choice is saved in the browser.
 
-The "demo" behaviour (for example the triage result or the ETAs) comes from small hard-coded lookup tables in each page. The real triage rules engine, ranker, routing and AI pipeline are built in the build phase from Dec 11, 12:00 PM.
+On a laptop the patient screens show inside a phone frame, with a screen list on the left. On a phone they fill the screen like an app, with a fixed bottom bar and safe-area support for notched phones. The hospital dashboard is a full-width page that also stacks on small screens.
+
+The 3D effects (tilting cards that follow the mouse or phone tilt, the 3D map, the spinning orb and capsule) are pure CSS, so they run on low-end Android phones without WebGL, and they switch off when the phone asks for reduced motion.
+
+The "demo" behaviour (triage result, ETAs, scan result) comes from small hard-coded tables in each page. Camera, notifications, vibration and sound are real browser features, but nothing leaves the phone: there is no server. Alarms ring while the page is open; real background alarms come with the installable app in the build phase. The camera needs HTTPS, which Vercel provides.
 
 ## Tech
 
@@ -37,13 +44,19 @@ app/
   triage/page.tsx     2. Emergency voice triage
   hospital/page.tsx   3. Thik Hospital
   prescription/page.tsx  4. Prescription
-  dengue/page.tsx     5. Dengue Shield
-  partner/page.tsx    6. Hospital partner dashboard
+  scan/page.tsx       5. Camera medicine scan
+  reminders/page.tsx  6. Medicine alarms
+  services/page.tsx   7. All services
+  dengue/page.tsx     8. Dengue Shield
+  partner/page.tsx    9. Hospital partner dashboard
 components/
-  Phone.tsx           Phone frame, bottom nav, screen list, toast, Listen button
+  Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
+  Fx.tsx              3D tilt card, 3D orb, 3D capsule
+  Providers.tsx       Language + alarm providers
   MicIcon.tsx
 lib/
-  bn.ts               Bangla digit helpers
+  i18n.tsx            বাংলা / English switch and number formatting
+  alarms.tsx          Medicine schedule, alarm clock, sound, vibration, notifications
 ```
 
 ## Run locally

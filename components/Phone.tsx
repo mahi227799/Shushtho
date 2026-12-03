@@ -3,96 +3,123 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useRef, useState } from "react";
+import { useLang } from "@/lib/i18n";
+import { useAlarms, useFmtTime } from "@/lib/alarms";
+import { Pill3D } from "./Fx";
 
 export const SCREENS = [
-  { href: "/", n: 1, label: "হোম", en: "Home" },
-  { href: "/triage/", n: 2, label: "জরুরি: ভয়েস ট্রায়াজ", en: "Voice triage" },
-  { href: "/hospital/", n: 3, label: "ঠিক হাসপাতাল", en: "Thik Hospital" },
-  { href: "/prescription/", n: 4, label: "প্রেসক্রিপশন বুঝুন", en: "Prescription" },
-  { href: "/dengue/", n: 5, label: "ডেঙ্গু শিল্ড", en: "Dengue Shield" },
-  { href: "/partner/", n: 6, label: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard" },
+  { href: "/", bn: "হোম", en: "Home", icon: "⌂" },
+  { href: "/triage/", bn: "জরুরি: ভয়েস ট্রায়াজ", en: "Emergency voice triage", icon: "🎙️" },
+  { href: "/hospital/", bn: "ঠিক হাসপাতাল", en: "Thik Hospital", icon: "🏥" },
+  { href: "/prescription/", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription", icon: "📄" },
+  { href: "/scan/", bn: "ক্যামেরায় ওষুধ স্ক্যান", en: "Camera medicine scan", icon: "📷" },
+  { href: "/reminders/", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms", icon: "⏰" },
+  { href: "/services/", bn: "সব সেবা", en: "All services", icon: "🧩" },
+  { href: "/dengue/", bn: "ডেঙ্গু শিল্ড", en: "Dengue Shield", icon: "🦟" },
+  { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "🖥️" },
 ];
 
 const ToastCtx = createContext<(msg: string) => void>(() => {});
 export const useToast = () => useContext(ToastCtx);
 
-type Tab = "home" | "understand" | "sos" | "care" | "family" | null;
+export type Tab = "home" | "scan" | "sos" | "services" | "alarms" | null;
 
 export function Phone({ children, tab = null, nav = true }: { children: React.ReactNode; tab?: Tab; nav?: boolean }) {
   const path = usePathname();
+  const { t } = useLang();
   const [toast, setToast] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const show = useCallback((msg: string) => {
     setToast(msg);
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(null), 2200);
+    timer.current = setTimeout(() => setToast(null), 2400);
   }, []);
   const norm = (p: string) => (p.endsWith("/") ? p : p + "/");
 
   return (
     <ToastCtx.Provider value={show}>
       <div className="stage">
+        <div className="bg-blobs" aria-hidden>
+          <i /><i /><i />
+        </div>
         <aside className="side">
           <div className="brand">
-            <div className="av" style={{ borderRadius: 14, width: 44, height: 44, fontSize: 20 }}>স</div>
+            <div className="logo">স</div>
             <div>
               <h1>Shushtho</h1>
-              <div className="muted small">সুস্থ · সঠিক হাসপাতাল, সঠিক ওষুধ</div>
+              <div className="muted small">{t("সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়", "Right hospital, right medicine, simple Bangla")}</div>
             </div>
           </div>
-          <p>Round 1 static prototype. Tap around: buttons, chips and toggles respond. All data is demo data.</p>
-          {SCREENS.map((s) => (
+          <LangSwitch />
+          <p>{t("Round 1 স্ট্যাটিক প্রোটোটাইপ। বোতাম, চিপ আর টগলে চাপ দিয়ে দেখুন। সব ডেটা ডেমো।", "Round 1 static prototype. Tap the buttons, chips and toggles. All data is demo data.")}</p>
+          {SCREENS.map((s, i) => (
             <Link key={s.href} href={s.href} className={"scr" + (norm(path) === s.href ? " on" : "")}>
-              <span className="n">{s.n}</span>
+              <span className="n">{s.icon}</span>
               <span>
-                {s.label}
-                <span className="small" style={{ display: "block", opacity: 0.7 }}>{s.en}</span>
+                {t(s.bn, s.en)}
+                <span className="small" style={{ display: "block", opacity: 0.6 }}>{i + 1}</span>
               </span>
             </Link>
           ))}
-          <div className="note">Static frontend only. No backend, no AI calls, no real patient data. Emergency? Call 999.</div>
+          <div className="note">{t("শুধু ফ্রন্টএন্ড। কোনো ব্যাকএন্ড, AI কল বা আসল রোগীর তথ্য নেই। জরুরি হলে ৯৯৯ কল করুন।", "Frontend only. No backend, no AI calls, no real patient data. Emergency? Call 999.")}</div>
         </aside>
 
         <div className="phone">
-          <div className={"phone-scroll" + (nav ? "" : " no-nav")}>{children}</div>
-          {nav && <BottomNav tab={tab} onSoon={show} />}
+          <div className="notch" aria-hidden />
+          <div className={"phone-scroll" + (nav ? "" : " no-nav")} key={path}>
+            <div className="page-in">{children}</div>
+          </div>
+          {nav && <BottomNav tab={tab} />}
           {toast && <div className="toast" role="status">{toast}</div>}
+          <AlarmOverlay />
         </div>
       </div>
     </ToastCtx.Provider>
   );
 }
 
-function BottomNav({ tab, onSoon }: { tab: Tab; onSoon: (m: string) => void }) {
-  const item = (key: Tab, label: string, icon: string, href?: string) =>
-    href ? (
-      <Link href={href} className={tab === key ? "on" : ""}>
-        <span className="ni">{icon}</span>
-        {label}
-      </Link>
-    ) : (
-      <a href="#" className={tab === key ? "on" : ""} onClick={(e) => { e.preventDefault(); onSoon("এই অংশটি বিল্ড ফেজে আসবে"); }}>
-        <span className="ni">{icon}</span>
-        {label}
-      </a>
-    );
+export function LangSwitch({ compact = false }: { compact?: boolean }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div className={"lang" + (compact ? " compact" : "")} role="group" aria-label="Language">
+      <span className="lang-thumb" style={{ transform: lang === "bn" ? "translateX(0)" : "translateX(100%)" }} />
+      <button className={lang === "bn" ? "on" : ""} onClick={() => setLang("bn")} aria-pressed={lang === "bn"}>বাং</button>
+      <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")} aria-pressed={lang === "en"}>EN</button>
+    </div>
+  );
+}
+
+function BottomNav({ tab }: { tab: Tab }) {
+  const { t } = useLang();
+  const { meds, taken } = useAlarms();
+  const left = meds.filter((m) => m.on && !taken[m.id]).length;
+  const item = (key: Tab, label: string, icon: string, href: string, badge?: number) => (
+    <Link href={href} className={tab === key ? "on" : ""}>
+      <span className="ni">
+        {icon}
+        {!!badge && <span className="badge">{badge}</span>}
+      </span>
+      {label}
+    </Link>
+  );
   return (
     <nav className="nav" aria-label="Main">
-      {item("home", "হোম", "⌂", "/")}
-      {item("understand", "বুঝুন", "📄", "/prescription/")}
-      <Link href="/triage/" aria-label="জরুরি সাহায্য">
-        <span className="sos">জরুরি</span>
+      {item("home", t("হোম", "Home"), "⌂", "/")}
+      {item("scan", t("স্ক্যান", "Scan"), "📷", "/scan/")}
+      <Link href="/triage/" aria-label={t("জরুরি সাহায্য", "Emergency help")} className="sos-link">
+        <span className="sos">{t("জরুরি", "SOS")}</span>
       </Link>
-      {item("care", "চিকিৎসা", "🩺")}
-      {item("family", "পরিবার", "👪")}
+      {item("services", t("সেবা", "Services"), "🧩", "/services/")}
+      {item("alarms", t("ওষুধ", "Meds"), "⏰", "/reminders/", left)}
     </nav>
   );
 }
 
-export function TopBack({ title, right }: { title: React.ReactNode; right?: React.ReactNode }) {
+export function TopBack({ title, right, back = "/" }: { title: React.ReactNode; right?: React.ReactNode; back?: string }) {
+  const { t } = useLang();
   return (
     <div className="top">
-      <Link href="/" className="back" aria-label="ফিরে যান">‹</Link>
+      <Link href={back} className="back" aria-label={t("ফিরে যান", "Go back")}>‹</Link>
       <div className="title" style={{ flex: 1 }}>{title}</div>
       {right}
     </div>
@@ -101,14 +128,51 @@ export function TopBack({ title, right }: { title: React.ReactNode; right?: Reac
 
 export function ListenButton() {
   const [on, setOn] = useState(false);
+  const { t } = useLang();
   const toast = useToast();
   return (
     <button
       className={"listen" + (on ? " playing" : "")}
-      onClick={() => { setOn(!on); if (!on) toast("🔊 বাংলায় পড়ে শোনানো হচ্ছে (ডেমো)"); }}
+      onClick={() => {
+        setOn(!on);
+        if (!on) toast(t("🔊 বাংলায় পড়ে শোনানো হচ্ছে (ডেমো)", "🔊 Reading aloud (demo)"));
+      }}
       aria-pressed={on}
     >
-      {on ? "⏸ থামান" : "🔊 শুনুন"}
+      {on ? (
+        <>
+          <span className="eq" aria-hidden><i /><i /><i /></span>
+          {t("থামান", "Stop")}
+        </>
+      ) : (
+        <>🔊 {t("শুনুন", "Listen")}</>
+      )}
     </button>
+  );
+}
+
+export function AlarmOverlay() {
+  const { ringing, dismiss, snooze } = useAlarms();
+  const { t } = useLang();
+  const fmt = useFmtTime();
+  if (!ringing) return null;
+  return (
+    <div className="overlay alarm" role="alertdialog" aria-label={t("ওষুধের অ্যালার্ম", "Medicine alarm")}>
+      <div className="alarm-rings" aria-hidden><i /><i /><i /></div>
+      <div className="small" style={{ opacity: 0.85, fontWeight: 600, letterSpacing: 0.5 }}>⏰ {fmt(ringing.time)}</div>
+      <div style={{ fontSize: 28, fontWeight: 700, margin: "4px 0 18px" }}>{t("ওষুধ খাওয়ার সময়!", "Time for your medicine!")}</div>
+      <Pill3D a={ringing.abx ? "#FFB547" : "#22D39B"} size={1.3} />
+      <div style={{ fontSize: 24, fontWeight: 700, marginTop: 26 }}>{ringing.bn}</div>
+      <div className="muted">{t(ringing.forBn, ringing.forEn)}</div>
+      <div className="chip" style={{ marginTop: 10 }}>🍽️ {t(ringing.foodBn, ringing.foodEn)} · {t("১টি", "1 tablet")}</div>
+      {ringing.abx && <div className="chip a" style={{ marginTop: 8 }}>{t("অ্যান্টিবায়োটিক: কোর্স শেষ করুন", "Antibiotic: finish the course")}</div>}
+      <div style={{ width: "100%", marginTop: 28, display: "grid", gap: 10 }}>
+        <button className="btn g big" onClick={() => dismiss(true)}>✓ {t("খেয়েছি", "I took it")}</button>
+        <div className="row" style={{ gap: 10 }}>
+          <button className="btn o" style={{ flex: 1 }} onClick={snooze}>😴 {t("১ মিনিট পরে", "Snooze 1 min")}</button>
+          <button className="btn o" style={{ flex: 1 }} onClick={() => dismiss(false)}>{t("বন্ধ করুন", "Dismiss")}</button>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,9 @@
+{
+  "name": "Shushtho (সুস্থ)",
+  "short_name": "Shushtho",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08110F",
+  "theme_color": "#08110F",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
