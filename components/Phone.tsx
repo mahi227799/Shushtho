@@ -17,6 +17,7 @@ export const SCREENS = [
   { href: "/scan/", bn: "ক্যামেরায় ওষুধ স্ক্যান", en: "Camera medicine scan", icon: "camera" },
   { href: "/reminders/", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms", icon: "alarm" },
   { href: "/services/", bn: "সব সেবা", en: "All services", icon: "grid" },
+  { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
   { href: "/dengue/", bn: "ডেঙ্গু শিল্ড", en: "Dengue Shield", icon: "bug" },
   { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "monitor" },
 ];

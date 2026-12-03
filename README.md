@@ -17,7 +17,8 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, snakebite, health vault, Probashi care, cost comparison, Dengue Shield |
+| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Dengue Shield |
+| 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
 | 8 | `/dengue/` | Dengue Shield | Pick the fever day, answer warning signs (red banner only when a sign is "yes"), platelet trend, water/ORS counter |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 
@@ -49,6 +50,7 @@ app/
   scan/page.tsx       5. Camera medicine scan
   reminders/page.tsx  6. Medicine alarms
   services/page.tsx   7. All services
+  first-aid/page.tsx  7b. First aid guides
   dengue/page.tsx     8. Dengue Shield
   partner/page.tsx    9. Hospital partner dashboard
 components/

@@ -3,7 +3,7 @@ import {
   Activity, AlarmClock, Ambulance, ArrowRight, Baby, Bell, BellRing, Bike, Box, Brain, Bug, CalendarCheck, Camera, Check, CircleHelp, Clock,
   CloudSun, Droplet, FileText, FlaskConical, FolderHeart, Frown, GlassWater, Hand, HandHeart, HeartHandshake, HeartPulse, Hospital, House, Image, Landmark, LayoutGrid,
   Map, MapPin, Mic, Monitor, Moon, Phone, PhoneCall, Pill, Plane, Plus, QrCode, Radar, Search, ShieldAlert, ShieldCheck, Siren, Snowflake, Sparkles,
-  Stethoscope, Sun, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, type LucideIcon,
+  Stethoscope, Sun, Flame, Bandage, Bone, Waves, PersonStanding, Wind, ThermometerSun, ChevronRight, BriefcaseMedical, Ban, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, type LucideIcon,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -13,6 +13,7 @@ const ICONS: Record<string, LucideIcon> = {
   hospital: Hospital, home: House, image: Image, landmark: Landmark, grid: LayoutGrid, map: Map, pin: MapPin, mic: Mic, monitor: Monitor, moon: Moon,
   phone: Phone, phonecall: PhoneCall, pill: Pill, plane: Plane, plus: Plus, qr: QrCode, radar: Radar, search: Search, shield: ShieldAlert,
   shieldok: ShieldCheck, siren: Siren, snow: Snowflake, sparkles: Sparkles, steth: Stethoscope, sun: Sun, syringe: Syringe, warn: TriangleAlert,
+  flame: Flame, bandage: Bandage, bone: Bone, waves: Waves, person: PersonStanding, wind: Wind, heat: ThermometerSun, chevron: ChevronRight, firstaid: BriefcaseMedical, ban: Ban,
   user: User, userround: UserRound, users: Users, food: Utensils, video: Video, volume: Volume2, wallet: Wallet, worm: Worm, x: X, zap: Zap,
 };
 
