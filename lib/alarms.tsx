@@ -181,7 +181,7 @@ export function AlarmProvider({ children }: { children: React.ReactNode }) {
     testCountdown,
     toggleTaken: (id) => setTaken((x) => ({ ...x, [id]: !x[id] })),
     toggleOn: (id) => setMeds((ms) => ms.map((m) => (m.id === id ? { ...m, on: !m.on } : m))),
-    addMed: (m) => setMeds((ms) => [...ms, { ...m, id: "u" + Date.now(), on: true }].sort((a, b) => a.time.localeCompare(b.time))),
+    addMed: (m) => setMeds((ms) => (ms.some((x) => x.bn === m.bn && x.time === m.time) ? ms : [...ms, { ...m, id: "u" + Date.now() + Math.random().toString(36).slice(2, 6), on: true }].sort((a, b) => a.time.localeCompare(b.time)))),
     removeMed: (id) => setMeds((ms) => ms.filter((m) => m.id !== id)),
     testAlarm: (s) => {
       audio.current?.resume();

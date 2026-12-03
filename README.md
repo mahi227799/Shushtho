@@ -14,7 +14,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 1 | `/` | Home | Family member switcher, বাং / EN switch, 3D SOS card, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
 | 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
 | 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
-| 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Reading level changes the explanation, expand medicines, confirm a low-confidence reading, turn on alarms |
+| 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
 | 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, snakebite, health vault, Probashi care, cost comparison, Dengue Shield |
@@ -56,6 +56,8 @@ components/
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
   Providers.tsx       Language + alarm providers
   Onboarding.tsx      First-open welcome screen
+  CameraCapture.tsx   Reusable camera box (back camera, upload, demo)
+  RxScanner.tsx       Prescription photo flow: read, confirm, add medicines and alarms
   MicIcon.tsx
 lib/
   i18n.tsx            বাংলা / English switch and number formatting

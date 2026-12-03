@@ -1,15 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
-import { Tilt } from "@/components/Fx";
+import { RxScanner, type Level, type RxMed } from "@/components/RxScanner";
 
-type Level = "easy" | "normal" | "detail";
 
 /* Demo data: one parsed prescription, hard-coded. */
-const MEDS = [
+const MEDS: RxMed[] = [
   {
     id: "g", brand: "Gastroril 20", generic: "Omeprazole", use: "গ্যাস ও অম্বলের জন্য", useEn: "For gas and acidity", dose: [1, 0, 1], food: "খাবারের ৩০ মিনিট আগে", foodEn: "30 minutes before food", days: 14,
     cheaper: { brand: "Seclo 20", save: 50 },
@@ -75,16 +74,34 @@ function Body() {
   const [open, setOpen] = useState<string>("g");
   const [confirm, setConfirm] = useState<null | "yes" | "no" | "other">(null);
   const [reminder, setReminder] = useState(false);
+  const [added, setAdded] = useState<RxMed[]>([]);
+  useEffect(() => {
+    try { setAdded(JSON.parse(localStorage.getItem("shushtho-rx-added") || "[]")); } catch {}
+  }, []);
+  const rx = [...added, ...MEDS];
+  const SLOT_TIME = ["08:00", "14:00", "21:00"];
+  const onAdd = (meds: RxMed[]) => {
+    const next = [...meds, ...added.filter((a) => !meds.some((m) => m.brand === a.brand))];
+    setAdded(next);
+    localStorage.setItem("shushtho-rx-added", JSON.stringify(next));
+    meds.forEach((m) => m.dose.forEach((d, i) => {
+      if (d > 0) addMed({ bn: m.brand, forBn: m.use, forEn: m.useEn, time: SLOT_TIME[i], dose: String(d), foodBn: m.food, foodEn: m.foodEn, abx: m.abx });
+    }));
+    if (meds[0]) setOpen(meds[0].id);
+    toast(t("⏰ ওষুধ যোগ হয়েছে, অ্যালার্ম সেট হয়েছে", "⏰ Medicines added, alarms set"));
+  };
 
   return (
     <>
       <TopBack title={t("প্রেসক্রিপশন বুঝুন", "Your prescription")} right={<ListenButton />} />
 
+      <RxScanner onAdd={onAdd} />
+
       <div className="card row" style={{ padding: 10 }}>
         <div style={{ width: 54, height: 54, borderRadius: 12, background: "repeating-linear-gradient(170deg,#E8E2D0 0 6px,#CFC6B0 6px 7px)", flexShrink: 0 }} />
         <div>
-          <b style={{ fontSize: 15 }}>{t("৪টি ওষুধ পাওয়া গেছে", "4 medicines found")}</b>
-          <div className="muted small">{t("ডা. রহমান · ২ ডিসেম্বর", "Dr. Rahman · 2 December")}</div>
+          <b style={{ fontSize: 15 }}>{t(`${n(rx.length + 1)}টি ওষুধ পাওয়া গেছে`, `${rx.length + 1} medicines found`)}</b>
+          <div className="muted small">{added.length ? t("২টি প্রেসক্রিপশন · ডা. করিম, ডা. রহমান", "2 prescriptions · Dr. Karim, Dr. Rahman") : t("ডা. রহমান · ২ ডিসেম্বর", "Dr. Rahman · 2 December")}</div>
         </div>
         <div className="sp" />
         <span className="chip">{t("৯৪% নিশ্চিত", "94% sure")}</span>
@@ -97,7 +114,7 @@ function Body() {
         ))}
       </div>
 
-      {MEDS.map((m) => {
+      {rx.map((m) => {
         const isOpen = open === m.id;
         return (
           <div key={m.id} className="card">
@@ -105,6 +122,7 @@ function Body() {
               <span className="ic" style={{ background: m.abx ? "var(--rd)" : "var(--gd)" }}>{m.abx ? "🛡️" : "💊"}</span>
               <div>
                 <b style={{ fontSize: 16 }}>{m.brand}</b>{" "}
+                {m.isNew && <span className="chip b" style={{ fontSize: 10, padding: "1px 7px" }}>{t("নতুন", "New")}</span>}{" "}
                 {m.abx && <span className="chip a" style={{ fontSize: 10, padding: "1px 7px" }}>{t("অ্যান্টিবায়োটিক", "Antibiotic")}</span>}
                 <div className="muted small">{m.generic} · {t(m.use, m.useEn)}</div>
               </div>
