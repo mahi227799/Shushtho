@@ -70,6 +70,8 @@ const SERVICES: Svc[] = [
     descBn: "কাছের কমিউনিটি ক্লিনিক, উপজেলা স্বাস্থ্য কমপ্লেক্স আর সরকারি হাসপাতাল খুঁজুন। খোলার সময় আর ফ্রি সেবা দেখুন।", descEn: "Find the nearest community clinic, upazila health complex or government hospital, with hours and free services.",
     rows: [["কাছের ক্লিনিক", "Nearest clinic", "১.২ কিমি", "1.2 km"], ["খোলা", "Open", "শনি থেকে বৃহস্পতি, ৯টা থেকে ৩টা", "Sat to Thu, 9 AM to 3 PM"], ["ফ্রি", "Free", "৩০ ধরনের ওষুধ, টিকা, প্রসূতি সেবা", "30 medicines, vaccines, maternal care"]],
     actBn: "দিক দেখান", actEn: "Show directions", doneBn: "ম্যাপে দেখানো হচ্ছে (ডেমো)", doneEn: "Showing on map (demo)", href: "/clinics/" },
+  { id: "burn", cat: "urgent", icon: "flame", tone: "amber", bn: "জরুরি বার্ন ইউনিট", en: "Burn unit", subBn: "খালি বেড ও বিশেষজ্ঞ", subEn: "Free beds & specialists",
+    descBn: "", descEn: "", rows: [], actBn: "", actEn: "", doneBn: "", doneEn: "", href: "/burn/" },
   { id: "firstaid", cat: "urgent", icon: "firstaid", tone: "red", bn: "প্রাথমিক চিকিৎসা", en: "First aid", subBn: "পোড়া, কাটা, মচকানো, সাপ", subEn: "Burns, cuts, sprains, snakes",
     descBn: "হঠাৎ আঘাত বা অসুস্থতায় ডাক্তার আসার আগে কী করবেন, ধাপে ধাপে: পোড়া, কাটা ও রক্তপাত, মচকানো, সাপে কামড়, পানিতে ডোবা, বিদ্যুৎস্পৃষ্ট, অজ্ঞান, গলায় আটকানো, হিট স্ট্রোক।", descEn: "Step-by-step help for sudden injury or illness before medical help arrives: burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke.",
     rows: [["গাইড", "Guides", "৯টি, বাংলা ও ইংরেজিতে", "9, in Bangla and English"], ["ইন্টারনেট ছাড়া", "Offline", "বিল্ড ফেজে", "Build phase"]],

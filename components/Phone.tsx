@@ -17,9 +17,12 @@ export const SCREENS = [
   { href: "/scan/", bn: "ক্যামেরায় ওষুধ স্ক্যান", en: "Camera medicine scan", icon: "camera" },
   { href: "/reminders/", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms", icon: "alarm" },
   { href: "/services/", bn: "সব সেবা", en: "All services", icon: "grid" },
+  { href: "/burn/", bn: "জরুরি বার্ন ইউনিট", en: "Emergency burn unit", icon: "flame" },
   { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
   { href: "/radar/", bn: "রোগ রাডার", en: "Rog Radar", icon: "radar" },
   { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "monitor" },
+  { href: "/login/", bn: "সাইন ইন", en: "Sign in", icon: "login" },
+  { href: "/settings/", bn: "সেটিংস", en: "Settings", icon: "settings" },
 ];
 
 const ToastCtx = createContext<(msg: string) => void>(() => {});

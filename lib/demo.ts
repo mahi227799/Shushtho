@@ -168,3 +168,33 @@ export const CLINICS: Clinic[] = [
   { id: "c9", name: ["তারাবো কমিউনিটি ক্লিনিক", "Tarabo Community Clinic"], union: ["তারাবো পৌরসভা", "Tarabo Municipality"], up: 3, km: 3.2, chcp: ["মো. শফিকুল ইসলাম", "Md. Shafiqul Islam"], phone: "01000-000509", epiDay: 3, extra: [] },
 ];
 export const UHC: L[] = [["সাভার উপজেলা স্বাস্থ্য কমপ্লেক্স", "Savar Upazila Health Complex"], ["কালিয়াকৈর উপজেলা স্বাস্থ্য কমপ্লেক্স", "Kaliakair Upazila Health Complex"], ["কেরানীগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স", "Keraniganj Upazila Health Complex"], ["রূপগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স", "Rupganj Upazila Health Complex"]];
+
+/* ---------------- Emergency burn units ---------------- */
+export const DIVISIONS: L[] = [["ঢাকা", "Dhaka"], ["চট্টগ্রাম", "Chattogram"], ["রাজশাহী", "Rajshahi"], ["খুলনা", "Khulna"], ["সিলেট", "Sylhet"], ["বরিশাল", "Barishal"], ["রংপুর", "Rangpur"], ["ময়মনসিংহ", "Mymensingh"]];
+export type BurnUnit = {
+  id: string; name: L; div: number; govt: boolean; km: number; ward: [number, number]; icu: [number, number]; hdu: [number, number];
+  kids: boolean; plastic: boolean; cost: L; phone: string; place: L;
+};
+export const BURN_UNITS: BurnUnit[] = [
+  { id: "b1", name: ["বুড়িগঙ্গা বার্ন ইনস্টিটিউট", "Buriganga Burn Institute"], div: 0, govt: true, km: 4.2, ward: [6, 300], icu: [1, 20], hdu: [2, 30], kids: true, plastic: true, cost: ["সরকারি, বেড ও চিকিৎসা প্রায় ফ্রি", "Government, bed and care mostly free"], phone: "01000-000601", place: ["লালবাগ, ঢাকা", "Lalbagh, Dhaka"] },
+  { id: "b2", name: ["নিরাময় হাসপাতাল বার্ন ইউনিট", "Niramoy Hospital Burn Unit"], div: 0, govt: false, km: 2.6, ward: [3, 24], icu: [0, 6], hdu: [1, 8], kids: true, plastic: true, cost: ["বেড ৳৬,০০০ থেকে, আইসিইউ ৳৩৫,০০০ থেকে / দিন", "Bed from Tk 6,000, ICU from Tk 35,000 / day"], phone: "01000-000602", place: ["ধানমন্ডি, ঢাকা", "Dhanmondi, Dhaka"] },
+  { id: "b3", name: ["শান্তি মেডিকেল বার্ন ওয়ার্ড", "Shanti Medical Burn Ward"], div: 0, govt: false, km: 1.4, ward: [2, 12], icu: [1, 4], hdu: [0, 4], kids: false, plastic: true, cost: ["বেড ৳৪,৫০০ থেকে / দিন", "Bed from Tk 4,500 / day"], phone: "01000-000603", place: ["মিরপুর, ঢাকা", "Mirpur, Dhaka"] },
+  { id: "b4", name: ["চট্টলা বার্ন কেয়ার সেন্টার", "Chottola Burn Care Centre"], div: 1, govt: true, km: 3.1, ward: [9, 80], icu: [2, 8], hdu: [3, 10], kids: true, plastic: true, cost: ["সরকারি, খরচ খুব কম", "Government, very low cost"], phone: "01000-000604", place: ["পাঁচলাইশ, চট্টগ্রাম", "Panchlaish, Chattogram"] },
+  { id: "b5", name: ["পদ্মা বার্ন সেন্টার", "Padma Burn Centre"], div: 2, govt: true, km: 2.4, ward: [5, 50], icu: [0, 6], hdu: [2, 8], kids: true, plastic: false, cost: ["সরকারি, খরচ খুব কম", "Government, very low cost"], phone: "01000-000605", place: ["লক্ষ্মীপুর, রাজশাহী", "Laxmipur, Rajshahi"] },
+  { id: "b6", name: ["রূপসা মেডিকেল বার্ন ওয়ার্ড", "Rupsha Medical Burn Ward"], div: 3, govt: true, km: 5.0, ward: [4, 40], icu: [1, 4], hdu: [1, 6], kids: true, plastic: false, cost: ["সরকারি, খরচ খুব কম", "Government, very low cost"], phone: "01000-000606", place: ["সোনাডাঙ্গা, খুলনা", "Sonadanga, Khulna"] },
+  { id: "b7", name: ["সুরমা হাসপাতাল বার্ন ইউনিট", "Surma Hospital Burn Unit"], div: 4, govt: false, km: 3.7, ward: [2, 16], icu: [1, 4], hdu: [0, 4], kids: true, plastic: true, cost: ["বেড ৳৫,০০০ থেকে / দিন", "Bed from Tk 5,000 / day"], phone: "01000-000607", place: ["জিন্দাবাজার, সিলেট", "Zindabazar, Sylhet"] },
+  { id: "b8", name: ["কীর্তনখোলা বার্ন ওয়ার্ড", "Kirtankhola Burn Ward"], div: 5, govt: true, km: 2.9, ward: [3, 30], icu: [0, 2], hdu: [1, 4], kids: true, plastic: false, cost: ["সরকারি, খরচ খুব কম", "Government, very low cost"], phone: "01000-000608", place: ["বান্দ রোড, বরিশাল", "Band Road, Barishal"] },
+  { id: "b9", name: ["তিস্তা বার্ন ইউনিট", "Teesta Burn Unit"], div: 6, govt: true, km: 3.3, ward: [6, 40], icu: [1, 4], hdu: [2, 6], kids: true, plastic: false, cost: ["সরকারি, খরচ খুব কম", "Government, very low cost"], phone: "01000-000609", place: ["ধাপ, রংপুর", "Dhap, Rangpur"] },
+  { id: "b10", name: ["ব্রহ্মপুত্র বার্ন সেন্টার", "Brahmaputra Burn Centre"], div: 7, govt: true, km: 2.2, ward: [4, 36], icu: [0, 4], hdu: [1, 4], kids: true, plastic: false, cost: ["সরকারি, খরচ খুব কম", "Government, very low cost"], phone: "01000-000610", place: ["চরপাড়া, ময়মনসিংহ", "Charpara, Mymensingh"] },
+];
+export type BurnDoc = { id: string; name: L; deg: string; unit: string; days: number[]; time: L; onCall?: boolean; kids?: boolean; phone: string; female?: boolean };
+export const BURN_DOCS: BurnDoc[] = [
+  { id: "bd1", name: ["অধ্যাপক ডা. হাসান মাহমুদ", "Prof. Dr. Hasan Mahmud"], deg: "MBBS, MS (Plastic Surgery)", unit: "b1", days: [0, 1, 2, 3, 4], time: ["সকাল ৯টা থেকে দুপুর ২টা", "9 am to 2 pm"], onCall: true, phone: "01000-000701" },
+  { id: "bd2", name: ["ডা. সামিয়া রহমান", "Dr. Samia Rahman"], deg: "MBBS, FCPS (Plastic Surgery)", unit: "b2", days: [0, 2, 4], time: ["বিকাল ৪টা থেকে রাত ৮টা", "4 pm to 8 pm"], onCall: true, kids: true, female: true, phone: "01000-000702" },
+  { id: "bd3", name: ["ডা. মোস্তফা কামাল", "Dr. Mostafa Kamal"], deg: "MBBS, MS (Burn & Plastic)", unit: "b3", days: [1, 3, 5], time: ["সন্ধ্যা ৬টা থেকে রাত ৯টা", "6 pm to 9 pm"], phone: "01000-000703" },
+  { id: "bd4", name: ["ডা. ফারজানা হক", "Dr. Farzana Haque"], deg: "MBBS, FCPS (Paediatric Surgery)", unit: "b1", days: [0, 1, 3, 5], time: ["সকাল ১০টা থেকে দুপুর ১টা", "10 am to 1 pm"], kids: true, female: true, phone: "01000-000704" },
+  { id: "bd5", name: ["ডা. রাশেদ চৌধুরী", "Dr. Rashed Chowdhury"], deg: "MBBS, MS (Plastic Surgery)", unit: "b4", days: [0, 1, 2, 3, 4, 5], time: ["সকাল ৯টা থেকে দুপুর ১টা", "9 am to 1 pm"], onCall: true, phone: "01000-000705" },
+  { id: "bd6", name: ["ডা. নাসির উদ্দিন", "Dr. Nasir Uddin"], deg: "MBBS, MS (Plastic Surgery)", unit: "b5", days: [0, 2, 4], time: ["বিকাল ৩টা থেকে সন্ধ্যা ৭টা", "3 pm to 7 pm"], phone: "01000-000706" },
+  { id: "bd7", name: ["ডা. তানজিলা আক্তার", "Dr. Tanzila Akter"], deg: "MBBS, FCPS (Surgery), Burn fellowship", unit: "b7", days: [1, 2, 4], time: ["সন্ধ্যা ৫টা থেকে রাত ৮টা", "5 pm to 8 pm"], onCall: true, female: true, phone: "01000-000707" },
+  { id: "bd8", name: ["ডা. আবু সাঈদ", "Dr. Abu Sayeed"], deg: "MBBS, MS (Plastic Surgery)", unit: "b6", days: [0, 1, 3], time: ["সকাল ১০টা থেকে দুপুর ২টা", "10 am to 2 pm"], phone: "01000-000708" },
+];

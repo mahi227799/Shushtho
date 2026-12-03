@@ -11,13 +11,13 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 
 | # | Route | Screen | What you can tap |
 |---|---|---|---|
-| 1 | `/` | Home | Family member switcher, বাং / EN switch, 3D SOS card, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
+| 1 | `/` | Home | Family member switcher, বাং / EN switch, three-dot menu (sign in, settings, privacy, help, report a bug or issue), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
 | 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
 | 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Rog Radar |
+| 7 | `/services/` | All services | 19 Bangladesh services with search and category filters: doctor, ambulance, emergency burn unit, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Rog Radar |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
 | 7c | `/doctors/` | Doctor | Every doctor in one list. Pick how to see them (video, audio or at the chamber), filter by specialty or female doctor, see fees per mode, pick a slot and payment, book (demo) |
 | 7d | `/serial/` | Doctor serial | Full doctor list with chamber days (week strip), hours, new and follow-up fees, area and "sits today" filters, take a serial number (demo) |
@@ -28,8 +28,11 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7i | `/vault/` | Health vault | Photograph or upload reports, prescriptions, X-rays, bills and vaccine cards, sort by type and family member. Files are kept only in the browser (IndexedDB), nothing is uploaded |
 | 7j | `/mental/` | Mental health | Psychologists and psychiatrists with phone numbers, days and hours, fees per mode and focus areas, book a session (demo), 999 / 16263 first |
 | 7k | `/clinics/` | Community clinic | Nearby government community clinics by upazila: open now, vaccine day, provider (CHCP), services, free medicines, referral hospital |
+| 7l | `/burn/` | Emergency burn unit | A pop-up bar at the top steps through on-the-spot burn first aid (links to the full guide). Red flags first, 999 / 16263 and the ambulance line, burn units by division with live-style ward / ICU / HDU bed counts (simulated in the browser), burn and plastic surgeons with numbers, alert the unit (demo) |
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
+| 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
+| 11 | `/settings/` | Settings | Profile (name, phone, email, gender, birth date, blood group, district, emergency contact), language, notifications, privacy toggles, download or delete my data, short privacy policy, helplines and FAQ, report a bug, report an issue, my reports, about and sign out |
 
 The first time the app opens, a **welcome screen** asks for the language, who the app is for (myself, mother, father, child) and offers to turn on alarm notifications. It shows once; "Replay welcome screen" in the laptop side panel shows it again.
 
@@ -61,8 +64,11 @@ app/
   services/page.tsx   7. All services
   first-aid/page.tsx  7b. First aid guides
   doctors/ serial/ lab/ pharmacy/ ambulance/ pregnancy/ vault/ mental/ clinics/   7c to 7k. Service screens
+  burn/page.tsx       7l. Emergency burn unit
   radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
+  login/page.tsx      10. Sign in / create account
+  settings/page.tsx   11. Settings
 components/
   Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
@@ -72,11 +78,13 @@ components/
   CameraCapture.tsx   Reusable camera box (back camera, upload, demo)
   RxScanner.tsx       Prescription photo flow: read, confirm, add medicines and alarms
   Dir.tsx             Shared pieces for the service directories (search, filters, sheet, demo call button, payment picker)
+  BurnLogo.tsx        Logo for the burn unit section
   MicIcon.tsx
 lib/
   i18n.tsx            বাংলা / English switch and number formatting
   alarms.tsx          Medicine schedule, alarm clock, sound, vibration, notifications
   demo.ts             Demo doctors, psychologists, labs, pharmacies, medicines, ambulances and clinics (all made up)
+  account.ts          Demo account kept in the browser (no server, no password stored)
   vault.ts            Health vault storage in the browser (IndexedDB) and photo compression
 ```
 

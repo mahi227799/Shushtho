@@ -8,6 +8,8 @@ import { Orb3D, Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { I, SlotIcon } from "@/components/Icon";
+import { BurnLogo } from "@/components/BurnLogo";
+import { initials, saveAccount, useAccount } from "@/lib/account";
 
 const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
@@ -31,6 +33,9 @@ function HomeBody() {
   const fmt = useFmtTime();
   const [who, setWho] = useState(FAMILY[0]);
   const [menu, setMenu] = useState(false);
+  const [more, setMore] = useState(false);
+  const { acc } = useAccount();
+  const firstName = acc ? acc.name.split(/\s+/)[0] : t("তানভীর", "Tanvir");
   useEffect(() => {
     const read = () => { const f = FAMILY.find((x) => x.id === localStorage.getItem("shushtho-for")); if (f) setWho(f); };
     read();
@@ -51,10 +56,44 @@ function HomeBody() {
           <div className="av" style={{ fontSize: init(who).length > 1 ? 11 : 16 }}>{init(who)}</div>
           <div>
             <b>{lang === "bn" ? ({ me: "নিজের জন্য", child: "সন্তানের জন্য" } as Record<string, string>)[who.id] ?? `${who.bn}র জন্য` : who.id === "me" ? "For myself" : `For ${who.en}`} ▾</b>
-            <small>{greet}, {t("তানভীর", "Tanvir")}</small>
+            <small>{greet}, {firstName}</small>
           </div>
         </button>
-        <LangSwitch compact />
+        <div className="row" style={{ gap: 8 }}>
+          <LangSwitch compact />
+          <button className="more-btn" onClick={() => { setMore(!more); setMenu(false); }} aria-expanded={more} aria-label={t("আরও অপশন", "More options")}><I n="more" size={20} /></button>
+        </div>
+        {more && (
+          <>
+            <div style={{ position: "fixed", inset: 0, zIndex: 29 }} onClick={() => setMore(false)} />
+            <div className="menu right" role="menu">
+              {acc ? (
+                <Link href="/settings/?s=profile" className="row" style={{ padding: 8, borderRadius: 12, gap: 10 }}>
+                  <div className="av" style={{ width: 34, height: 34, fontSize: 14 }}>{initials(acc.name)}</div>
+                  <div style={{ minWidth: 0 }}><b style={{ fontSize: 14 }}>{acc.name}</b><div className="small muted">{t("প্রোফাইল দেখুন", "View profile")}</div></div>
+                </Link>
+              ) : (
+                <Link href="/login/" className="btn g sm" style={{ margin: "4px 4px 6px", width: "auto" }}><I n="login" size={16} /> {t("সাইন ইন / অ্যাকাউন্ট খুলুন", "Sign in / Create account")}</Link>
+              )}
+              {[
+                { href: "/settings/", icon: "settings", bn: "সেটিংস", en: "Settings" },
+                { href: "/settings/?s=privacy", icon: "lock", bn: "গোপনীয়তা", en: "Privacy" },
+                { href: "/settings/?s=help", icon: "phonecall", bn: "সাহায্য ও হেল্পলাইন", en: "Help and helplines" },
+                { href: "/settings/?s=bug", icon: "bug", bn: "বাগ রিপোর্ট", en: "Report a bug" },
+                { href: "/settings/?s=issue", icon: "flag", bn: "সমস্যা জানান", en: "Report an issue" },
+              ].map((m) => (
+                <Link key={m.href} href={m.href} className="row" role="menuitem" style={{ padding: "10px 8px", borderRadius: 12, gap: 10, minHeight: 44, fontSize: 14 }}>
+                  <I n={m.icon} size={18} style={{ color: "var(--g)" }} /> {t(m.bn, m.en)}
+                </Link>
+              ))}
+              {acc && (
+                <button role="menuitem" onClick={() => { saveAccount(null); setMore(false); toast(t("সাইন আউট হয়েছে", "Signed out")); }} style={{ color: "var(--r)", gap: 10, minHeight: 44, fontSize: 14 }}>
+                  <I n="logout" size={18} /> {t("সাইন আউট", "Sign out")}
+                </button>
+              )}
+            </div>
+          </>
+        )}
         {menu && (
           <div className="menu">
             <div className="small muted" style={{ padding: "4px 8px" }}>{t("কার জন্য দেখছেন?", "Who are you caring for?")}</div>
@@ -96,6 +135,17 @@ function HomeBody() {
         <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
         <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
       </div>
+
+      {/* Emergency burn unit: its own section with its own logo */}
+      <Link href="/burn/" className="home-burn">
+        <BurnLogo size={54} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="row small" style={{ gap: 6, color: "#ffcfb3", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
+          <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.2 }}>{t("জরুরি বার্ন ইউনিট", "Emergency burn unit")}</div>
+          <div className="small" style={{ color: "#ffd9c4" }}>{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
+        </div>
+        <span style={{ color: "#ffb08a", fontSize: 22 }}>›</span>
+      </Link>
 
       {/* Rog Radar */}
       <Link href="/radar/" className="card" style={{ display: "block", background: "linear-gradient(90deg,#3A2A10,#1C1A10)", borderColor: "#5A4318", padding: "11px 14px" }}>

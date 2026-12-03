@@ -3,7 +3,7 @@ import {
   Activity, AlarmClock, Ambulance, ArrowRight, Baby, Bell, BellRing, Bike, Box, Brain, Bug, CalendarCheck, Camera, Check, CircleHelp, Clock,
   CloudSun, Droplet, FileText, FlaskConical, FolderHeart, Frown, GlassWater, Hand, HandHeart, HeartHandshake, HeartPulse, Hospital, House, Image, Landmark, LayoutGrid,
   Map, MapPin, Mic, Monitor, Moon, Phone, PhoneCall, Pill, Plane, Plus, QrCode, Radar, Search, ShieldAlert, ShieldCheck, Siren, Snowflake, Sparkles,
-  Stethoscope, Sun, Flame, Bandage, Bone, Waves, PersonStanding, Wind, ThermometerSun, ChevronRight, BriefcaseMedical, Ban, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, Star, Trash2, Upload, ShoppingCart, Building2, Apple, ClipboardList, Lock, Scale, type LucideIcon,
+  Stethoscope, Sun, Flame, Bandage, Bone, Waves, PersonStanding, Wind, ThermometerSun, ChevronRight, BriefcaseMedical, Ban, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, Star, Trash2, Upload, ShoppingCart, Building2, Apple, ClipboardList, Lock, Scale, EllipsisVertical, Settings, LogIn, LogOut, Mail, Eye, EyeOff, Flag, Download, KeyRound, Smartphone, Info, Pencil, BedDouble, Globe, type LucideIcon,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -16,6 +16,8 @@ const ICONS: Record<string, LucideIcon> = {
   flame: Flame, bandage: Bandage, bone: Bone, waves: Waves, person: PersonStanding, wind: Wind, heat: ThermometerSun, chevron: ChevronRight, firstaid: BriefcaseMedical, ban: Ban,
   user: User, userround: UserRound, users: Users, food: Utensils, video: Video, volume: Volume2, wallet: Wallet, worm: Worm, x: X, zap: Zap,
   star: Star, trash: Trash2, upload: Upload, cart: ShoppingCart, building: Building2, apple: Apple, list: ClipboardList, lock: Lock, scale: Scale,
+  more: EllipsisVertical, settings: Settings, login: LogIn, logout: LogOut, mail: Mail, eye: Eye, eyeoff: EyeOff, flag: Flag, download: Download,
+  key: KeyRound, smartphone: Smartphone, info: Info, pencil: Pencil, bed: BedDouble, globe: Globe,
 };
 
 export function I({ n, size = 18, stroke = 1.9, className, style }: { n: string; size?: number; stroke?: number; className?: string; style?: React.CSSProperties }) {
