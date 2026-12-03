@@ -169,8 +169,7 @@ export const CLINICS: Clinic[] = [
 ];
 export const UHC: L[] = [["সাভার উপজেলা স্বাস্থ্য কমপ্লেক্স", "Savar Upazila Health Complex"], ["কালিয়াকৈর উপজেলা স্বাস্থ্য কমপ্লেক্স", "Kaliakair Upazila Health Complex"], ["কেরানীগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স", "Keraniganj Upazila Health Complex"], ["রূপগঞ্জ উপজেলা স্বাস্থ্য কমপ্লেক্স", "Rupganj Upazila Health Complex"]];
 
-/* ---------------- Emergency burn units ---------------- */
-export const DIVISIONS: L[] = [["ঢাকা", "Dhaka"], ["চট্টগ্রাম", "Chattogram"], ["রাজশাহী", "Rajshahi"], ["খুলনা", "Khulna"], ["সিলেট", "Sylhet"], ["বরিশাল", "Barishal"], ["রংপুর", "Rangpur"], ["ময়মনসিংহ", "Mymensingh"]];
+/* ---------------- Emergency burn units (division index matches LOCS in lib/location.ts) ---------------- */
 export type BurnUnit = {
   id: string; name: L; div: number; govt: boolean; km: number; ward: [number, number]; icu: [number, number]; hdu: [number, number];
   kids: boolean; plastic: boolean; cost: L; phone: string; place: L;
