@@ -88,14 +88,32 @@ npm start          # serves ./out on http://localhost:3000
 
 ## AI and third-party tool disclosure (Rulebook 7.2)
 
-| Tool | Used for |
-|---|---|
-| Claude (Anthropic) | Helped write the code of this static mockup from the team's design docs and reference screens |
-| Next.js, React, TypeScript | Frontend framework |
-| Google Fonts (Hind Siliguri) | Bangla font |
+We list every AI tool, outside API and open-source tool used in this repo, and update it the same day a tool is added.
 
-No AI-generated images are used. Emoji are standard Unicode emoji.
+| Tool | Type | Used for |
+|---|---|---|
+| Claude (Anthropic) | AI tool | Helped write the code and README of this static mockup from the team's design docs and reference screens. The demo data (hospitals, doctors, prices) was also drafted with Claude and is labelled "Demo data" on screen |
+| Next.js, React, React DOM | Open source (MIT) | Frontend framework and static export |
+| TypeScript | Open source (Apache 2.0) | Type checking |
+| Google Fonts: Hind Siliguri | Open font (OFL) | Bangla and English text |
+| Vercel | Hosting | Public static deployment of the mockup |
+| Browser features (camera, notifications, vibration, Web Audio, local storage) | Built into the browser | Camera scan, medicine alarms and saving settings on the phone. No data is sent anywhere |
+
+No outside APIs are called and no AI runs in this mockup. There are no AI-generated images or videos; icons are standard Unicode emoji and hand-written SVG. If we add any AI-made image or video later, it will carry a clear "AI-generated" label.
+
+## Rulebook checklist for this mockup
+
+- Static frontend and docs only until Dec 11, 2026, 12:00 PM: `output: "export"`, no API routes, no server actions, no backend, no database, no AI calls
+- MIT licence in [`LICENSE`](LICENSE)
+- Every mock list shows a "Demo data" label
+- 999 and 16263 are one tap away on the emergency, hospital, dengue and services screens
+- Medical safety copy: "possible / signs of", never a diagnosis; red flags shown first; the medicine check only says "Looks OK", "Suspicious" or "Not found"; cheaper brands say "Same generic and strength. Ask your doctor or pharmacist before switching."; every explanation ends with "এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়"; guide screens show their source (DGHS, EPI, WHO)
+- Tap targets at least 48 px; বাংলা first with an English switch on every screen
 
 ## Medical disclaimer
 
 Shushtho gives information, not diagnosis. In an emergency call **999**. For health advice call **16263**. এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়।
+
+## License
+
+[MIT](LICENSE)

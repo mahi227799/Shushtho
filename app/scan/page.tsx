@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
+import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
 import { Pill3D } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
@@ -12,7 +12,7 @@ import { useAlarms } from "@/lib/alarms";
 const RESULTS = [
   { brand: "Napa 500", generic: "Paracetamol 500 mg", maker: "Beximco Pharma", forBn: "জ্বর ও ব্যথা", forEn: "Fever and pain", mrp: 12, per: "10", conf: 96, color: ["#22D39B", "#ECF4F1"],
     howBn: "৬ ঘণ্টা পর পর ১-২টি, খাবারের পরে। দিনে ৮টার বেশি নয়।", howEn: "1-2 tablets every 6 hours after food. No more than 8 a day.",
-    warnBn: "লিভারের রোগ থাকলে ডাক্তারকে জিজ্ঞেস করুন।", warnEn: "Ask a doctor if you have liver disease.", alt: null as null | { brand: string; save: number } },
+    warnBn: "লিভারের রোগ থাকলে ডাক্তারকে জিজ্ঞেস করুন।", warnEn: "With liver disease, ask a doctor first.", alt: null as null | { brand: string; save: number } },
   { brand: "Seclo 20", generic: "Omeprazole 20 mg", maker: "Square Pharma", forBn: "গ্যাস ও অম্বল", forEn: "Gas and acidity", mrp: 60, per: "10", conf: 91, color: ["#5AB8FF", "#B38CFF"],
     howBn: "দিনে ১-২ বার, খাবারের ৩০ মিনিট আগে।", howEn: "1-2 times a day, 30 minutes before food.",
     warnBn: "১৪ দিনের বেশি খেলে ডাক্তারের সাথে কথা বলুন।", warnEn: "Talk to a doctor before taking it for more than 14 days.", alt: { brand: "Omenix 20", save: 15 } },
@@ -122,7 +122,7 @@ function Body() {
     <>
       <TopBack title={t("ওষুধ স্ক্যান", "Scan medicine")} right={phase === "result" ? <ListenButton /> : undefined} />
       <div className="muted small" style={{ padding: "0 18px 10px" }}>
-        {t("পাতা বা বাক্সটা ফ্রেমের মধ্যে ধরুন। নাম, মাত্রা আর আসল কি না দেখাবো।", "Hold the strip or box inside the frame. We show the name, strength and whether it looks genuine.")}
+        {t("পাতা বা বাক্সটা ফ্রেমের মধ্যে ধরুন। নাম, মাত্রা আর ঠিক আছে কি না দেখাবো।", "Hold the strip or box inside the frame. We show the name, strength and whether it looks OK.")}
       </div>
 
       <div className="cam">
@@ -197,8 +197,8 @@ function Body() {
             </div>
             <div className="row" style={{ gap: 8, marginTop: 12 }}>
               <div style={{ flex: 1, background: "var(--gd)", border: "1px solid #1e6b52", borderRadius: 14, padding: 10 }}>
-                <div className="small" style={{ color: "var(--g)", fontWeight: 700 }}>✓ {t("আসল মনে হচ্ছে", "Looks genuine")}</div>
-                <div className="muted" style={{ fontSize: 11 }}>{t("রেজিস্ট্রেশন নম্বর মিলেছে, মেয়াদ আছে", "Registration matches, not expired")}</div>
+                <div className="small" style={{ color: "var(--g)", fontWeight: 700 }}>✓ {t("ঠিক আছে মনে হচ্ছে", "Looks OK")}</div>
+                <div className="muted" style={{ fontSize: 11 }}>{t("রেজিস্ট্রেশন নম্বর মিলেছে, মেয়াদ আছে। নিশ্চিত হতে ফার্মাসিস্টকে দেখান।", "Registration matches, not expired. Show a pharmacist to be sure.")}</div>
               </div>
               <div style={{ flex: 1, background: "var(--s2)", borderRadius: 14, padding: 10 }}>
                 <div className="small muted">{t("সরকারি দাম (MRP)", "Govt. price (MRP)")}</div>
@@ -214,7 +214,7 @@ function Body() {
                 <span style={{ fontSize: 18 }}>💰</span>
                 <div style={{ flex: 1 }}>
                   <b style={{ color: "var(--g)", fontSize: 14 }}>{t("সস্তা বিকল্প: ", "Cheaper option: ")}{r.alt.brand}</b>
-                  <div className="muted" style={{ fontSize: 11 }}>{t("একই ওষুধ, ফার্মাসিস্টকে জিজ্ঞেস করুন", "Same medicine, ask your pharmacist")}</div>
+                  <div className="muted" style={{ fontSize: 11 }}>{t("একই জেনেরিক, একই মাত্রা। বদলানোর আগে ডাক্তার বা ফার্মাসিস্টকে জিজ্ঞেস করুন।", "Same generic and strength. Ask your doctor or pharmacist before switching.")}</div>
                 </div>
                 <b style={{ color: "var(--g)" }}>-{money(r.alt.save)}</b>
               </div>
@@ -232,7 +232,7 @@ function Body() {
           </div>
         </div>
       )}
-      <div className="disclaimer" style={{ paddingTop: 12 }}>{t("ডেমো ফলাফল · এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়", "Demo result · for information, not a substitute for a doctor")}</div>
+      <Disclaimer />
     </>
   );
 }

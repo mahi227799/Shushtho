@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ListenButton, Phone, TopBack } from "@/components/Phone";
+import { Disclaimer, EmergencyCalls, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
 import { Tilt } from "@/components/Fx";
 
@@ -36,6 +36,26 @@ export default function Dengue() {
     <Phone tab="home">
       <TopBack title={t("ডেঙ্গু শিল্ড", "Dengue Shield")} right={<ListenButton />} />
 
+      {warn ? (
+        <div key="warn" className="card fade-in" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
+          <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.9 }}>⚠ {t("সতর্ক সংকেত পাওয়া গেছে", "Warning sign found")}</div>
+          <div style={{ fontSize: 21, fontWeight: 700, margin: "4px 0 8px" }}>{t("এখনই হাসপাতালে যান", "Go to hospital now")}</div>
+          <Link href="/hospital/" className="btn w sm">{t("ডেঙ্গু বেড আছে এমন হাসপাতাল →", "Hospitals with dengue beds →")}</Link>
+        </div>
+      ) : (
+        <div key="ok" className="card fade-in" style={{ background: "linear-gradient(135deg,#0B3B2E,#112A23)", borderColor: "#1E6B52" }}>
+          <div className="row">
+            <span className="ic" style={{ background: "var(--gd)" }}>✓</span>
+            <div>
+              <b style={{ color: "var(--g)" }}>{t("আজ কোনো সতর্ক সংকেত নেই", "No warning signs today")}</b>
+              <div className="muted small">{t("পানি খান, বিশ্রাম নিন। কাল আবার চেক করুন।", "Drink fluids and rest. Check again tomorrow.")}</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <EmergencyCalls />
+
       <div className="card" style={{ textAlign: "center", padding: 16 }}>
         <div className="muted" style={{ fontSize: 13 }}>{t("জ্বরের কত দিন? (চাপ দিয়ে বদলান)", "Day of fever? (tap to change)")}</div>
         <div style={{ display: "flex", justifyContent: "center", gap: 7, margin: "10px 0", alignItems: "center" }}>
@@ -56,24 +76,6 @@ export default function Dengue() {
           {risky ? t("দিন ৩ থেকে ৭: সবচেয়ে ঝুঁকির সময়। জ্বর কমলেও সাবধান।", "Days 3 to 7 are the riskiest. Stay alert even if the fever drops.") : t("প্রথম ২ দিন: বিশ্রাম, পানি, শুধু প্যারাসিটামল।", "First 2 days: rest, fluids, only paracetamol.")}
         </div>
       </div>
-
-      {warn ? (
-        <div key="warn" className="card fade-in" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
-          <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.9 }}>⚠ {t("সতর্ক সংকেত পাওয়া গেছে", "Warning sign found")}</div>
-          <div style={{ fontSize: 21, fontWeight: 700, margin: "4px 0 8px" }}>{t("এখনই হাসপাতালে যান", "Go to hospital now")}</div>
-          <Link href="/hospital/" className="btn w sm">{t("ডেঙ্গু বেড আছে এমন হাসপাতাল →", "Hospitals with dengue beds →")}</Link>
-        </div>
-      ) : (
-        <div key="ok" className="card fade-in" style={{ background: "linear-gradient(135deg,#0B3B2E,#112A23)", borderColor: "#1E6B52" }}>
-          <div className="row">
-            <span className="ic" style={{ background: "var(--gd)" }}>✓</span>
-            <div>
-              <b style={{ color: "var(--g)" }}>{t("আজ কোনো সতর্ক সংকেত নেই", "No warning signs today")}</b>
-              <div className="muted small">{t("পানি খান, বিশ্রাম নিন। কাল আবার চেক করুন।", "Drink fluids and rest. Check again tomorrow.")}</div>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="section-h" style={{ fontSize: 14 }}>{t("আজকের চেকলিস্ট", "Today's checklist")}</div>
       <div className="card" style={{ padding: "4px 14px" }}>
@@ -123,7 +125,7 @@ export default function Dengue() {
         </div>
         <div className="bar" style={{ marginTop: 8 }}><b style={{ width: `${glasses * 10}%`, background: "linear-gradient(90deg,#5AB8FF,#22D39B)" }} /></div>
       </div>
-      <div className="disclaimer">{t("সূত্র: DGHS জাতীয় ডেঙ্গু গাইডলাইন · এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়", "Source: DGHS national dengue guideline · for information, not a substitute for a doctor")}</div>
+      <Disclaimer source={["DGHS জাতীয় ডেঙ্গু গাইডলাইন", "DGHS national dengue guideline"]} />
     </Phone>
   );
 }

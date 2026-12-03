@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Phone, TopBack, useToast } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 
@@ -17,7 +17,7 @@ const CATS: { id: Cat; bn: string; en: string }[] = [
 ];
 
 type Row = [string, string, string, string]; // label bn, label en, value bn, value en
-type Svc = { id: string; cat: Cat; icon: string; bg: string; bn: string; en: string; subBn: string; subEn: string; descBn: string; descEn: string; rows: Row[]; actBn: string; actEn: string; doneBn: string; doneEn: string; href?: string };
+type Svc = { id: string; cat: Cat; icon: string; bg: string; bn: string; en: string; subBn: string; subEn: string; descBn: string; descEn: string; rows: Row[]; actBn: string; actEn: string; doneBn: string; doneEn: string; href?: string; src?: [string, string] };
 
 /* Demo data. Prices are rough Dhaka ranges for illustration only. */
 const SERVICES: Svc[] = [
@@ -48,11 +48,11 @@ const SERVICES: Svc[] = [
   { id: "maternal", cat: "mother", icon: "🤰", bg: "#3a1a33", bn: "মায়ের যত্ন", en: "Pregnancy care", subBn: "ANC চেকআপ ট্র্যাকার", subEn: "ANC check-up tracker",
     descBn: "গর্ভকালীন ৪টি চেকআপের তারিখ মনে করিয়ে দেবে, বিপদ চিহ্ন দেখাবে আর কাছের প্রসূতি সেবা কেন্দ্র খুঁজে দেবে।", descEn: "Reminds you of the 4 antenatal check-ups, shows danger signs and finds the nearest maternity centre.",
     rows: [["সপ্তাহ", "Week", "২৮ সপ্তাহ", "Week 28"], ["পরের চেকআপ", "Next check-up", "১৫ ডিসেম্বর", "15 December"], ["বিপদ চিহ্ন", "Danger signs", "রক্তপাত, খিঁচুনি, তীব্র মাথাব্যথা", "Bleeding, fits, severe headache"]],
-    actBn: "চেকআপ রিমাইন্ডার চালু", actEn: "Turn on check-up reminders", doneBn: "🤰 রিমাইন্ডার চালু হয়েছে (ডেমো)", doneEn: "🤰 Reminders on (demo)" },
+    src: ["DGHS মাতৃস্বাস্থ্য নির্দেশিকা ও WHO", "DGHS maternal health guidance and WHO"], actBn: "চেকআপ রিমাইন্ডার চালু", actEn: "Turn on check-up reminders", doneBn: "🤰 রিমাইন্ডার চালু হয়েছে (ডেমো)", doneEn: "🤰 Reminders on (demo)" },
   { id: "vaccine", cat: "mother", icon: "💉", bg: "#14304a", bn: "টিকার সময়সূচি", en: "Vaccine schedule", subBn: "EPI · শিশুর টিকা", subEn: "EPI · child vaccines",
     descBn: "সরকারি EPI সময়সূচি অনুযায়ী শিশুর টিকার তারিখ মনে করিয়ে দেবে। কাছের টিকা কেন্দ্র দেখাবে।", descEn: "Reminds you of your child's vaccines on the national EPI schedule and shows the nearest centre.",
     rows: [["জন্মের পর", "At birth", "BCG ✓", "BCG ✓"], ["৬, ১০, ১৪ সপ্তাহ", "6, 10, 14 weeks", "পেন্টা, PCV, OPV ✓", "Penta, PCV, OPV ✓"], ["৯ মাস", "9 months", "MR (হাম-রুবেলা) · ১০ দিন পরে", "MR (measles-rubella) · in 10 days"], ["১৫ মাস", "15 months", "MR ২য় ডোজ", "MR 2nd dose"]],
-    actBn: "টিকা রিমাইন্ডার চালু", actEn: "Turn on vaccine reminders", doneBn: "💉 MR টিকার রিমাইন্ডার সেট (ডেমো)", doneEn: "💉 MR vaccine reminder set (demo)" },
+    src: ["EPI, DGHS", "EPI, DGHS"], actBn: "টিকা রিমাইন্ডার চালু", actEn: "Turn on vaccine reminders", doneBn: "💉 MR টিকার রিমাইন্ডার সেট (ডেমো)", doneEn: "💉 MR vaccine reminder set (demo)" },
   { id: "ncd", cat: "care", icon: "❤️", bg: "#3a1219", bn: "সুগার ও প্রেশার", en: "Sugar & BP", subBn: "রোজকার রিডিং", subEn: "Daily readings",
     descBn: "ডায়াবেটিস আর উচ্চ রক্তচাপের রিডিং লিখে রাখুন। বিপজ্জনক রিডিং হলে সতর্ক করবে, ডাক্তারকে রিপোর্ট দেখাতে পারবেন।", descEn: "Log diabetes and blood pressure readings. Get a warning for dangerous readings and share a report with your doctor.",
     rows: [["প্রেশার আজ", "BP today", "১৩৮/৮৮", "138/88"], ["সুগার (খালি পেটে)", "Fasting sugar", "৭.২ mmol/L", "7.2 mmol/L"], ["৭ দিনের গড়", "7-day average", "ভালোর দিকে ↓", "Improving ↓"]],
@@ -64,7 +64,7 @@ const SERVICES: Svc[] = [
   { id: "mental", cat: "care", icon: "🧠", bg: "#1e2a45", bn: "মন খারাপ?", en: "Mental health", subBn: "কাউন্সেলরের সাথে কথা", subEn: "Talk to a counsellor",
     descBn: "গোপনে প্রশিক্ষিত কাউন্সেলরের সাথে কথা বলুন। নিজের ক্ষতির চিন্তা এলে এখনই ৯৯৯ এ কল করুন।", descEn: "Talk privately with a trained counsellor. If you think of harming yourself, call 999 now.",
     rows: [["সময়", "Hours", "প্রতিদিন সকাল ৯টা থেকে রাত ১১টা", "Daily 9 AM to 11 PM"], ["গোপনীয়তা", "Privacy", "নাম ছাড়াই কথা বলা যায়", "You can stay anonymous"]],
-    actBn: "কথা বলুন", actEn: "Start talking", doneBn: "🧠 কাউন্সেলর সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "🧠 Connecting to a counsellor (demo)" },
+    src: ["WHO", "WHO"], actBn: "কথা বলুন", actEn: "Start talking", doneBn: "🧠 কাউন্সেলর সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "🧠 Connecting to a counsellor (demo)" },
   { id: "clinic", cat: "govt", icon: "🏛️", bg: "#12301f", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine",
     descBn: "কাছের কমিউনিটি ক্লিনিক, উপজেলা স্বাস্থ্য কমপ্লেক্স আর সরকারি হাসপাতাল খুঁজুন। খোলার সময় আর ফ্রি সেবা দেখুন।", descEn: "Find the nearest community clinic, upazila health complex or government hospital, with hours and free services.",
     rows: [["কাছের ক্লিনিক", "Nearest clinic", "১.২ কিমি", "1.2 km"], ["খোলা", "Open", "শনি থেকে বৃহস্পতি, ৯টা থেকে ৩টা", "Sat to Thu, 9 AM to 3 PM"], ["ফ্রি", "Free", "৩০ ধরনের ওষুধ, টিকা, প্রসূতি সেবা", "30 medicines, vaccines, maternal care"]],
@@ -72,7 +72,7 @@ const SERVICES: Svc[] = [
   { id: "snake", cat: "urgent", icon: "🐍", bg: "#2a3a10", bn: "সাপে কামড়", en: "Snakebite", subBn: "অ্যান্টিভেনম কোথায়", subEn: "Where is antivenom",
     descBn: "ওঝার কাছে যাবেন না। নড়াচড়া কম করুন, শক্ত বাঁধন দেবেন না। অ্যান্টিভেনম আছে এমন হাসপাতালে এখনই যান।", descEn: "Do not go to a traditional healer. Keep still, do not tie tightly. Go now to a hospital that has antivenom.",
     rows: [["কাছের অ্যান্টিভেনম", "Nearest antivenom", "উপজেলা স্বাস্থ্য কমপ্লেক্স, ১৪ কিমি", "Upazila health complex, 14 km"], ["অডিও গাইড", "Audio guide", "বাংলায় প্রাথমিক চিকিৎসা", "First aid in Bangla"]],
-    actBn: "হাসপাতাল দেখান", actEn: "Show hospital", doneBn: "🏥 ঠিক হাসপাতাল খোলা হচ্ছে", doneEn: "🏥 Opening Thik Hospital", href: "/hospital/" },
+    src: ["DGHS জাতীয় সাপের কামড় চিকিৎসা গাইডলাইন", "DGHS national snakebite guideline"], actBn: "হাসপাতাল দেখান", actEn: "Show hospital", doneBn: "🏥 ঠিক হাসপাতাল খোলা হচ্ছে", doneEn: "🏥 Opening Thik Hospital", href: "/hospital/" },
   { id: "vault", cat: "care", icon: "🗂️", bg: "var(--s3)", bn: "হেলথ ভল্ট", en: "Health vault", subBn: "রিপোর্ট ও প্রেসক্রিপশন", subEn: "Reports & prescriptions",
     descBn: "পরিবারের সবার রিপোর্ট, প্রেসক্রিপশন আর টিকার কার্ড এক জায়গায়। ডাক্তারকে QR কোড দিয়ে দেখান।", descEn: "Every family member's reports, prescriptions and vaccine cards in one place. Show them to a doctor with a QR code.",
     rows: [["সেভ করা", "Saved", "২৩টি ডকুমেন্ট", "23 documents"], ["জরুরি কার্ড", "Emergency card", "রক্তের গ্রুপ, অ্যালার্জি, ওষুধ", "Blood group, allergies, medicines"]],
@@ -160,7 +160,8 @@ function Body() {
           <a href="tel:109" className="btn o sm" style={{ flex: 1 }}>১০৯</a>
         </div>
       </div>
-      <div className="disclaimer">{t("ডেমো ডেটা · দাম আনুমানিক", "Demo data · prices are rough estimates")}</div>
+      <div className="disclaimer">{t("দাম আনুমানিক", "Prices are rough estimates")}</div>
+      <Disclaimer />
 
       {open && <div className="scrim" onClick={() => setOpen(null)} />}
       {open && (
@@ -175,6 +176,7 @@ function Body() {
             <button className="back" onClick={() => setOpen(null)} aria-label={t("বন্ধ করুন", "Close")}>✕</button>
           </div>
           <div style={{ fontSize: 14, marginBottom: 10 }}>{t(open.descBn, open.descEn)}</div>
+          {open.src && <div className="small muted" style={{ marginTop: -4, marginBottom: 10 }}>{t("সূত্র: ", "Source: ")}{t(open.src[0], open.src[1])}</div>}
 
           {open.id === "blood" && (
             <div style={{ marginBottom: 10 }}>

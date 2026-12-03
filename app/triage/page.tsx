@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LangSwitch, Phone } from "@/components/Phone";
+import { Disclaimer, LangSwitch, Phone } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
@@ -125,15 +125,6 @@ export default function Triage() {
           </div>
         )}
 
-        <div style={{ padding: "0 14px 6px" }} className="small muted">{t("অথবা লক্ষণ বেছে নিন:", "Or pick the symptoms:")}</div>
-        <div style={{ padding: "0 14px 12px", display: "flex", flexWrap: "wrap", gap: 7 }}>
-          {CHIPS.map((c) => (
-            <button key={c.id} className={"chip " + (sel.has(c.id) ? "r" : "n")} onClick={() => toggle(c.id)} aria-pressed={sel.has(c.id)}>
-              {sel.has(c.id) && "✓ "}{t(c.bn, c.en)}
-            </button>
-          ))}
-        </div>
-
         {res && (
           <div style={{ margin: "0 14px 12px" }}>
             <Tilt key={res.title[0]} max={8} className="card fade-in" style={{ margin: 0, background: res.tone === "r" ? "linear-gradient(135deg,#3A1219,#1A0D10)" : "linear-gradient(135deg,#3A2A10,#1C170E)", borderColor: res.tone === "r" ? "#6A1E2A" : "#6A4E1C" }}>
@@ -150,14 +141,23 @@ export default function Triage() {
           </div>
         )}
 
-        <div style={{ padding: "0 14px" }}>
+        <div style={{ padding: "0 14px 14px" }}>
           {res && <Link href="/hospital/" className="btn g fade-in" style={{ marginBottom: 10 }}>{t("ঠিক হাসপাতাল খুঁজুন →", "Find the right hospital →")}</Link>}
           <div className="row" style={{ gap: 10 }}>
             <a href="tel:999" className="btn r" style={{ flex: 1 }}>📞 {t("৯৯৯", "999")}</a>
             <a href="tel:16263" className="btn o" style={{ flex: 1 }}>📞 {t("১৬২৬৩", "16263")}</a>
           </div>
         </div>
-        <div className="disclaimer" style={{ paddingTop: 12 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়", "For information only, not a substitute for a doctor")}</div>
+        <div style={{ padding: "0 14px 6px" }} className="small muted">{t("অথবা লক্ষণ বেছে নিন:", "Or pick the symptoms:")}</div>
+        <div style={{ padding: "0 14px 12px", display: "flex", flexWrap: "wrap", gap: 7 }}>
+          {CHIPS.map((c) => (
+            <button key={c.id} className={"chip " + (sel.has(c.id) ? "r" : "n")} onClick={() => toggle(c.id)} aria-pressed={sel.has(c.id)}>
+              {sel.has(c.id) && "✓ "}{t(c.bn, c.en)}
+            </button>
+          ))}
+        </div>
+
+        <Disclaimer />
       </div>
     </Phone>
   );

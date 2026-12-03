@@ -131,6 +131,29 @@ export function TopBack({ title, right, back = "/" }: { title: React.ReactNode; 
   );
 }
 
+/** Medical disclaimer (Bangla always, rules.md 2.11) + optional source (2.7) + "Demo data" label (2.13). */
+export function Disclaimer({ source, demo = true }: { source?: [string, string]; demo?: boolean }) {
+  const { t, lang } = useLang();
+  return (
+    <div className="disclaimer" style={{ paddingTop: 12 }}>
+      {source && <div>{t("সূত্র: ", "Source: ")}{t(source[0], source[1])}</div>}
+      <div>এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়</div>
+      {lang === "en" && <div>This is for information, not a replacement for a doctor&apos;s advice.</div>}
+      {demo && <div style={{ marginTop: 6 }}><span className="demo">{t("ডেমো ডেটা", "Demo data")}</span></div>}
+    </div>
+  );
+}
+
+export function EmergencyCalls() {
+  const { t } = useLang();
+  return (
+    <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
+      <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>📞 {t("৯৯৯ জরুরি", "999 Emergency")}</a>
+      <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}>📞 {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
+    </div>
+  );
+}
+
 export function ListenButton() {
   const [on, setOn] = useState(false);
   const { t } = useLang();

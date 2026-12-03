@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LangSwitch, Phone, useToast } from "@/components/Phone";
+import { Disclaimer, LangSwitch, Phone, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 
@@ -154,8 +154,9 @@ function HospitalBody() {
         <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("🚑 ৩টি যাচাই করা অ্যাম্বুলেন্স কাছে আছে (ডেমো)", "🚑 3 verified ambulances nearby (demo)"))}>🚑 {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
         <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("📍 লোকেশন পরিবারকে পাঠানো হয়েছে (ডেমো)", "📍 Location sent to family (demo)"))}>📍 {t("শেয়ার", "Share")}</button>
         <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>📞 {t("৯৯৯", "999")}</a>
+        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}>📞 {t("১৬২৬৩", "16263")}</a>
       </div>
-      <div className="disclaimer" style={{ paddingTop: 12 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়", "For information only, not a substitute for a doctor")}</div>
+      <Disclaimer />
 
       {sheet && <div className="scrim" onClick={() => setSheet(null)} />}
       {sheet === "alert" && (

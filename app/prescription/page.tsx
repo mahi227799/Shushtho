@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
+import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
 import { Tilt } from "@/components/Fx";
@@ -145,7 +145,7 @@ function Body() {
                       <span style={{ fontSize: 18 }}>💰</span>
                       <div>
                         <b style={{ color: "var(--g)", fontSize: 14 }}>{t("সস্তা বিকল্প: ", "Cheaper option: ")}{m.cheaper.brand}</b>
-                        <div className="muted" style={{ fontSize: 11.5 }}>{t("একই ওষুধ, একই মাত্রা", "Same medicine, same strength")}</div>
+                        <div className="muted" style={{ fontSize: 11.5 }}>{t("একই জেনেরিক, একই মাত্রা", "Same generic and strength")}</div>
                       </div>
                       <div className="sp" />
                       <div style={{ textAlign: "right" }}>
@@ -210,7 +210,7 @@ function Body() {
           {reminder ? t("✓ অ্যালার্ম চালু আছে", "✓ Alarms on") : t("⏰ অ্যালার্ম চালু", "⏰ Turn on alarms")}
         </button>
       </div>
-      <div className="disclaimer" style={{ paddingTop: 12 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয় · ডেমো ডেটা", "For information only, not a substitute for a doctor · demo data")}</div>
+      <Disclaimer />
     </>
   );
 }
