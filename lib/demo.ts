@@ -6,20 +6,21 @@ import type { L, Pay } from "@/components/Dir";
 export const AREAS: L[] = [["মিরপুর", "Mirpur"], ["ধানমন্ডি", "Dhanmondi"], ["উত্তরা", "Uttara"], ["মোহাম্মদপুর", "Mohammadpur"], ["গুলশান", "Gulshan"], ["বাড্ডা", "Badda"], ["পুরান ঢাকা", "Old Dhaka"], ["যাত্রাবাড়ী", "Jatrabari"]];
 
 /* ---------------- Doctors ---------------- */
-export type Spec = "medicine" | "child" | "gynae" | "heart" | "skin" | "ent" | "ortho" | "diabetes" | "eye";
+export type Spec = "medicine" | "child" | "gynae" | "heart" | "neuro" | "skin" | "ent" | "ortho" | "diabetes" | "eye";
 export const SPECS: { id: Spec | "all"; l: L; icon: string }[] = [
   { id: "all", l: ["সব", "All"], icon: "grid" },
   { id: "medicine", l: ["মেডিসিন", "Medicine"], icon: "steth" },
   { id: "child", l: ["শিশু", "Child"], icon: "baby" },
   { id: "gynae", l: ["গাইনি", "Gynae"], icon: "heart" },
   { id: "heart", l: ["হৃদরোগ", "Heart"], icon: "activity" },
+  { id: "neuro", l: ["নিউরো", "Neuro"], icon: "brain" },
   { id: "diabetes", l: ["ডায়াবেটিস", "Diabetes"], icon: "droplet" },
   { id: "skin", l: ["চর্ম", "Skin"], icon: "hand" },
   { id: "ent", l: ["নাক কান গলা", "ENT"], icon: "volume" },
   { id: "ortho", l: ["হাড় ও জোড়া", "Bone & joint"], icon: "bone" },
   { id: "eye", l: ["চোখ", "Eye"], icon: "sun" },
 ];
-export const SPEC_TONE: Record<Spec, string> = { medicine: "teal", child: "blue", gynae: "pink", heart: "red", diabetes: "amber", skin: "purple", ent: "green", ortho: "slate", eye: "blue" };
+export const SPEC_TONE: Record<Spec, string> = { medicine: "teal", child: "blue", gynae: "pink", heart: "red", neuro: "purple", diabetes: "amber", skin: "purple", ent: "green", ortho: "slate", eye: "blue" };
 
 export type Doctor = {
   id: string; name: L; deg: string; spec: Spec; hosp: L; area: number; exp: number; rating: number; female?: boolean;
@@ -43,6 +44,8 @@ export const DOCTORS: Doctor[] = [
   { id: "d14", name: ["ডা. ইমরান হোসেন", "Dr. Imran Hossain"], deg: "MBBS, CCD (Diabetes)", spec: "diabetes", hosp: ["বাড্ডা জেনারেল হাসপাতাল", "Badda General Hospital"], area: 5, exp: 6, rating: 4.3, video: 400, audio: 300, chamber: 500, follow: 300, days: [0, 1, 2, 3, 4, 5, 6], time: ["সন্ধ্যা ৭টা থেকে রাত ১০টা", "7 pm to 10 pm"], online: true, next: ["এখন অনলাইন", "Online now"], phone: "01000-000124" },
   { id: "d15", name: ["ডা. রুবিনা ইয়াসমিন", "Dr. Rubina Yasmin"], deg: "MBBS, MD (Dermatology)", spec: "skin", hosp: ["উত্তরা কেয়ার হাসপাতাল", "Uttara Care Hospital"], area: 2, exp: 12, rating: 4.7, female: true, video: 800, chamber: 1200, follow: 700, days: [0, 3, 5], time: ["বিকাল ৪টা থেকে সন্ধ্যা ৭টা", "4 pm to 7 pm"], next: ["শনিবার বিকাল ৪টা", "Saturday 4 pm"], phone: "01000-000125" },
   { id: "d16", name: ["ডা. অনুপ কুমার পাল", "Dr. Anup Kumar Pal"], deg: "MBBS, MS (Orthopaedics)", spec: "ortho", hosp: ["সিটি হেলথ পয়েন্ট", "City Health Point"], area: 6, exp: 22, rating: 4.8, audio: 500, chamber: 1000, follow: 600, days: [1, 3, 4], time: ["সন্ধ্যা ৬টা থেকে রাত ৯টা", "6 pm to 9 pm"], next: ["কাল সন্ধ্যা ৬টা", "Tomorrow 6 pm"], phone: "01000-000126" },
+  { id: "d17", name: ["ডা. মাহবুব আলম", "Dr. Mahbub Alam"], deg: "MBBS, MD (Neurology)", spec: "neuro", hosp: ["সেবা নিউরো হাসপাতাল", "Sheba Neuro Hospital"], area: 0, exp: 17, rating: 4.9, video: 1000, chamber: 1500, follow: 1000, days: [0, 2, 4], time: ["বিকাল ৫টা থেকে রাত ৯টা", "5 pm to 9 pm"], next: ["আজ রাত ৮টা", "Today 8 pm"], phone: "01000-000127" },
+  { id: "d18", name: ["ডা. শিরিন আক্তার", "Dr. Shirin Akter"], deg: "MBBS, FCPS (Neurology)", spec: "neuro", hosp: ["নিরাময় হাসপাতাল", "Niramoy Hospital"], area: 1, exp: 10, rating: 4.7, female: true, video: 800, audio: 600, chamber: 1200, follow: 800, days: [1, 3, 5], time: ["বিকাল ৪টা থেকে রাত ৮টা", "4 pm to 8 pm"], online: true, next: ["এখন অনলাইন", "Online now"], phone: "01000-000128" },
 ];
 
 /* ---------------- Mental health ---------------- */

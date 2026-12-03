@@ -11,7 +11,8 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 
 | # | Route | Screen | What you can tap |
 |---|---|---|---|
-| 1 | `/` | Home | Family member switcher, বাং / EN switch, three-dot menu (sign in, settings, privacy, help, report a bug or issue), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
+| 1 | `/` | Home | Family member switcher, বাং / EN switch, three-dot menu (sign in, settings, privacy, help, report a bug or issue), search bar with 12 problem categories (typed symptoms suggest a category, emergency words show a 999 prompt first), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
+| 1b | `/care/?c=` | Problem category | Heart, neuro (brain), gynae, medicine, child, burns, mental, bone and joint, skin, diabetes, ENT, eye. Each shows danger signs and 999 first where it applies, then only the matching specialists, hospitals equipped for it (cath lab, CT and neurologist, labour room, NICU / PICU, burn unit), usual tests with prices, and related services |
 | 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
 | 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
@@ -56,6 +57,7 @@ app/
   layout.tsx          Root layout, font, metadata
   globals.css         Design tokens and all styles
   page.tsx            1. Home
+  care/page.tsx       1b. Problem category
   triage/page.tsx     2. Emergency voice triage
   hospital/page.tsx   3. Thik Hospital
   prescription/page.tsx  4. Prescription
@@ -79,11 +81,15 @@ components/
   RxScanner.tsx       Prescription photo flow: read, confirm, add medicines and alarms
   Dir.tsx             Shared pieces for the service directories (search, filters, sheet, demo call button, payment picker)
   BurnLogo.tsx        Logo for the burn unit section
+  HomeSearch.tsx      Home search bar with problem categories
+  LocationPicker.tsx  Manual location picker (burn unit)
   MicIcon.tsx
 lib/
   i18n.tsx            বাংলা / English switch and number formatting
   alarms.tsx          Medicine schedule, alarm clock, sound, vibration, notifications
   demo.ts             Demo doctors, psychologists, labs, pharmacies, medicines, ambulances and clinics (all made up)
+  categories.ts       Problem categories, search words, emergency words, demo hospitals and what they can do
+  location.ts         Divisions, districts and areas for the location picker
   account.ts          Demo account kept in the browser (no server, no password stored)
   vault.ts            Health vault storage in the browser (IndexedDB) and photo compression
 ```

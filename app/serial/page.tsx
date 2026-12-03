@@ -29,6 +29,8 @@ function Body() {
     const id = new URLSearchParams(window.location.search).get("d");
     const d = DOCTORS.find((x) => x.id === id);
     if (d) setOpen(d);
+    const sp = new URLSearchParams(window.location.search).get("spec");
+    if (sp && SPECS.some((x) => x.id === sp)) setSpec(sp as Spec);
   }, []);
 
   const list = useMemo(() => {

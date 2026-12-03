@@ -9,6 +9,7 @@ import { useLang } from "@/lib/i18n";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { I, SlotIcon } from "@/components/Icon";
 import { BurnLogo } from "@/components/BurnLogo";
+import { HomeSearch } from "@/components/HomeSearch";
 import { initials, saveAccount, useAccount } from "@/lib/account";
 
 const FAMILY = [
@@ -112,6 +113,9 @@ function HomeBody() {
           </div>
         )}
       </div>
+
+      {/* Search with problem categories */}
+      <HomeSearch />
 
       {/* SOS hero with 3D orb */}
       <Link href="/triage/" style={{ display: "block", margin: "4px 14px 12px" }}>

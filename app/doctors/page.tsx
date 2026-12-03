@@ -36,6 +36,8 @@ function Body() {
   useEffect(() => {
     const m = new URLSearchParams(window.location.search).get("m");
     if (m === "video" || m === "audio" || m === "chamber") setMode(m);
+    const sp = new URLSearchParams(window.location.search).get("spec");
+    if (sp && SPECS.some((x) => x.id === sp)) setSpec(sp as Spec);
   }, []);
 
   const list = useMemo(() => {
