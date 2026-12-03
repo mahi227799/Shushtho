@@ -17,9 +17,9 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Dengue Shield |
+| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Rog Radar |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
-| 8 | `/dengue/` | Dengue Shield | Pick the fever day, answer warning signs (red banner only when a sign is "yes"), platelet trend, water/ORS counter |
+| 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 
 The first time the app opens, a **welcome screen** asks for the language, who the app is for (myself, mother, father, child) and offers to turn on alarm notifications. It shows once; "Replay welcome screen" in the laptop side panel shows it again.
@@ -51,7 +51,7 @@ app/
   reminders/page.tsx  6. Medicine alarms
   services/page.tsx   7. All services
   first-aid/page.tsx  7b. First aid guides
-  dengue/page.tsx     8. Dengue Shield
+  radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
 components/
   Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
@@ -112,7 +112,7 @@ No outside APIs are called and no AI runs in this mockup. There are no AI-genera
 - Static frontend and docs only until Dec 11, 2026, 12:00 PM: `output: "export"`, no API routes, no server actions, no backend, no database, no AI calls
 - MIT licence in [`LICENSE`](LICENSE)
 - Every mock list shows a "Demo data" label
-- 999 and 16263 are one tap away on the emergency, hospital, dengue and services screens
+- 999 and 16263 are one tap away on the emergency, hospital, Rog Radar and services screens
 - Medical safety copy: "possible / signs of", never a diagnosis; red flags shown first; the medicine check only says "Looks OK", "Suspicious" or "Not found"; cheaper brands say "Same generic and strength. Ask your doctor or pharmacist before switching."; every explanation ends with "এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়"; guide screens show their source (DGHS, EPI, WHO)
 - Tap targets at least 48 px; বাংলা first with an English switch on every screen
 

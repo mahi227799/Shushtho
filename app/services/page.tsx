@@ -86,9 +86,9 @@ const SERVICES: Svc[] = [
     descBn: "কোন হাসপাতালে কোন টেস্ট বা ভর্তির আনুমানিক খরচ কত, আগে থেকেই জেনে নিন।", descEn: "Know the rough cost of tests and admission at each hospital before you go.",
     rows: [["CT স্ক্যান (মাথা)", "CT scan (head)", "৳৩,০০০ থেকে ৳৬,০০০", "Tk 3,000 to 6,000"], ["সাধারণ বেড / দিন", "General bed / day", "৳১,৫০০ থেকে ৳৪,০০০", "Tk 1,500 to 4,000"], ["সরকারি হাসপাতাল", "Govt hospital", "অনেক কম বা ফ্রি", "Much lower or free"]],
     actBn: "হাসপাতাল তুলনা করুন", actEn: "Compare hospitals", doneBn: "তুলনা দেখানো হবে বিল্ড ফেজে", doneEn: "Comparison comes in the build phase" },
-  { id: "dengue", cat: "urgent", icon: "bug", tone: "amber", bn: "ডেঙ্গু শিল্ড", en: "Dengue Shield", subBn: "জ্বরের দিন গণনা", subEn: "Fever day counter",
-    descBn: "জ্বরের দিন গুনে সতর্ক সংকেত চেক করে, প্লেটলেট ট্র্যাক করে।", descEn: "Counts fever days, checks warning signs and tracks platelets.",
-    rows: [], actBn: "ডেঙ্গু শিল্ড খুলুন", actEn: "Open Dengue Shield", doneBn: "", doneEn: "", href: "/dengue/" },
+  { id: "radar", cat: "urgent", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar", subBn: "এখন কোন রোগ ছড়াচ্ছে", subEn: "What is spreading now",
+    descBn: "আপনার বিভাগে এখন কোন রোগ বাড়ছে দেখুন, আর নিজের লক্ষণ মিলিয়ে দেখুন। এটি রোগ নির্ণয় নয়।", descEn: "See which diseases are rising in your division and compare your symptoms. This is not a diagnosis.",
+    rows: [], actBn: "রোগ রাডার খুলুন", actEn: "Open Rog Radar", doneBn: "", doneEn: "", href: "/radar/" },
 ];
 
 const PAY = ["bKash", "Nagad", "Rocket", "COD"];

@@ -328,3 +328,17 @@ button.chip::after, button.pill::after, .toggle::before, .stepper button::after,
 .dept-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--tl); background: linear-gradient(90deg, var(--tb), rgba(17,28,25,.6)); }
 .nav .ni { background: transparent !important; box-shadow: none !important; width: 28px; height: 26px; }
 .nav a.on .ni { color: var(--g); filter: drop-shadow(0 0 6px rgba(34,211,155,.7)); }
+
+/* Rog Radar */
+.radar-hero { display: flex; align-items: center; gap: 14px; background: radial-gradient(circle at 20% 50%, #0f3b31, #0d1d1a 70%); border-color: #1f5546; }
+.radar { position: relative; width: 84px; height: 84px; flex: none; border-radius: 50%; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle, transparent 0 27%, rgba(46,204,150,.35) 28% 29%, transparent 30% 56%, rgba(46,204,150,.35) 57% 58%, transparent 59%), #08221c;
+  border: 1px solid rgba(46,204,150,.5); box-shadow: 0 0 24px rgba(46,204,150,.25) inset; }
+.radar::before, .radar::after { content: ""; position: absolute; background: rgba(46,204,150,.25); }
+.radar::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.radar::after { top: 50%; left: 0; right: 0; height: 1px; }
+.radar .sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(46,204,150,.55), rgba(46,204,150,0) 25%, transparent); animation: radarSpin 3s linear infinite; }
+.radar i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #ff6b6b; box-shadow: 0 0 8px #ff6b6b; animation: radarDot 2.4s ease-in-out infinite; z-index: 1; }
+@keyframes radarSpin { to { transform: rotate(360deg); } }
+@keyframes radarDot { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .radar .sweep, .radar i { animation: none; } }

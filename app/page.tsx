@@ -98,12 +98,12 @@ function HomeBody() {
       </div>
 
       {/* Rog Radar */}
-      <Link href="/dengue/" className="card" style={{ display: "block", background: "linear-gradient(90deg,#3A2A10,#1C1A10)", borderColor: "#5A4318", padding: "11px 14px" }}>
+      <Link href="/radar/" className="card" style={{ display: "block", background: "linear-gradient(90deg,#3A2A10,#1C1A10)", borderColor: "#5A4318", padding: "11px 14px" }}>
         <div className="row">
           <span className="ic tone-amber" style={{ width: 34, height: 34, fontSize: 16 }}><I n="radar" /></span>
           <div>
-            <div style={{ fontWeight: 700, color: "var(--a)", fontSize: 14 }}>{t("রোগ রাডার: মিরপুরে ডেঙ্গু বাড়ছে", "Rog Radar: dengue rising in Mirpur")}</div>
-            <div className="small muted">{t("এই সপ্তাহে +৩২% · ডেঙ্গু চেক করুন", "+32% this week · check for dengue")}</div>
+            <div style={{ fontWeight: 700, color: "var(--a)", fontSize: 14 }}>{t("রোগ রাডার: ঢাকায় ফ্লু ও নিউমোনিয়া বাড়ছে", "Rog Radar: flu and pneumonia rising in Dhaka")}</div>
+            <div className="small muted">{t("ডেমো ডেটা · নিজের লক্ষণ মিলিয়ে দেখুন", "Demo data · compare your symptoms")}</div>
           </div>
           <div className="sp" />
           <span style={{ color: "var(--a)", fontSize: 20 }}>›</span>
@@ -120,7 +120,7 @@ function HomeBody() {
           { href: "/prescription/", icon: "file", tone: "green", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription" },
           { href: "/scan/", icon: "camera", tone: "blue", bn: "ওষুধ স্ক্যান", en: "Scan medicine" },
           { href: "/reminders/", icon: "alarm", tone: "purple", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms" },
-          { href: "/dengue/", icon: "bug", tone: "amber", bn: "ডেঙ্গু চেক", en: "Dengue check" },
+          { href: "/radar/", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar" },
           { href: "/services/?s=telemed", icon: "steth", tone: "teal", bn: "ভিডিও ডাক্তার", en: "Video doctor" },
           { href: "/services/?s=blood", icon: "droplet", tone: "red", bn: "রক্ত দরকার", en: "Need blood" },
         ].map((q) => (
