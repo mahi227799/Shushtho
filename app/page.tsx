@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LangSwitch, Phone, useToast } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
 import { Orb3D, Tilt } from "@/components/Fx";
@@ -12,6 +12,7 @@ const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
   { id: "abba", init: "আব্বা", initEn: "F", bn: "আব্বা", en: "Father", age: 68 },
   { id: "me", init: "ত", initEn: "T", bn: "নিজে (তানভীর)", en: "Me (Tanvir)", age: 29 },
+  { id: "child", init: "শি", initEn: "C", bn: "সন্তান (রিয়া)", en: "Child (Ria)", age: 6 },
 ];
 
 export default function Home() {
@@ -29,6 +30,12 @@ function HomeBody() {
   const fmt = useFmtTime();
   const [who, setWho] = useState(FAMILY[0]);
   const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    const read = () => { const f = FAMILY.find((x) => x.id === localStorage.getItem("shushtho-for")); if (f) setWho(f); };
+    read();
+    window.addEventListener("shushtho-for", read);
+    return () => window.removeEventListener("shushtho-for", read);
+  }, []);
   const active = meds.filter((m) => m.on);
   const done = active.filter((m) => taken[m.id]).length;
   const dash = active.length ? (done / active.length) * 94 : 0;
@@ -42,7 +49,7 @@ function HomeBody() {
         <button className="who" onClick={() => setMenu(!menu)} aria-expanded={menu}>
           <div className="av" style={{ fontSize: init(who).length > 1 ? 11 : 16 }}>{init(who)}</div>
           <div>
-            <b>{lang === "bn" ? `${who.bn}র জন্য` : `For ${who.en}`} ▾</b>
+            <b>{lang === "bn" ? ({ me: "নিজের জন্য", child: "সন্তানের জন্য" } as Record<string, string>)[who.id] ?? `${who.bn}র জন্য` : who.id === "me" ? "For myself" : `For ${who.en}`} ▾</b>
             <small>{greet}, {t("তানভীর", "Tanvir")}</small>
           </div>
         </button>

@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useRef, useState } from "react"
 import { useLang } from "@/lib/i18n";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { Pill3D } from "./Fx";
+import { ONBOARD_EVENT, Onboarding } from "./Onboarding";
 
 export const SCREENS = [
   { href: "/", bn: "হোম", en: "Home", icon: "⌂" },
@@ -61,6 +62,9 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
               </span>
             </Link>
           ))}
+          <button className="scr" style={{ width: "100%", marginTop: 6 }} onClick={() => window.dispatchEvent(new Event(ONBOARD_EVENT))}>
+            <span className="n">👋</span><span>{t("স্বাগতম স্ক্রিন আবার দেখুন", "Replay welcome screen")}</span>
+          </button>
           <div className="note">{t("শুধু ফ্রন্টএন্ড। কোনো ব্যাকএন্ড, AI কল বা আসল রোগীর তথ্য নেই। জরুরি হলে ৯৯৯ কল করুন।", "Frontend only. No backend, no AI calls, no real patient data. Emergency? Call 999.")}</div>
         </aside>
 
@@ -72,6 +76,7 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
           {nav && <BottomNav tab={tab} />}
           {toast && <div className="toast" role="status">{toast}</div>}
           <AlarmOverlay />
+          <Onboarding />
         </div>
       </div>
     </ToastCtx.Provider>

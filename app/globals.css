@@ -42,10 +42,10 @@ html { -webkit-tap-highlight-color: transparent; }
 .logo { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-weight: 700; font-size: 22px; color: #05261c; background: linear-gradient(135deg, #2be3a8, #0b7a5a); box-shadow: 0 8px 24px rgba(34,211,155,.35); }
 .side h1 { font-size: 22px; line-height: 1.1; }
 .side p { color: var(--m); font-size: 13px; margin: 14px 0 12px; }
-.side a.scr { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 14px; color: var(--m); font-size: 14px; border: 1px solid transparent; transition: background .15s, transform .15s; }
-.side a.scr:hover { background: var(--s1); color: var(--t); transform: translateX(3px); }
+.side .scr { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 14px; color: var(--m); font-size: 14px; border: 1px solid transparent; transition: background .15s, transform .15s; }
+.side .scr:hover { background: var(--s1); color: var(--t); transform: translateX(3px); }
 .side a.scr.on { background: var(--gd); color: var(--g); border-color: #1e6b52; font-weight: 600; }
-.side a.scr span.n { width: 30px; height: 30px; border-radius: 10px; background: var(--s2); display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
+.side .scr span.n { width: 30px; height: 30px; border-radius: 10px; background: var(--s2); display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
 .side .note { margin-top: 14px; font-size: 12px; color: var(--m); border: 1px dashed var(--line); border-radius: 14px; padding: 10px 12px; }
 
 /* Phones and small tablets: real full-screen app, page scrolls naturally */
@@ -285,3 +285,21 @@ input:focus, select:focus { outline: 2px solid var(--g); outline-offset: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Welcome (onboarding) ---------- */
+.overlay.onboard { z-index: 90; justify-content: flex-start; padding-top: 70px; overflow-y: auto; background: radial-gradient(90% 50% at 50% 18%, #0f4a39 0%, #08110f 70%); }
+.ob-step { width: 100%; display: flex; flex-direction: column; align-items: center; animation: pageIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.dots { position: absolute !important; top: 36px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--s3); transition: all .3s; }
+.dots i.on { width: 26px; background: var(--g); box-shadow: 0 0 10px rgba(34,211,155,.6); }
+.ob-choice { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 20px; background: var(--s1); border: 1px solid var(--line); font-size: 22px; color: var(--m); transition: transform .12s, border-color .15s; }
+.ob-choice:hover { border-color: var(--g); }
+.ob-choice:active { transform: scale(.97); }
+.ob-choice b { display: block; font-size: 19px; color: var(--t); }
+.ob-choice small { display: block; font-size: 12.5px; color: var(--m); }
+.ob-ic { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-weight: 700; font-size: 22px; color: #04221a; background: linear-gradient(135deg, #2be3a8, #0fa97a); flex-shrink: 0; }
+.ob-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 8px; border-radius: 20px; background: var(--s1); border: 1.5px solid var(--line); font-size: 15px; transition: transform .12s, border-color .15s, background .15s; }
+.ob-card:active { transform: scale(.96); }
+.ob-card.on { border-color: var(--g); background: var(--gd); box-shadow: 0 0 0 4px rgba(34,211,155,.1); }
+.ob-check { position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--g); color: #04221a; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.ob-skip { position: absolute !important; top: 28px; right: 20px; }

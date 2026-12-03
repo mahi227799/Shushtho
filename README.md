@@ -21,6 +21,8 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 8 | `/dengue/` | Dengue Shield | Pick the fever day, answer warning signs (red banner only when a sign is "yes"), platelet trend, water/ORS counter |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 
+The first time the app opens, a **welcome screen** asks for the language, who the app is for (myself, mother, father, child) and offers to turn on alarm notifications. It shows once; "Replay welcome screen" in the laptop side panel shows it again.
+
 Every screen works in **বাংলা and English**. The choice is saved in the browser.
 
 On a laptop the patient screens show inside a phone frame, with a screen list on the left. On a phone they fill the screen like an app, with a fixed bottom bar and safe-area support for notched phones. The hospital dashboard is a full-width page that also stacks on small screens.
@@ -53,6 +55,7 @@ components/
   Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
   Providers.tsx       Language + alarm providers
+  Onboarding.tsx      First-open welcome screen
   MicIcon.tsx
 lib/
   i18n.tsx            বাংলা / English switch and number formatting
