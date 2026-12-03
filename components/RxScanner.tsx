@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { CameraCapture } from "./CameraCapture";
+import { I } from "@/components/Icon";
 
 export type Level = "easy" | "normal" | "detail";
 export type RxMed = {
@@ -92,7 +93,7 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
     return (
       <div className="card fade-in" style={{ borderColor: "#1e6b52" }}>
         <div className="row" style={{ marginBottom: 8 }}>
-          <span className="ic" style={{ background: "var(--gd)" }}>📄</span>
+          <span className="ic tone-green"><I n="file" /></span>
           <div style={{ flex: 1 }}>
             <b style={{ fontSize: 15 }}>{t(`${n(PARSED.length)}টি ওষুধ পড়া গেছে`, `${PARSED.length} medicines read`)}</b>
             <div className="small muted">{t("ডা. করিম · আজ · যোগ করার আগে মিলিয়ে নিন", "Dr. Karim · today · check before adding")}</div>
@@ -113,7 +114,7 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
 
         <div style={{ marginTop: 6, background: "linear-gradient(135deg,#3A2A10,#1C170E)", border: "1px solid #6A4E1C", borderRadius: 14, padding: 10 }}>
           <div className="row">
-            <span style={{ fontSize: 18 }}>⚠️</span>
+            <span style={{ fontSize: 18 }}><I n="warn" /></span>
             <div style={{ flex: 1 }}>
               <b style={{ color: "var(--a)", fontSize: 14 }}>{t("এই লাইনটা অস্পষ্ট, কোনটা লেখা?", "This line is unclear. Which one is it?")}</b>
               <div className="small muted">{n(unclear.dose.join("+"))} · {n(unclear.days)} {t("দিন", "days")} · {t("অ্যান্টিবায়োটিক", "antibiotic")} · {n(unclear.conf)}% {t("নিশ্চিত", "sure")}</div>
@@ -129,9 +130,9 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
         </div>
 
         <button className="btn g" style={{ marginTop: 12 }} disabled={count === 0} onClick={addAll}>
-          ⏰ {t(`${n(count)}টি ওষুধ যোগ করুন ও অ্যালার্ম দিন`, `Add ${count} medicines and set alarms`)}
+          <I n="alarm" /> {t(`${n(count)}টি ওষুধ যোগ করুন ও অ্যালার্ম দিন`, `Add ${count} medicines and set alarms`)}
         </button>
-        <button className="btn o sm" style={{ marginTop: 8 }} onClick={() => setPhase("camera")}>📷 {t("আবার ছবি তুলুন", "Retake photo")}</button>
+        <button className="btn o sm" style={{ marginTop: 8 }} onClick={() => setPhase("camera")}><I n="camera" /> {t("আবার ছবি তুলুন", "Retake photo")}</button>
       </div>
     );
 
@@ -140,17 +141,17 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
       {phase === "done" && (
         <div className="card fade-in" style={{ margin: "0 0 10px", background: "var(--gd)", borderColor: "#1e6b52" }}>
           <div className="row">
-            <span className="ic" style={{ background: "#0f5a44" }}>✓</span>
+            <span className="ic tone-green">✓</span>
             <div style={{ flex: 1 }}>
               <b style={{ color: "var(--g)" }}>{t(`${n(added)}টি ওষুধ যোগ হয়েছে`, `${added} medicines added`)}</b>
-              <div className="small muted">{t("নিচের তালিকায় আর ⏰ ওষুধ ট্যাবে অ্যালার্ম সেট হয়েছে", "Listed below, with alarms set in the ⏰ Meds tab")}</div>
+              <div className="small muted">{t("নিচের তালিকায় আর ওষুধ ট্যাবে অ্যালার্ম সেট হয়েছে", "Listed below, with alarms set in the Meds tab")}</div>
             </div>
-            <Link href="/reminders/" className="chip">⏰ {t("দেখুন", "View")}</Link>
+            <Link href="/reminders/" className="chip"><I n="alarm" /> {t("দেখুন", "View")}</Link>
           </div>
         </div>
       )}
       <button className="btn g" onClick={() => setPhase("camera")} style={{ minHeight: 64, fontSize: 16, borderRadius: 20 }}>
-        📷 {t("নতুন প্রেসক্রিপশনের ছবি তুলুন", "Photograph a new prescription")}
+        <I n="camera" /> {t("নতুন প্রেসক্রিপশনের ছবি তুলুন", "Photograph a new prescription")}
       </button>
       <div className="small muted" style={{ textAlign: "center", marginTop: 6 }}>{t("ওষুধগুলো নিজে থেকেই তালিকায় আর অ্যালার্মে যোগ হবে", "Medicines are added to the list and alarms automatically")}</div>
     </div>

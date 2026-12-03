@@ -310,3 +310,21 @@ button.chip::after, button.pill::after, .toggle::before, .stepper button::after,
   content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: 48px; min-height: 48px; width: 100%; height: 100%;
 }
 .back { width: 44px; height: 44px; }
+
+/* ---------- Line icons on soft tinted tiles ---------- */
+.lic { flex-shrink: 0; vertical-align: -3px; }
+.btn .lic, .chip .lic, .pill .lic, .listen .lic { vertical-align: middle; }
+.ic { color: var(--tc, var(--g)); background: var(--tb, rgba(34,211,155,.12)); border: 1px solid var(--tl, rgba(34,211,155,.22)); }
+.tone-green  { --tc: #3ee6ad; --tb: rgba(34,211,155,.12); --tl: rgba(34,211,155,.24); }
+.tone-blue   { --tc: #7cc6ff; --tb: rgba(90,184,255,.12); --tl: rgba(90,184,255,.26); }
+.tone-purple { --tc: #c4a5ff; --tb: rgba(179,140,255,.13); --tl: rgba(179,140,255,.26); }
+.tone-amber  { --tc: #ffc76b; --tb: rgba(255,181,71,.12); --tl: rgba(255,181,71,.26); }
+.tone-red    { --tc: #ff7a8a; --tb: rgba(255,77,97,.12); --tl: rgba(255,77,97,.26); }
+.tone-pink   { --tc: #ff9ccf; --tb: rgba(255,120,190,.12); --tl: rgba(255,120,190,.26); }
+.tone-teal   { --tc: #5fe0e0; --tb: rgba(60,210,210,.11); --tl: rgba(60,210,210,.25); }
+.tone-slate  { --tc: #b9c8c3; --tb: rgba(185,200,195,.09); --tl: rgba(185,200,195,.2); }
+/* tiles take a soft tint of their icon colour, like pastel cards in a dark theme */
+.tile.tinted, .svc.tinted, .ob-card.tinted { background: linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%); border-color: var(--tl); }
+.dept-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--tl); background: linear-gradient(90deg, var(--tb), rgba(17,28,25,.6)); }
+.nav .ni { background: transparent !important; box-shadow: none !important; width: 28px; height: 26px; }
+.nav a.on .ni { color: var(--g); filter: drop-shadow(0 0 6px rgba(34,211,155,.7)); }

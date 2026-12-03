@@ -5,13 +5,14 @@ import { useState } from "react";
 import { Disclaimer, EmergencyCalls, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
 import { Tilt } from "@/components/Fx";
+import { I } from "@/components/Icon";
 
 const SIGNS = [
-  { id: "vomit", icon: "🤮", label: "বারবার বমি", en: "Repeated vomiting" },
-  { id: "pain", icon: "😣", label: "পেটে তীব্র ব্যথা", en: "Severe belly pain" },
-  { id: "bleed", icon: "🩸", label: "মাড়ি বা নাক দিয়ে রক্ত", en: "Bleeding gums or nose" },
-  { id: "drowsy", icon: "😴", label: "অস্থিরতা বা ঝিমুনি", en: "Restless or drowsy" },
-  { id: "cold", icon: "🥶", label: "হাত-পা ঠান্ডা হয়ে যাওয়া", en: "Cold hands and feet" },
+  { id: "vomit", icon: "frown", label: "বারবার বমি", en: "Repeated vomiting" },
+  { id: "pain", icon: "zap", label: "পেটে তীব্র ব্যথা", en: "Severe belly pain" },
+  { id: "bleed", icon: "droplet", label: "মাড়ি বা নাক দিয়ে রক্ত", en: "Bleeding gums or nose" },
+  { id: "drowsy", icon: "clock", label: "অস্থিরতা বা ঝিমুনি", en: "Restless or drowsy" },
+  { id: "cold", icon: "snow", label: "হাত-পা ঠান্ডা হয়ে যাওয়া", en: "Cold hands and feet" },
 ];
 
 /* Demo data: platelet readings from report photos */
@@ -38,14 +39,14 @@ export default function Dengue() {
 
       {warn ? (
         <div key="warn" className="card fade-in" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
-          <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.9 }}>⚠ {t("সতর্ক সংকেত পাওয়া গেছে", "Warning sign found")}</div>
+          <div style={{ fontSize: 12, fontWeight: 700, opacity: 0.9 }}><I n="warn" /> {t("সতর্ক সংকেত পাওয়া গেছে", "Warning sign found")}</div>
           <div style={{ fontSize: 21, fontWeight: 700, margin: "4px 0 8px" }}>{t("এখনই হাসপাতালে যান", "Go to hospital now")}</div>
           <Link href="/hospital/" className="btn w sm">{t("ডেঙ্গু বেড আছে এমন হাসপাতাল →", "Hospitals with dengue beds →")}</Link>
         </div>
       ) : (
         <div key="ok" className="card fade-in" style={{ background: "linear-gradient(135deg,#0B3B2E,#112A23)", borderColor: "#1E6B52" }}>
           <div className="row">
-            <span className="ic" style={{ background: "var(--gd)" }}>✓</span>
+            <span className="ic tone-green">✓</span>
             <div>
               <b style={{ color: "var(--g)" }}>{t("আজ কোনো সতর্ক সংকেত নেই", "No warning signs today")}</b>
               <div className="muted small">{t("পানি খান, বিশ্রাম নিন। কাল আবার চেক করুন।", "Drink fluids and rest. Check again tomorrow.")}</div>
@@ -81,7 +82,7 @@ export default function Dengue() {
       <div className="card" style={{ padding: "4px 14px" }}>
         {SIGNS.map((s, i) => (
           <div key={s.id} className="row" style={{ padding: "8px 0", borderBottom: i < SIGNS.length - 1 ? "1px solid var(--line)" : "none" }}>
-            <span>{s.icon}</span>
+            <span className="ic tone-red" style={{ width: 32, height: 32, borderRadius: 10 }}><I n={s.icon} size={16} /></span>
             <span style={{ fontSize: 14 }}>{t(s.label, s.en)}</span>
             <div className="sp" />
             <button className={"chip " + (ans[s.id] ? "r" : "n")} onClick={() => setAns({ ...ans, [s.id]: true })} aria-pressed={!!ans[s.id]}>{t("হ্যাঁ", "Yes")}</button>
@@ -114,7 +115,7 @@ export default function Dengue() {
 
       <div className="card" style={{ padding: "11px 14px" }}>
         <div className="row">
-          <span>💧</span>
+          <span><I n="water" /></span>
           <b style={{ fontSize: 14 }}>{t("পানি / ORS আজ", "Water / ORS today")}</b>
           <div className="sp" />
           <div className="stepper">

@@ -216,8 +216,3 @@ export function useFmtTime() {
     return `${part} ${n(((h + 11) % 12) + 1)}:${n(String(m).padStart(2, "0"))}`;
   };
 }
-
-export function slotIcon(time: string) {
-  const h = Number(time.split(":")[0]);
-  return h < 11 ? "☀️" : h < 17 ? "🌤️" : "🌙";
-}

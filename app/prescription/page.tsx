@@ -5,6 +5,7 @@ import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components
 import { useLang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
 import { RxScanner, type Level, type RxMed } from "@/components/RxScanner";
+import { I } from "@/components/Icon";
 
 
 /* Demo data: one parsed prescription, hard-coded. */
@@ -52,9 +53,9 @@ const MEDS: RxMed[] = [
 ];
 
 const SLOTS = [
-  { icon: "☀️", label: "সকাল", en: "Morning" },
-  { icon: "🌤️", label: "দুপুর", en: "Noon" },
-  { icon: "🌙", label: "রাত", en: "Night" },
+  { icon: "sun", label: "সকাল", en: "Morning" },
+  { icon: "cloudsun", label: "দুপুর", en: "Noon" },
+  { icon: "moon", label: "রাত", en: "Night" },
 ];
 
 export default function Prescription() {
@@ -88,7 +89,7 @@ function Body() {
       if (d > 0) addMed({ bn: m.brand, forBn: m.use, forEn: m.useEn, time: SLOT_TIME[i], dose: String(d), foodBn: m.food, foodEn: m.foodEn, abx: m.abx });
     }));
     if (meds[0]) setOpen(meds[0].id);
-    toast(t("⏰ ওষুধ যোগ হয়েছে, অ্যালার্ম সেট হয়েছে", "⏰ Medicines added, alarms set"));
+    toast(t("ওষুধ যোগ হয়েছে, অ্যালার্ম সেট হয়েছে", "Medicines added, alarms set"));
   };
 
   return (
@@ -119,7 +120,7 @@ function Body() {
         return (
           <div key={m.id} className="card">
             <button className="row" style={{ width: "100%", textAlign: "left" }} onClick={() => setOpen(isOpen ? "" : m.id)} aria-expanded={isOpen}>
-              <span className="ic" style={{ background: m.abx ? "var(--rd)" : "var(--gd)" }}>{m.abx ? "🛡️" : "💊"}</span>
+              <span className={"ic " + (m.abx ? "tone-red" : "tone-green")}><I n={m.abx ? "shield" : "pill"} size={20} /></span>
               <div>
                 <b style={{ fontSize: 16 }}>{m.brand}</b>{" "}
                 {m.isNew && <span className="chip b" style={{ fontSize: 10, padding: "1px 7px" }}>{t("নতুন", "New")}</span>}{" "}
@@ -135,7 +136,7 @@ function Body() {
                 const n = m.dose[i];
                 return (
                   <div key={s.label} style={{ background: n ? "var(--gd)" : "var(--s2)", border: n ? "1px solid var(--g)" : "1px solid transparent", borderRadius: 14, padding: 8, textAlign: "center", opacity: n ? 1 : 0.5 }}>
-                    <div style={{ fontSize: 22 }}>{s.icon}</div>
+                    <div style={{ display: "grid", placeItems: "center", height: 26 }}><I n={s.icon} size={22} style={{ color: n ? "var(--g)" : "var(--m)" }} /></div>
                     <b style={{ color: n ? "var(--g)" : undefined }}>{bn(n)}</b>
                     <div className="muted" style={{ fontSize: 11 }}>{t(s.label, s.en)}</div>
                   </div>
@@ -143,7 +144,7 @@ function Body() {
               })}
             </div>
             <div className="row muted small">
-              <span>🍽️ {t(m.food, m.foodEn)}</span><div className="sp" /><span>{bn(m.dose.join("+"))} · {bn(m.days)} {t("দিন", "days")}</span>
+              <span><I n="food" /> {t(m.food, m.foodEn)}</span><div className="sp" /><span>{bn(m.dose.join("+"))} · {bn(m.days)} {t("দিন", "days")}</span>
             </div>
 
             {isOpen && (
@@ -160,7 +161,7 @@ function Body() {
                 {m.cheaper && (
                   <div style={{ marginTop: 10, background: "linear-gradient(90deg,#0B3B2E,#112A23)", border: "1px solid #1E6B52", borderRadius: 14, padding: 10 }}>
                     <div className="row">
-                      <span style={{ fontSize: 18 }}>💰</span>
+                      <span style={{ fontSize: 18 }}><I n="wallet" /></span>
                       <div>
                         <b style={{ color: "var(--g)", fontSize: 14 }}>{t("সস্তা বিকল্প: ", "Cheaper option: ")}{m.cheaper.brand}</b>
                         <div className="muted" style={{ fontSize: 11.5 }}>{t("একই জেনেরিক, একই মাত্রা", "Same generic and strength")}</div>
@@ -185,7 +186,7 @@ function Body() {
         {confirm === null ? (
           <>
             <div className="row">
-              <span className="ic" style={{ background: "#5A4318" }}>⚠️</span>
+              <span className="ic tone-amber"><I n="warn" /></span>
               <div>
                 <b style={{ color: "var(--a)", fontSize: 14 }}>{t("এটা কি Montelukast 10?", "Is this Montelukast 10?")}</b>
                 <div className="muted small">{t("হাতের লেখা অস্পষ্ট · ৬২% নিশ্চিত", "Handwriting unclear · 62% sure")}</div>
@@ -199,7 +200,7 @@ function Body() {
           </>
         ) : confirm === "yes" ? (
           <div className="row fade-in">
-            <span className="ic" style={{ background: "var(--gd)" }}>✓</span>
+            <span className="ic tone-green">✓</span>
             <div>
               <b style={{ fontSize: 14 }}>{t("Montelukast 10 নিশ্চিত হয়েছে", "Montelukast 10 confirmed")}</b>
               <div className="muted small">{t("অ্যালার্জি ও হাঁপানির জন্য · রাতে ১টা", "For allergy and asthma · 1 at night")}</div>
@@ -214,18 +215,18 @@ function Body() {
               {["Monas 10", "Montene 10", "Lukast 10"].map((o) => (
                 <button key={o} className="chip a" onClick={() => { setConfirm("yes"); toast(t(`${o} বেছে নেওয়া হয়েছে (ডেমো)`, `${o} selected (demo)`)); }}>{o}</button>
               ))}
-              <button className="chip n" onClick={() => toast(t("📷 আবার ছবি তুলুন (ডেমো)", "📷 Retake the photo (demo)"))}>📷 {t("আবার ছবি", "Retake")}</button>
+              <button className="chip n" onClick={() => toast(t("আবার ছবি তুলুন (ডেমো)", "Retake the photo (demo)"))}><I n="camera" /> {t("আবার ছবি", "Retake")}</button>
             </div>
           </div>
         )}
       </div>
 
       <div className="row" style={{ padding: "0 14px", gap: 8 }}>
-        <button className="btn o" style={{ flex: 1, fontSize: 13 }} onClick={() => toast(t("❓ ৫টি প্রশ্ন তৈরি হয়েছে (ডেমো)", "❓ 5 questions ready (demo)"))}>❓ {t("ডাক্তারকে প্রশ্ন", "Ask the doctor")}</button>
+        <button className="btn o" style={{ flex: 1, fontSize: 13 }} onClick={() => toast(t("৫টি প্রশ্ন তৈরি হয়েছে (ডেমো)", "5 questions ready (demo)"))}><I n="help" /> {t("ডাক্তারকে প্রশ্ন", "Ask the doctor")}</button>
         <button className={"btn " + (reminder ? "o" : "g")} style={{ flex: 1, fontSize: 13 }} onClick={() => {
           if (!reminder) addMed({ bn: "Montelukast 10", forBn: "অ্যালার্জি ও হাঁপানি", forEn: "Allergy and asthma", time: "21:30", dose: "1", foodBn: "খাবারের পরে", foodEn: "After food" });
-          setReminder(!reminder); toast(reminder ? t("রিমাইন্ডার বন্ধ", "Reminders off") : t("⏰ সব ওষুধের অ্যালার্ম সেট হয়েছে", "⏰ Alarms set for all medicines")); }}>
-          {reminder ? t("✓ অ্যালার্ম চালু আছে", "✓ Alarms on") : t("⏰ অ্যালার্ম চালু", "⏰ Turn on alarms")}
+          setReminder(!reminder); toast(reminder ? t("রিমাইন্ডার বন্ধ", "Reminders off") : t("সব ওষুধের অ্যালার্ম সেট হয়েছে", "Alarms set for all medicines")); }}>
+          {reminder ? t("✓ অ্যালার্ম চালু আছে", "✓ Alarms on") : t("অ্যালার্ম চালু", "Turn on alarms")}
         </button>
       </div>
       <Disclaimer />

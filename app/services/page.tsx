@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
+import { I } from "@/components/Icon";
 
 type Cat = "all" | "urgent" | "doctor" | "medicine" | "mother" | "care" | "govt";
 const CATS: { id: Cat; bn: string; en: string }[] = [
@@ -17,75 +18,75 @@ const CATS: { id: Cat; bn: string; en: string }[] = [
 ];
 
 type Row = [string, string, string, string]; // label bn, label en, value bn, value en
-type Svc = { id: string; cat: Cat; icon: string; bg: string; bn: string; en: string; subBn: string; subEn: string; descBn: string; descEn: string; rows: Row[]; actBn: string; actEn: string; doneBn: string; doneEn: string; href?: string; src?: [string, string] };
+type Svc = { id: string; cat: Cat; icon: string; tone: string; bn: string; en: string; subBn: string; subEn: string; descBn: string; descEn: string; rows: Row[]; actBn: string; actEn: string; doneBn: string; doneEn: string; href?: string; src?: [string, string] };
 
 /* Demo data. Prices are rough Dhaka ranges for illustration only. */
 const SERVICES: Svc[] = [
-  { id: "telemed", cat: "doctor", icon: "🩺", bg: "#0f3340", bn: "ভিডিও ডাক্তার", en: "Video doctor", subBn: "২৪/৭ · ৳৩০০ থেকে", subEn: "24/7 · from Tk 300",
+  { id: "telemed", cat: "doctor", icon: "steth", tone: "teal", bn: "ভিডিও ডাক্তার", en: "Video doctor", subBn: "২৪/৭ · ৳৩০০ থেকে", subEn: "24/7 · from Tk 300",
     descBn: "BMDC নিবন্ধিত ডাক্তারের সাথে ভিডিও বা অডিও কলে কথা বলুন। ই-প্রেসক্রিপশন সাথে সাথে পাবেন।", descEn: "Talk to a BMDC-registered doctor on video or audio. Get an e-prescription right away.",
     rows: [["এখন অনলাইন", "Online now", "১২ জন ডাক্তার", "12 doctors"], ["অপেক্ষা", "Wait time", "প্রায় ৪ মিনিট", "About 4 min"], ["ফি", "Fee", "৳৩০০ থেকে ৳৫০০", "Tk 300 to 500"], ["পেমেন্ট", "Payment", "bKash · Nagad · কার্ড", "bKash · Nagad · card"]],
-    actBn: "এখনই কল করুন", actEn: "Call a doctor now", doneBn: "📹 ডাক্তার সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "📹 Connecting to a doctor (demo)" },
-  { id: "ambulance", cat: "urgent", icon: "🚑", bg: "var(--rd)", bn: "অ্যাম্বুলেন্স", en: "Ambulance", subBn: "৯৯৯ ফ্রি · প্রাইভেট", subEn: "999 free · private",
+    actBn: "এখনই কল করুন", actEn: "Call a doctor now", doneBn: "ডাক্তার সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "Connecting to a doctor (demo)" },
+  { id: "ambulance", cat: "urgent", icon: "ambulance", tone: "red", bn: "অ্যাম্বুলেন্স", en: "Ambulance", subBn: "৯৯৯ ফ্রি · প্রাইভেট", subEn: "999 free · private",
     descBn: "৯৯৯ এ ফ্রি সরকারি অ্যাম্বুলেন্স, অথবা যাচাই করা প্রাইভেট AC / ICU অ্যাম্বুলেন্স ভাড়ার আনুমানিক দাম সহ।", descEn: "Free government ambulance on 999, or verified private AC / ICU ambulances with a fare estimate.",
     rows: [["কাছাকাছি", "Nearby", "৩টি যাচাই করা", "3 verified"], ["পৌঁছাবে", "Arrives in", "৯ থেকে ১৫ মিনিট", "9 to 15 min"], ["AC ভাড়া", "AC fare", "৳১,৫০০ থেকে ৳২,৫০০", "Tk 1,500 to 2,500"], ["ICU ভাড়া", "ICU fare", "৳৫,০০০ থেকে ৳৮,০০০", "Tk 5,000 to 8,000"]],
-    actBn: "অ্যাম্বুলেন্স ডাকুন", actEn: "Call an ambulance", doneBn: "🚑 নিকটতম অ্যাম্বুলেন্সে অনুরোধ গেছে (ডেমো)", doneEn: "🚑 Request sent to the nearest ambulance (demo)" },
-  { id: "serial", cat: "doctor", icon: "📅", bg: "var(--pd)", bn: "ডাক্তারের সিরিয়াল", en: "Doctor serial", subBn: "চেম্বার বুকিং", subEn: "Chamber booking",
+    actBn: "অ্যাম্বুলেন্স ডাকুন", actEn: "Call an ambulance", doneBn: "নিকটতম অ্যাম্বুলেন্সে অনুরোধ গেছে (ডেমো)", doneEn: "Request sent to the nearest ambulance (demo)" },
+  { id: "serial", cat: "doctor", icon: "calendar", tone: "purple", bn: "ডাক্তারের সিরিয়াল", en: "Doctor serial", subBn: "চেম্বার বুকিং", subEn: "Chamber booking",
     descBn: "বিশেষজ্ঞ ডাক্তারের চেম্বারে সিরিয়াল দিন, লাইনে না দাঁড়িয়ে। SMS এ কনফার্মেশন।", descEn: "Book a specialist's chamber serial without standing in line. Confirmation by SMS.",
     rows: [["ডা. নাসরিন (মেডিসিন)", "Dr. Nasrin (Medicine)", "আজ ৫:৩০, ৭:০০", "Today 5:30, 7:00"], ["ডা. হাসান (শিশু)", "Dr. Hasan (Child)", "কাল ১০:০০", "Tomorrow 10:00"], ["ফি", "Fee", "৳৬০০ থেকে ৳১,০০০", "Tk 600 to 1,000"]],
     actBn: "সিরিয়াল নিন", actEn: "Book serial", doneBn: "✓ সিরিয়াল নং ১৪, আজ ৫:৩০ (ডেমো)", doneEn: "✓ Serial no. 14, today 5:30 (demo)" },
-  { id: "lab", cat: "medicine", icon: "🧪", bg: "var(--bd)", bn: "বাসায় টেস্ট", en: "Home lab test", subBn: "স্যাম্পল বাসা থেকে", subEn: "Sample from home",
+  { id: "lab", cat: "medicine", icon: "flask", tone: "blue", bn: "বাসায় টেস্ট", en: "Home lab test", subBn: "স্যাম্পল বাসা থেকে", subEn: "Sample from home",
     descBn: "টেকনোলজিস্ট বাসায় এসে রক্তের স্যাম্পল নেবেন। রিপোর্ট অ্যাপে আসবে, সহজ বাংলায় বোঝানো সহ।", descEn: "A technologist collects the blood sample at home. The report arrives in the app, explained in simple words.",
     rows: [["CBC", "CBC", "৳৪০০", "Tk 400"], ["ডেঙ্গু NS1", "Dengue NS1", "৳৩০০", "Tk 300"], ["সুগার (HbA1c)", "Sugar (HbA1c)", "৳১,০০০", "Tk 1,000"], ["রিপোর্ট", "Report", "২৪ ঘণ্টায়", "In 24 hours"]],
-    actBn: "স্যাম্পল কালেকশন বুক করুন", actEn: "Book sample collection", doneBn: "🧪 কাল সকাল ৮টায় আসবে (ডেমো)", doneEn: "🧪 Coming tomorrow 8 AM (demo)" },
-  { id: "pharmacy", cat: "medicine", icon: "🛵", bg: "var(--gd)", bn: "ওষুধ বাসায়", en: "Medicine delivery", subBn: "bKash · Nagad · ক্যাশ", subEn: "bKash · Nagad · cash",
+    actBn: "স্যাম্পল কালেকশন বুক করুন", actEn: "Book sample collection", doneBn: "কাল সকাল ৮টায় আসবে (ডেমো)", doneEn: "Coming tomorrow 8 AM (demo)" },
+  { id: "pharmacy", cat: "medicine", icon: "bike", tone: "green", bn: "ওষুধ বাসায়", en: "Medicine delivery", subBn: "bKash · Nagad · ক্যাশ", subEn: "bKash · Nagad · cash",
     descBn: "প্রেসক্রিপশনের ছবি দিন, কাছের নিবন্ধিত ফার্মেসি ওষুধ বাসায় পৌঁছে দেবে। সরকারি MRP দামে।", descEn: "Send a photo of your prescription and a registered pharmacy nearby delivers at the official MRP.",
     rows: [["পৌঁছাবে", "Delivery", "১ থেকে ২ ঘণ্টা", "1 to 2 hours"], ["ডেলিভারি চার্জ", "Delivery fee", "৳৪০", "Tk 40"], ["ফার্মেসি", "Pharmacy", "নিবন্ধিত ফার্মেসি, মিরপুর ১০ (ডেমো)", "Registered pharmacy, Mirpur 10 (demo)"]],
-    actBn: "অর্ডার করুন", actEn: "Place order", doneBn: "🛵 অর্ডার নেওয়া হয়েছে (ডেমো)", doneEn: "🛵 Order placed (demo)" },
-  { id: "blood", cat: "urgent", icon: "🩸", bg: "var(--rd)", bn: "রক্তদাতা খুঁজুন", en: "Find blood donor", subBn: "রক্ত বন্ধু", subEn: "Rokto Bondhu",
+    actBn: "অর্ডার করুন", actEn: "Place order", doneBn: "অর্ডার নেওয়া হয়েছে (ডেমো)", doneEn: "Order placed (demo)" },
+  { id: "blood", cat: "urgent", icon: "droplet", tone: "red", bn: "রক্তদাতা খুঁজুন", en: "Find blood donor", subBn: "রক্ত বন্ধু", subEn: "Rokto Bondhu",
     descBn: "কাছের যাচাই করা রক্তদাতাদের কাছে একসাথে অনুরোধ যাবে। থ্যালাসেমিয়া রোগীদের নিয়মিত অনুরোধও রাখা যায়।", descEn: "Your request goes to verified donors nearby at once. Thalassemia patients can keep a standing request.",
     rows: [["হাসপাতাল", "Hospital", "ঢাকা মেডিকেল", "Dhaka Medical"], ["কখন দরকার", "Needed by", "আজ সন্ধ্যা ৬টা", "Today 6 PM"], ["রাজি হয়েছেন", "Agreed", "৩ জন দাতা", "3 donors"]],
-    actBn: "অনুরোধ পাঠান", actEn: "Send request", doneBn: "🩸 ২৪ জন দাতার কাছে অনুরোধ গেছে (ডেমো)", doneEn: "🩸 Request sent to 24 donors (demo)" },
-  { id: "maternal", cat: "mother", icon: "🤰", bg: "#3a1a33", bn: "মায়ের যত্ন", en: "Pregnancy care", subBn: "ANC চেকআপ ট্র্যাকার", subEn: "ANC check-up tracker",
+    actBn: "অনুরোধ পাঠান", actEn: "Send request", doneBn: "২৪ জন দাতার কাছে অনুরোধ গেছে (ডেমো)", doneEn: "Request sent to 24 donors (demo)" },
+  { id: "maternal", cat: "mother", icon: "baby", tone: "pink", bn: "মায়ের যত্ন", en: "Pregnancy care", subBn: "ANC চেকআপ ট্র্যাকার", subEn: "ANC check-up tracker",
     descBn: "গর্ভকালীন ৪টি চেকআপের তারিখ মনে করিয়ে দেবে, বিপদ চিহ্ন দেখাবে আর কাছের প্রসূতি সেবা কেন্দ্র খুঁজে দেবে।", descEn: "Reminds you of the 4 antenatal check-ups, shows danger signs and finds the nearest maternity centre.",
     rows: [["সপ্তাহ", "Week", "২৮ সপ্তাহ", "Week 28"], ["পরের চেকআপ", "Next check-up", "১৫ ডিসেম্বর", "15 December"], ["বিপদ চিহ্ন", "Danger signs", "রক্তপাত, খিঁচুনি, তীব্র মাথাব্যথা", "Bleeding, fits, severe headache"]],
-    src: ["DGHS মাতৃস্বাস্থ্য নির্দেশিকা ও WHO", "DGHS maternal health guidance and WHO"], actBn: "চেকআপ রিমাইন্ডার চালু", actEn: "Turn on check-up reminders", doneBn: "🤰 রিমাইন্ডার চালু হয়েছে (ডেমো)", doneEn: "🤰 Reminders on (demo)" },
-  { id: "vaccine", cat: "mother", icon: "💉", bg: "#14304a", bn: "টিকার সময়সূচি", en: "Vaccine schedule", subBn: "EPI · শিশুর টিকা", subEn: "EPI · child vaccines",
+    src: ["DGHS মাতৃস্বাস্থ্য নির্দেশিকা ও WHO", "DGHS maternal health guidance and WHO"], actBn: "চেকআপ রিমাইন্ডার চালু", actEn: "Turn on check-up reminders", doneBn: "রিমাইন্ডার চালু হয়েছে (ডেমো)", doneEn: "Reminders on (demo)" },
+  { id: "vaccine", cat: "mother", icon: "syringe", tone: "blue", bn: "টিকার সময়সূচি", en: "Vaccine schedule", subBn: "EPI · শিশুর টিকা", subEn: "EPI · child vaccines",
     descBn: "সরকারি EPI সময়সূচি অনুযায়ী শিশুর টিকার তারিখ মনে করিয়ে দেবে। কাছের টিকা কেন্দ্র দেখাবে।", descEn: "Reminds you of your child's vaccines on the national EPI schedule and shows the nearest centre.",
     rows: [["জন্মের পর", "At birth", "BCG ✓", "BCG ✓"], ["৬, ১০, ১৪ সপ্তাহ", "6, 10, 14 weeks", "পেন্টা, PCV, OPV ✓", "Penta, PCV, OPV ✓"], ["৯ মাস", "9 months", "MR (হাম-রুবেলা) · ১০ দিন পরে", "MR (measles-rubella) · in 10 days"], ["১৫ মাস", "15 months", "MR ২য় ডোজ", "MR 2nd dose"]],
-    src: ["EPI, DGHS", "EPI, DGHS"], actBn: "টিকা রিমাইন্ডার চালু", actEn: "Turn on vaccine reminders", doneBn: "💉 MR টিকার রিমাইন্ডার সেট (ডেমো)", doneEn: "💉 MR vaccine reminder set (demo)" },
-  { id: "ncd", cat: "care", icon: "❤️", bg: "#3a1219", bn: "সুগার ও প্রেশার", en: "Sugar & BP", subBn: "রোজকার রিডিং", subEn: "Daily readings",
+    src: ["EPI, DGHS", "EPI, DGHS"], actBn: "টিকা রিমাইন্ডার চালু", actEn: "Turn on vaccine reminders", doneBn: "MR টিকার রিমাইন্ডার সেট (ডেমো)", doneEn: "MR vaccine reminder set (demo)" },
+  { id: "ncd", cat: "care", icon: "heart", tone: "red", bn: "সুগার ও প্রেশার", en: "Sugar & BP", subBn: "রোজকার রিডিং", subEn: "Daily readings",
     descBn: "ডায়াবেটিস আর উচ্চ রক্তচাপের রিডিং লিখে রাখুন। বিপজ্জনক রিডিং হলে সতর্ক করবে, ডাক্তারকে রিপোর্ট দেখাতে পারবেন।", descEn: "Log diabetes and blood pressure readings. Get a warning for dangerous readings and share a report with your doctor.",
     rows: [["প্রেশার আজ", "BP today", "১৩৮/৮৮", "138/88"], ["সুগার (খালি পেটে)", "Fasting sugar", "৭.২ mmol/L", "7.2 mmol/L"], ["৭ দিনের গড়", "7-day average", "ভালোর দিকে ↓", "Improving ↓"]],
     actBn: "নতুন রিডিং লিখুন", actEn: "Add a reading", doneBn: "✓ রিডিং সেভ হয়েছে (ডেমো)", doneEn: "✓ Reading saved (demo)" },
-  { id: "homecare", cat: "care", icon: "🧓", bg: "#2a2a12", bn: "বাসায় নার্স", en: "Home nurse", subBn: "বয়স্ক ও রোগীর যত্ন", subEn: "Elderly & patient care",
+  { id: "homecare", cat: "care", icon: "handheart", tone: "amber", bn: "বাসায় নার্স", en: "Home nurse", subBn: "বয়স্ক ও রোগীর যত্ন", subEn: "Elderly & patient care",
     descBn: "প্রশিক্ষিত নার্স বা ফিজিওথেরাপিস্ট বাসায় এসে সেবা দেবেন: ইনজেকশন, ড্রেসিং, ক্যাথেটার, ফিজিওথেরাপি।", descEn: "A trained nurse or physiotherapist visits at home: injections, dressing, catheter care, physiotherapy.",
     rows: [["প্রতি ভিজিট", "Per visit", "৳৮০০ থেকে ৳১,৫০০", "Tk 800 to 1,500"], ["১২ ঘণ্টা", "12-hour shift", "৳১,৫০০ থেকে ৳২,৫০০", "Tk 1,500 to 2,500"]],
-    actBn: "নার্স বুক করুন", actEn: "Book a nurse", doneBn: "🧓 অনুরোধ গেছে, ফোন আসবে (ডেমো)", doneEn: "🧓 Request sent, you'll get a call (demo)" },
-  { id: "mental", cat: "care", icon: "🧠", bg: "#1e2a45", bn: "মন খারাপ?", en: "Mental health", subBn: "কাউন্সেলরের সাথে কথা", subEn: "Talk to a counsellor",
+    actBn: "নার্স বুক করুন", actEn: "Book a nurse", doneBn: "অনুরোধ গেছে, ফোন আসবে (ডেমো)", doneEn: "Request sent, you'll get a call (demo)" },
+  { id: "mental", cat: "care", icon: "brain", tone: "purple", bn: "মন খারাপ?", en: "Mental health", subBn: "কাউন্সেলরের সাথে কথা", subEn: "Talk to a counsellor",
     descBn: "গোপনে প্রশিক্ষিত কাউন্সেলরের সাথে কথা বলুন। নিজের ক্ষতির চিন্তা এলে এখনই ৯৯৯ এ কল করুন।", descEn: "Talk privately with a trained counsellor. If you think of harming yourself, call 999 now.",
     rows: [["সময়", "Hours", "প্রতিদিন সকাল ৯টা থেকে রাত ১১টা", "Daily 9 AM to 11 PM"], ["গোপনীয়তা", "Privacy", "নাম ছাড়াই কথা বলা যায়", "You can stay anonymous"]],
-    src: ["WHO", "WHO"], actBn: "কথা বলুন", actEn: "Start talking", doneBn: "🧠 কাউন্সেলর সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "🧠 Connecting to a counsellor (demo)" },
-  { id: "clinic", cat: "govt", icon: "🏛️", bg: "#12301f", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine",
+    src: ["WHO", "WHO"], actBn: "কথা বলুন", actEn: "Start talking", doneBn: "কাউন্সেলর সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "Connecting to a counsellor (demo)" },
+  { id: "clinic", cat: "govt", icon: "landmark", tone: "green", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine",
     descBn: "কাছের কমিউনিটি ক্লিনিক, উপজেলা স্বাস্থ্য কমপ্লেক্স আর সরকারি হাসপাতাল খুঁজুন। খোলার সময় আর ফ্রি সেবা দেখুন।", descEn: "Find the nearest community clinic, upazila health complex or government hospital, with hours and free services.",
     rows: [["কাছের ক্লিনিক", "Nearest clinic", "১.২ কিমি", "1.2 km"], ["খোলা", "Open", "শনি থেকে বৃহস্পতি, ৯টা থেকে ৩টা", "Sat to Thu, 9 AM to 3 PM"], ["ফ্রি", "Free", "৩০ ধরনের ওষুধ, টিকা, প্রসূতি সেবা", "30 medicines, vaccines, maternal care"]],
-    actBn: "দিক দেখান", actEn: "Show directions", doneBn: "📍 ম্যাপে দেখানো হচ্ছে (ডেমো)", doneEn: "📍 Showing on map (demo)" },
-  { id: "snake", cat: "urgent", icon: "🐍", bg: "#2a3a10", bn: "সাপে কামড়", en: "Snakebite", subBn: "অ্যান্টিভেনম কোথায়", subEn: "Where is antivenom",
+    actBn: "দিক দেখান", actEn: "Show directions", doneBn: "ম্যাপে দেখানো হচ্ছে (ডেমো)", doneEn: "Showing on map (demo)" },
+  { id: "snake", cat: "urgent", icon: "worm", tone: "amber", bn: "সাপে কামড়", en: "Snakebite", subBn: "অ্যান্টিভেনম কোথায়", subEn: "Where is antivenom",
     descBn: "ওঝার কাছে যাবেন না। নড়াচড়া কম করুন, শক্ত বাঁধন দেবেন না। অ্যান্টিভেনম আছে এমন হাসপাতালে এখনই যান।", descEn: "Do not go to a traditional healer. Keep still, do not tie tightly. Go now to a hospital that has antivenom.",
     rows: [["কাছের অ্যান্টিভেনম", "Nearest antivenom", "উপজেলা স্বাস্থ্য কমপ্লেক্স, ১৪ কিমি", "Upazila health complex, 14 km"], ["অডিও গাইড", "Audio guide", "বাংলায় প্রাথমিক চিকিৎসা", "First aid in Bangla"]],
-    src: ["DGHS জাতীয় সাপের কামড় চিকিৎসা গাইডলাইন", "DGHS national snakebite guideline"], actBn: "হাসপাতাল দেখান", actEn: "Show hospital", doneBn: "🏥 ঠিক হাসপাতাল খোলা হচ্ছে", doneEn: "🏥 Opening Thik Hospital", href: "/hospital/" },
-  { id: "vault", cat: "care", icon: "🗂️", bg: "var(--s3)", bn: "হেলথ ভল্ট", en: "Health vault", subBn: "রিপোর্ট ও প্রেসক্রিপশন", subEn: "Reports & prescriptions",
+    src: ["DGHS জাতীয় সাপের কামড় চিকিৎসা গাইডলাইন", "DGHS national snakebite guideline"], actBn: "হাসপাতাল দেখান", actEn: "Show hospital", doneBn: "ঠিক হাসপাতাল খোলা হচ্ছে", doneEn: "Opening Thik Hospital", href: "/hospital/" },
+  { id: "vault", cat: "care", icon: "folder", tone: "slate", bn: "হেলথ ভল্ট", en: "Health vault", subBn: "রিপোর্ট ও প্রেসক্রিপশন", subEn: "Reports & prescriptions",
     descBn: "পরিবারের সবার রিপোর্ট, প্রেসক্রিপশন আর টিকার কার্ড এক জায়গায়। ডাক্তারকে QR কোড দিয়ে দেখান।", descEn: "Every family member's reports, prescriptions and vaccine cards in one place. Show them to a doctor with a QR code.",
     rows: [["সেভ করা", "Saved", "২৩টি ডকুমেন্ট", "23 documents"], ["জরুরি কার্ড", "Emergency card", "রক্তের গ্রুপ, অ্যালার্জি, ওষুধ", "Blood group, allergies, medicines"]],
-    actBn: "QR কোড দেখান", actEn: "Show QR code", doneBn: "🔳 QR কোড তৈরি হয়েছে (ডেমো)", doneEn: "🔳 QR code ready (demo)" },
-  { id: "probashi", cat: "care", icon: "✈️", bg: "#14304a", bn: "প্রবাসী কেয়ার", en: "Probashi care", subBn: "বিদেশ থেকে বাবা-মার যত্ন", subEn: "Care for parents from abroad",
+    actBn: "QR কোড দেখান", actEn: "Show QR code", doneBn: "QR কোড তৈরি হয়েছে (ডেমো)", doneEn: "QR code ready (demo)" },
+  { id: "probashi", cat: "care", icon: "plane", tone: "blue", bn: "প্রবাসী কেয়ার", en: "Probashi care", subBn: "বিদেশ থেকে বাবা-মার যত্ন", subEn: "Care for parents from abroad",
     descBn: "বিদেশে থাকা সন্তান দেখতে পাবেন বাবা-মা ওষুধ খেলেন কি না, পরের অ্যাপয়েন্টমেন্ট কবে, আর বিদেশ থেকেই বুক ও পেমেন্ট করতে পারবেন।", descEn: "Children abroad can see if parents took their medicines and when the next appointment is, and book and pay from abroad.",
     rows: [["আম্মা আজ", "Mother today", "৪টির মধ্যে ২টি ওষুধ খেয়েছেন", "Took 2 of 4 medicines"], ["পরের অ্যাপয়েন্টমেন্ট", "Next appointment", "১০ ডিসেম্বর", "10 December"]],
-    actBn: "পরিবারকে যুক্ত করুন", actEn: "Link a family member", doneBn: "✈️ লিংক পাঠানো হয়েছে (ডেমো)", doneEn: "✈️ Invite link sent (demo)" },
-  { id: "cost", cat: "medicine", icon: "💰", bg: "var(--ad)", bn: "খরচ তুলনা", en: "Compare costs", subBn: "টেস্ট ও ভর্তির দাম", subEn: "Test & admission prices",
+    actBn: "পরিবারকে যুক্ত করুন", actEn: "Link a family member", doneBn: "লিংক পাঠানো হয়েছে (ডেমো)", doneEn: "Invite link sent (demo)" },
+  { id: "cost", cat: "medicine", icon: "wallet", tone: "amber", bn: "খরচ তুলনা", en: "Compare costs", subBn: "টেস্ট ও ভর্তির দাম", subEn: "Test & admission prices",
     descBn: "কোন হাসপাতালে কোন টেস্ট বা ভর্তির আনুমানিক খরচ কত, আগে থেকেই জেনে নিন।", descEn: "Know the rough cost of tests and admission at each hospital before you go.",
     rows: [["CT স্ক্যান (মাথা)", "CT scan (head)", "৳৩,০০০ থেকে ৳৬,০০০", "Tk 3,000 to 6,000"], ["সাধারণ বেড / দিন", "General bed / day", "৳১,৫০০ থেকে ৳৪,০০০", "Tk 1,500 to 4,000"], ["সরকারি হাসপাতাল", "Govt hospital", "অনেক কম বা ফ্রি", "Much lower or free"]],
-    actBn: "হাসপাতাল তুলনা করুন", actEn: "Compare hospitals", doneBn: "💰 তুলনা দেখানো হবে বিল্ড ফেজে", doneEn: "💰 Comparison comes in the build phase" },
-  { id: "dengue", cat: "urgent", icon: "🦟", bg: "var(--ad)", bn: "ডেঙ্গু শিল্ড", en: "Dengue Shield", subBn: "জ্বরের দিন গণনা", subEn: "Fever day counter",
+    actBn: "হাসপাতাল তুলনা করুন", actEn: "Compare hospitals", doneBn: "তুলনা দেখানো হবে বিল্ড ফেজে", doneEn: "Comparison comes in the build phase" },
+  { id: "dengue", cat: "urgent", icon: "bug", tone: "amber", bn: "ডেঙ্গু শিল্ড", en: "Dengue Shield", subBn: "জ্বরের দিন গণনা", subEn: "Fever day counter",
     descBn: "জ্বরের দিন গুনে সতর্ক সংকেত চেক করে, প্লেটলেট ট্র্যাক করে।", descEn: "Counts fever days, checks warning signs and tracks platelets.",
     rows: [], actBn: "ডেঙ্গু শিল্ড খুলুন", actEn: "Open Dengue Shield", doneBn: "", doneEn: "", href: "/dengue/" },
 ];
@@ -125,7 +126,7 @@ function Body() {
     <>
       <TopBack title={t("সব সেবা", "All services")} />
       <div style={{ padding: "0 14px 10px" }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("🔍 সেবা খুঁজুন: টিকা, নার্স, টেস্ট…", "🔍 Search: vaccine, nurse, test…")} aria-label={t("সেবা খুঁজুন", "Search services")} />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("সেবা খুঁজুন: টিকা, নার্স, টেস্ট…", "Search: vaccine, nurse, test…")} aria-label={t("সেবা খুঁজুন", "Search services")} />
       </div>
       <div className="seg">
         {CATS.map((c) => (
@@ -136,8 +137,8 @@ function Body() {
       <div className="svc-grid stagger" key={cat + q}>
         {list.map((s) => (
           <button key={s.id} onClick={() => setOpen(s)} style={{ display: "block", textAlign: "center" }}>
-            <Tilt max={14} className="svc">
-              <span className="ic z1" style={{ background: s.bg }}>{s.icon}</span>
+            <Tilt max={14} className={"svc tinted tone-" + s.tone}>
+              <span className={"ic z1 tone-" + s.tone}><I n={s.icon} size={22} /></span>
               <b className="z1" style={{ fontSize: 12.5 }}>{t(s.bn, s.en)}</b>
               <small className="z1">{t(s.subBn, s.subEn)}</small>
             </Tilt>
@@ -148,7 +149,7 @@ function Body() {
 
       <div className="card" style={{ background: "linear-gradient(135deg,#3A1219,#1A0D10)", borderColor: "#6A1E2A" }}>
         <div className="row">
-          <span className="ic" style={{ background: "var(--rd)" }}>☎️</span>
+          <span className="ic tone-red"><I n="phonecall" /></span>
           <div style={{ flex: 1 }}>
             <b>{t("জরুরি নম্বর", "Emergency numbers")}</b>
             <div className="small muted">{t("৯৯৯ জরুরি · ১৬২৬৩ স্বাস্থ্য বাতায়ন · ১০৯ নারী ও শিশু", "999 emergency · 16263 health line · 109 women & children")}</div>
@@ -168,7 +169,7 @@ function Body() {
         <div className="sheet" role="dialog" aria-label={t(open.bn, open.en)} style={{ maxHeight: "85%", overflowY: "auto" }}>
           <div className="grab" />
           <div className="row" style={{ marginBottom: 8 }}>
-            <span className="ic" style={{ background: open.bg, width: 48, height: 48, fontSize: 24 }}>{open.icon}</span>
+            <span className={"ic tone-" + open.tone} style={{ width: 48, height: 48 }}><I n={open.icon} size={24} /></span>
             <div style={{ flex: 1 }}>
               <b style={{ fontSize: 19 }}>{t(open.bn, open.en)}</b>
               <div className="small muted">{t(open.subBn, open.subEn)}</div>

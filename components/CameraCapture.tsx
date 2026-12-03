@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
+import { I } from "@/components/Icon";
 
 export function CameraCapture({ onCapture, onCancel, hint, demo }: { onCapture: (img: string | null) => void; onCancel: () => void; hint: string; demo: React.ReactNode }) {
   const { t } = useLang();
@@ -83,8 +84,8 @@ export function CameraCapture({ onCapture, onCancel, hint, demo }: { onCapture: 
       <div style={{ padding: "4px 14px 12px" }}>
         <button className="shutter" onClick={capture} aria-label={t("ছবি তুলুন", "Take photo")}><span /></button>
         <div className="row" style={{ gap: 8, marginTop: 12 }}>
-          <button className="btn o sm" style={{ flex: 1 }} onClick={() => file.current?.click()}>🖼️ {t("গ্যালারি থেকে", "From gallery")}</button>
-          <button className="btn o sm" style={{ flex: 1 }} onClick={() => { stop(); onCapture(null); }}>✨ {t("ডেমো", "Demo")}</button>
+          <button className="btn o sm" style={{ flex: 1 }} onClick={() => file.current?.click()}><I n="image" /> {t("গ্যালারি থেকে", "From gallery")}</button>
+          <button className="btn o sm" style={{ flex: 1 }} onClick={() => { stop(); onCapture(null); }}><I n="sparkles" /> {t("ডেমো", "Demo")}</button>
           <button className="btn o sm" style={{ flex: 1 }} onClick={() => { stop(); onCancel(); }}>{t("বাতিল", "Cancel")}</button>
         </div>
       </div>

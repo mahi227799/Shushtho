@@ -1,0 +1,30 @@
+/* Line icons (Lucide, ISC licence) used instead of emoji everywhere in the app. */
+import {
+  Activity, AlarmClock, Ambulance, ArrowRight, Baby, Bell, BellRing, Bike, Box, Brain, Bug, CalendarCheck, Camera, Check, CircleHelp, Clock,
+  CloudSun, Droplet, FileText, FlaskConical, FolderHeart, Frown, GlassWater, Hand, HandHeart, HeartHandshake, HeartPulse, Hospital, House, Image, Landmark, LayoutGrid,
+  Map, MapPin, Mic, Monitor, Moon, Phone, PhoneCall, Pill, Plane, Plus, QrCode, Radar, Search, ShieldAlert, ShieldCheck, Siren, Snowflake, Sparkles,
+  Stethoscope, Sun, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, type LucideIcon,
+} from "lucide-react";
+
+const ICONS: Record<string, LucideIcon> = {
+  activity: Activity, droplet: Droplet, alarm: AlarmClock, ambulance: Ambulance, arrow: ArrowRight, baby: Baby, bell: Bell, bellring: BellRing, bike: Bike, box: Box,
+  brain: Brain, bug: Bug, calendar: CalendarCheck, camera: Camera, check: Check, help: CircleHelp, clock: Clock, cloudsun: CloudSun, file: FileText,
+  flask: FlaskConical, folder: FolderHeart, frown: Frown, water: GlassWater, hand: Hand, handheart: HandHeart, care: HeartHandshake, heart: HeartPulse,
+  hospital: Hospital, home: House, image: Image, landmark: Landmark, grid: LayoutGrid, map: Map, pin: MapPin, mic: Mic, monitor: Monitor, moon: Moon,
+  phone: Phone, phonecall: PhoneCall, pill: Pill, plane: Plane, plus: Plus, qr: QrCode, radar: Radar, search: Search, shield: ShieldAlert,
+  shieldok: ShieldCheck, siren: Siren, snow: Snowflake, sparkles: Sparkles, steth: Stethoscope, sun: Sun, syringe: Syringe, warn: TriangleAlert,
+  user: User, userround: UserRound, users: Users, food: Utensils, video: Video, volume: Volume2, wallet: Wallet, worm: Worm, x: X, zap: Zap,
+};
+
+export function I({ n, size = 18, stroke = 1.9, className, style }: { n: string; size?: number; stroke?: number; className?: string; style?: React.CSSProperties }) {
+  const C = ICONS[n] ?? Activity;
+  return <C size={size} strokeWidth={stroke} className={"lic " + (className ?? "")} style={style} aria-hidden />;
+}
+
+/** Morning / noon / night icon for a "HH:MM" time. */
+export function SlotIcon({ time, size = 18 }: { time: string; size?: number }) {
+  const h = Number(time.split(":")[0]);
+  const n = h < 11 ? "sun" : h < 17 ? "cloudsun" : "moon";
+  const color = h < 11 ? "var(--a)" : h < 17 ? "#FFD27A" : "var(--p)";
+  return <I n={n} size={size} style={{ color }} />;
+}

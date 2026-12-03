@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Phone, TopBack, useToast } from "@/components/Phone";
 import { Pill3D, Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
-import { slotIcon, useAlarms, useFmtTime } from "@/lib/alarms";
+import { useAlarms, useFmtTime } from "@/lib/alarms";
+import { I, SlotIcon } from "@/components/Icon";
 
 const FOOD = [
   { bn: "খাবারের আগে", en: "Before food" },
@@ -53,7 +54,7 @@ function Body() {
                   <div className="small" style={{ opacity: 0.8 }}>{t(next.foodBn, next.foodEn)}</div>
                 </>
               ) : (
-                <div style={{ fontSize: 20, fontWeight: 700 }}>{t("আজকের সব ওষুধ খাওয়া হয়েছে 🎉", "All done for today 🎉")}</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{t("আজকের সব ওষুধ খাওয়া হয়েছে ", "All done for today ")}</div>
               )}
             </div>
             <div className="z2"><Pill3D a={next?.abx ? "#FFB547" : "#22D39B"} /></div>
@@ -68,7 +69,7 @@ function Body() {
       {/* Alarm setup */}
       <div className="card">
         <div className="row">
-          <span className="ic" style={{ background: "var(--pd)" }}>🔔</span>
+          <span className="ic tone-purple"><I n="bellring" /></span>
           <div style={{ flex: 1 }}>
             <b style={{ fontSize: 14 }}>{t("অ্যালার্ম কীভাবে বাজবে", "How alarms ring")}</b>
             <div className="small muted">{t("শব্দ + ভাইব্রেশন + নোটিফিকেশন", "Sound + vibration + notification")}</div>
@@ -112,7 +113,7 @@ function Body() {
             if (!name.trim()) { toast(t("ওষুধের নাম লিখুন", "Type the medicine name")); return; }
             addMed({ bn: name.trim(), forBn: "আপনার যোগ করা", forEn: "Added by you", time, dose: "1", foodBn: FOOD[food].bn, foodEn: FOOD[food].en });
             setAdding(false); setName("");
-            toast(t(`⏰ ${fmt(time)} এ অ্যালার্ম সেট হয়েছে`, `⏰ Alarm set for ${fmt(time)}`));
+            toast(t(`${fmt(time)} এ অ্যালার্ম সেট হয়েছে`, `Alarm set for ${fmt(time)}`));
           }}>{t("অ্যালার্ম সেট করুন", "Set alarm")}</button>
         </div>
       )}
@@ -122,7 +123,7 @@ function Body() {
           <div key={m.id} className="card" style={{ padding: "12px 14px", opacity: m.on ? 1 : 0.55, borderColor: next?.id === m.id ? "#1e6b52" : undefined }}>
             <div className="row">
               <div style={{ textAlign: "center", minWidth: 62 }}>
-                <div style={{ fontSize: 20 }}>{slotIcon(m.time)}</div>
+                <div><SlotIcon time={m.time} size={22} /></div>
                 <b style={{ fontSize: 13 }}>{fmt(m.time)}</b>
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>

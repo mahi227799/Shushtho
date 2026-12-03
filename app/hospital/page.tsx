@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Disclaimer, LangSwitch, Phone, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
+import { I } from "@/components/Icon";
 
 type Traffic = "light" | "mid" | "heavy";
 const TRAFFIC: { id: Traffic; bn: string; en: string }[] = [
@@ -69,11 +70,11 @@ function HospitalBody() {
           </svg>
           <div className="pin" style={pct(340, 125)}>
             <span className="lbl" style={{ color: "var(--g)" }}>A · {n(etaA)} {t("মি", "min")}</span>
-            <div className="head" style={{ background: "linear-gradient(135deg,#2BE3A8,#0FA97A)", boxShadow: "0 0 18px rgba(34,211,155,.7)" }}><b style={{ color: "#04221A" }}>🏥</b></div>
+            <div className="head" style={{ background: "linear-gradient(135deg,#2BE3A8,#0FA97A)", boxShadow: "0 0 18px rgba(34,211,155,.7)" }}><b style={{ color: "#04221A" }}><I n="hospital" /></b></div>
           </div>
           <div className="pin" style={pct(70, 180)}>
             <span className="lbl">B · {n(ETA.B[traffic])} {t("মি", "min")}</span>
-            <div className="head" style={{ background: "#1E6B52" }}><b>🏥</b></div>
+            <div className="head" style={{ background: "#1E6B52" }}><b><I n="hospital" /></b></div>
           </div>
           <div className="pin" style={pct(175, 330)}>
             <span className="lbl muted">C · {t("CT নেই", "no CT")}</span>
@@ -93,7 +94,7 @@ function HospitalBody() {
           <LangSwitch compact />
         </div>
         <button className="pill glass" style={{ position: "absolute", left: 14, bottom: 12, color: "var(--t)" }} onClick={() => setIs3d(!is3d)}>
-          {is3d ? "🗺️ 2D" : "🧊 3D"}
+          {is3d ? "2D" : "3D"}
         </button>
         <span className="demo" style={{ position: "absolute", right: 12, bottom: 14 }}>{t("ডেমো ডেটা", "Demo data")}</span>
       </div>
@@ -130,7 +131,7 @@ function HospitalBody() {
           </div>
           <div className="muted small z1" style={{ marginBottom: 4 }}>{t(`কেন: CT আর নিউরোলজিস্ট দুটোই আছে, ${n(etaA)} মিনিটে পৌঁছানো যাবে`, `Why: has both CT and a neurologist, reachable in ${etaA} min`)}</div>
           <div className="muted small z1" style={{ marginBottom: 10 }}>{t("জরুরি ভর্তি আনুমানিক ", "Emergency admission about ")}{money(8000)}{t(" থেকে ", " to ")}{money(15000)}</div>
-          <button className="btn g z1" onClick={() => setSheet("alert")}>🔔 {t("ER কে আগে জানান", "Pre-alert the ER")}</button>
+          <button className="btn g z1" onClick={() => setSheet("alert")}><I n="bellring" /> {t("ER কে আগে জানান", "Pre-alert the ER")}</button>
         </Tilt>
       </div>
 
@@ -151,10 +152,10 @@ function HospitalBody() {
       </div>
 
       <div className="row" style={{ padding: "0 14px", gap: 8 }}>
-        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("🚑 ৩টি যাচাই করা অ্যাম্বুলেন্স কাছে আছে (ডেমো)", "🚑 3 verified ambulances nearby (demo)"))}>🚑 {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
-        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("📍 লোকেশন পরিবারকে পাঠানো হয়েছে (ডেমো)", "📍 Location sent to family (demo)"))}>📍 {t("শেয়ার", "Share")}</button>
-        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>📞 {t("৯৯৯", "999")}</a>
-        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}>📞 {t("১৬২৬৩", "16263")}</a>
+        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("৩টি যাচাই করা অ্যাম্বুলেন্স কাছে আছে (ডেমো)", "3 verified ambulances nearby (demo)"))}><I n="ambulance" /> {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
+        <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("লোকেশন পরিবারকে পাঠানো হয়েছে (ডেমো)", "Location sent to family (demo)"))}><I n="pin" /> {t("শেয়ার", "Share")}</button>
+        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯", "999")}</a>
+        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩", "16263")}</a>
       </div>
       <Disclaimer />
 
@@ -187,8 +188,8 @@ function HospitalBody() {
           <b style={{ fontSize: 20 }}>{t("হাসপাতাল জানে আপনি আসছেন", "The hospital knows you're coming")}</b>
           <div className="muted" style={{ margin: "4px 0 14px" }}>ETA {n(etaA)} {t("মিনিট · CT টিম প্রস্তুত হচ্ছে", "min · CT team getting ready")}</div>
           <div className="row" style={{ gap: 8 }}>
-            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("🚑 অ্যাম্বুলেন্স খোঁজা হচ্ছে (ডেমো)", "🚑 Finding an ambulance (demo)"))}>🚑 {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
-            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("👪 পরিবারকে ট্রিপ শেয়ার করা হয়েছে (ডেমো)", "👪 Trip shared with family (demo)"))}>👪 {t("পরিবারকে জানান", "Tell family")}</button>
+            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("অ্যাম্বুলেন্স খোঁজা হচ্ছে (ডেমো)", "Finding an ambulance (demo)"))}><I n="ambulance" /> {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
+            <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("পরিবারকে ট্রিপ শেয়ার করা হয়েছে (ডেমো)", "Trip shared with family (demo)"))}><I n="users" /> {t("পরিবারকে জানান", "Tell family")}</button>
           </div>
           <Link href="/partner/" className="btn g" style={{ marginTop: 10 }}>{t("হাসপাতাল কী দেখছে →", "See what the hospital sees →")}</Link>
           <div className="disclaimer">{t("চিন্তা করবেন না, আমরা পথ দেখাচ্ছি", "Don't worry, we're showing the way")}</div>

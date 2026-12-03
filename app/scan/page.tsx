@@ -6,6 +6,7 @@ import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components
 import { Pill3D } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
+import { I } from "@/components/Icon";
 
 /* Camera scan, demo only: the camera and photo capture are real (browser getUserMedia),
    but the "detection" returns a hard-coded result. Real recognition comes in the build phase. */
@@ -132,10 +133,10 @@ function Body() {
               <div style={{ display: "grid", placeItems: "center", marginBottom: 6 }}><Pill3D size={1.1} /></div>
               <b style={{ fontSize: 18 }}>{t("ক্যামেরা দিয়ে ওষুধ চিনুন", "Identify a medicine with your camera")}</b>
               <div className="muted small" style={{ margin: "4px 0 16px" }}>{t("ইন্টারনেট ছাড়াও নাম পড়তে পারবে (বিল্ড ফেজে)", "Works with weak internet (build phase)")}</div>
-              <button className="btn g" onClick={openCamera}>📷 {t("ক্যামেরা চালু করুন", "Open camera")}</button>
+              <button className="btn g" onClick={openCamera}><I n="camera" /> {t("ক্যামেরা চালু করুন", "Open camera")}</button>
               <div className="row" style={{ gap: 8, marginTop: 8 }}>
-                <button className="btn o sm" style={{ flex: 1 }} onClick={() => file.current?.click()}>🖼️ {t("ছবি দিন", "Upload photo")}</button>
-                <button className="btn o sm" style={{ flex: 1 }} onClick={() => analyze(null)}>✨ {t("ডেমো দেখুন", "Try demo")}</button>
+                <button className="btn o sm" style={{ flex: 1 }} onClick={() => file.current?.click()}><I n="image" /> {t("ছবি দিন", "Upload photo")}</button>
+                <button className="btn o sm" style={{ flex: 1 }} onClick={() => analyze(null)}><I n="sparkles" /> {t("ডেমো দেখুন", "Try demo")}</button>
               </div>
             </div>
           </div>
@@ -178,7 +179,7 @@ function Body() {
         <div style={{ padding: "4px 14px 12px" }}>
           <button className="shutter" onClick={capture} aria-label={t("স্ক্যান করুন", "Scan")}><span /></button>
           <div className="row" style={{ gap: 8, marginTop: 12 }}>
-            <button className="btn o sm" style={{ flex: 1 }} onClick={() => file.current?.click()}>🖼️ {t("গ্যালারি থেকে", "From gallery")}</button>
+            <button className="btn o sm" style={{ flex: 1 }} onClick={() => file.current?.click()}><I n="image" /> {t("গ্যালারি থেকে", "From gallery")}</button>
             <button className="btn o sm" style={{ flex: 1 }} onClick={() => { stop(); setPhase("idle"); }}>{t("বাতিল", "Cancel")}</button>
           </div>
         </div>
@@ -207,11 +208,11 @@ function Body() {
             </div>
             <div style={{ marginTop: 10, background: "var(--s2)", borderRadius: 14, padding: "10px 12px", fontSize: 14 }}>
               <b>{t("কীভাবে খাবেন: ", "How to take: ")}</b>{t(r.howBn, r.howEn)}
-              <div className="small" style={{ color: "var(--a)", marginTop: 4 }}>⚠ {t(r.warnBn, r.warnEn)}</div>
+              <div className="small" style={{ color: "var(--a)", marginTop: 4 }}><I n="warn" /> {t(r.warnBn, r.warnEn)}</div>
             </div>
             {r.alt && (
               <div style={{ marginTop: 10, background: "linear-gradient(90deg,#0B3B2E,#112A23)", border: "1px solid #1E6B52", borderRadius: 14, padding: 10 }} className="row">
-                <span style={{ fontSize: 18 }}>💰</span>
+                <span style={{ fontSize: 18 }}><I n="wallet" /></span>
                 <div style={{ flex: 1 }}>
                   <b style={{ color: "var(--g)", fontSize: 14 }}>{t("সস্তা বিকল্প: ", "Cheaper option: ")}{r.alt.brand}</b>
                   <div className="muted" style={{ fontSize: 11 }}>{t("একই জেনেরিক, একই মাত্রা। বদলানোর আগে ডাক্তার বা ফার্মাসিস্টকে জিজ্ঞেস করুন।", "Same generic and strength. Ask your doctor or pharmacist before switching.")}</div>
@@ -223,12 +224,12 @@ function Body() {
           <div className="row" style={{ padding: "0 14px", gap: 8 }}>
             <button className="btn g" style={{ flex: 1, fontSize: 14 }} onClick={() => {
               addMed({ bn: r.brand, forBn: r.forBn, forEn: r.forEn, time: "21:00", dose: "1", foodBn: "খাবারের পরে", foodEn: "After food" });
-              toast(t("⏰ রাত ৯টায় অ্যালার্ম যোগ হয়েছে", "⏰ Alarm added for 9:00 PM"));
-            }}>⏰ {t("অ্যালার্ম যোগ করুন", "Add alarm")}</button>
-            <button className="btn o" style={{ flex: 1, fontSize: 14 }} onClick={again}>📷 {t("আরেকটা স্ক্যান", "Scan another")}</button>
+              toast(t("রাত ৯টায় অ্যালার্ম যোগ হয়েছে", "Alarm added for 9:00 PM"));
+            }}><I n="alarm" /> {t("অ্যালার্ম যোগ করুন", "Add alarm")}</button>
+            <button className="btn o" style={{ flex: 1, fontSize: 14 }} onClick={again}><I n="camera" /> {t("আরেকটা স্ক্যান", "Scan another")}</button>
           </div>
           <div className="row" style={{ padding: "8px 14px 0" }}>
-            <Link href="/services/?s=pharmacy" className="btn o sm">🛵 {t("ফার্মেসি থেকে বাসায় আনুন", "Order from a pharmacy")}</Link>
+            <Link href="/services/?s=pharmacy" className="btn o sm"><I n="bike" /> {t("ফার্মেসি থেকে বাসায় আনুন", "Order from a pharmacy")}</Link>
           </div>
         </div>
       )}

@@ -6,6 +6,7 @@ import { Disclaimer, LangSwitch, Phone } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
+import { I } from "@/components/Icon";
 
 /* Demo only: a hard-coded lookup so the screen reacts to taps.
    The real red-flag rules engine is built after Dec 11, 12:00 PM. */
@@ -144,8 +145,8 @@ export default function Triage() {
         <div style={{ padding: "0 14px 14px" }}>
           {res && <Link href="/hospital/" className="btn g fade-in" style={{ marginBottom: 10 }}>{t("ঠিক হাসপাতাল খুঁজুন →", "Find the right hospital →")}</Link>}
           <div className="row" style={{ gap: 10 }}>
-            <a href="tel:999" className="btn r" style={{ flex: 1 }}>📞 {t("৯৯৯", "999")}</a>
-            <a href="tel:16263" className="btn o" style={{ flex: 1 }}>📞 {t("১৬২৬৩", "16263")}</a>
+            <a href="tel:999" className="btn r" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯", "999")}</a>
+            <a href="tel:16263" className="btn o" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩", "16263")}</a>
           </div>
         </div>
         <div style={{ padding: "0 14px 6px" }} className="small muted">{t("অথবা লক্ষণ বেছে নিন:", "Or pick the symptoms:")}</div>

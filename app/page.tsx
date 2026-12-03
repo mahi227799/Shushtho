@@ -6,7 +6,8 @@ import { LangSwitch, Phone, useToast } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
 import { Orb3D, Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
-import { slotIcon, useAlarms, useFmtTime } from "@/lib/alarms";
+import { useAlarms, useFmtTime } from "@/lib/alarms";
+import { I, SlotIcon } from "@/components/Icon";
 
 const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
@@ -92,14 +93,14 @@ function HomeBody() {
         </Tilt>
       </Link>
       <div className="row" style={{ margin: "-2px 14px 12px", gap: 8 }}>
-        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>📞 {t("৯৯৯ জরুরি", "999 Emergency")}</a>
-        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}>📞 {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
+        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
+        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
       </div>
 
       {/* Rog Radar */}
       <Link href="/dengue/" className="card" style={{ display: "block", background: "linear-gradient(90deg,#3A2A10,#1C1A10)", borderColor: "#5A4318", padding: "11px 14px" }}>
         <div className="row">
-          <span className="ic" style={{ background: "#5A4318", width: 34, height: 34, fontSize: 16 }}>📡</span>
+          <span className="ic tone-amber" style={{ width: 34, height: 34, fontSize: 16 }}><I n="radar" /></span>
           <div>
             <div style={{ fontWeight: 700, color: "var(--a)", fontSize: 14 }}>{t("রোগ রাডার: মিরপুরে ডেঙ্গু বাড়ছে", "Rog Radar: dengue rising in Mirpur")}</div>
             <div className="small muted">{t("এই সপ্তাহে +৩২% · ডেঙ্গু চেক করুন", "+32% this week · check for dengue")}</div>
@@ -116,16 +117,16 @@ function HomeBody() {
       </div>
       <div className="grid3 stagger">
         {[
-          { href: "/prescription/", icon: "📄", bg: "var(--gd)", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription" },
-          { href: "/scan/", icon: "📷", bg: "var(--bd)", bn: "ওষুধ স্ক্যান", en: "Scan medicine" },
-          { href: "/reminders/", icon: "⏰", bg: "var(--pd)", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms" },
-          { href: "/dengue/", icon: "🦟", bg: "var(--ad)", bn: "ডেঙ্গু চেক", en: "Dengue check" },
-          { href: "/services/?s=telemed", icon: "🩺", bg: "#0f3340", bn: "ভিডিও ডাক্তার", en: "Video doctor" },
-          { href: "/services/?s=blood", icon: "🩸", bg: "var(--rd)", bn: "রক্ত দরকার", en: "Need blood" },
+          { href: "/prescription/", icon: "file", tone: "green", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription" },
+          { href: "/scan/", icon: "camera", tone: "blue", bn: "ওষুধ স্ক্যান", en: "Scan medicine" },
+          { href: "/reminders/", icon: "alarm", tone: "purple", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms" },
+          { href: "/dengue/", icon: "bug", tone: "amber", bn: "ডেঙ্গু চেক", en: "Dengue check" },
+          { href: "/services/?s=telemed", icon: "steth", tone: "teal", bn: "ভিডিও ডাক্তার", en: "Video doctor" },
+          { href: "/services/?s=blood", icon: "droplet", tone: "red", bn: "রক্ত দরকার", en: "Need blood" },
         ].map((q) => (
           <Link key={q.href} href={q.href} style={{ display: "block" }}>
-            <Tilt max={14} className="tile">
-              <div className="ic z1" style={{ background: q.bg }}>{q.icon}</div>
+            <Tilt max={14} className={"tile tinted tone-" + q.tone}>
+              <div className={"ic z1 tone-" + q.tone}><I n={q.icon} size={20} /></div>
               <div className="z1">{t(q.bn, q.en)}</div>
             </Tilt>
           </Link>
@@ -137,7 +138,7 @@ function HomeBody() {
         <div className="row" style={{ marginBottom: 6 }}>
           <div>
             <b style={{ fontSize: 15 }}>{t("আজকের ওষুধ", "Today's medicines")}</b>
-            <div className="small muted">{done === active.length ? t("সব খাওয়া হয়েছে, দারুণ! 🎉", "All taken, great! 🎉") : t("খেলে টিক দিন · অ্যালার্ম চালু", "Tick when taken · alarms on")}</div>
+            <div className="small muted">{done === active.length ? t("সব খাওয়া হয়েছে, দারুণ! ", "All taken, great! ") : t("খেলে টিক দিন · অ্যালার্ম চালু", "Tick when taken · alarms on")}</div>
           </div>
           <div className="sp" />
           <svg width="48" height="48" viewBox="0 0 36 36" aria-label={`${done} / ${active.length}`}>
@@ -148,7 +149,7 @@ function HomeBody() {
         </div>
         {active.slice(0, 4).map((m) => (
           <div key={m.id} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--line)" }}>
-            <span style={{ fontSize: 18 }}>{slotIcon(m.time)}</span>
+            <SlotIcon time={m.time} />
             <div>
               <b style={{ fontSize: 14 }}>{m.bn}</b>{" "}
               {m.abx && <span className="chip a" style={{ fontSize: 10, padding: "1px 7px" }}>{t("অ্যান্টিবায়োটিক", "Antibiotic")}</span>}
@@ -160,7 +161,7 @@ function HomeBody() {
             </button>
           </div>
         ))}
-        <Link href="/reminders/" className="btn o sm" style={{ marginTop: 8 }}>⏰ {t("অ্যালার্ম দেখুন ও বদলান", "View and edit alarms")}</Link>
+        <Link href="/reminders/" className="btn o sm" style={{ marginTop: 8 }}><I n="alarm" /> {t("অ্যালার্ম দেখুন ও বদলান", "View and edit alarms")}</Link>
       </div>
       <div className="row" style={{ justifyContent: "center", paddingBottom: 8 }}><span className="demo">{t("ডেমো ডেটা · স্ট্যাটিক প্রোটোটাইপ", "Demo data · Static prototype")}</span></div>
     </>

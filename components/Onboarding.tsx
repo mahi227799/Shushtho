@@ -7,12 +7,13 @@ import { useEffect, useState } from "react";
 import { useLang, type Lang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
 import { Orb3D } from "./Fx";
+import { I } from "@/components/Icon";
 
 export const WHO = [
-  { id: "me", icon: "🙋", bn: "নিজের জন্য", en: "Myself" },
-  { id: "amma", icon: "👵", bn: "আম্মার জন্য", en: "My mother" },
-  { id: "abba", icon: "👴", bn: "আব্বার জন্য", en: "My father" },
-  { id: "child", icon: "🧒", bn: "সন্তানের জন্য", en: "My child" },
+  { id: "me", icon: "user", bn: "নিজের জন্য", en: "Myself" },
+  { id: "amma", icon: "userround", bn: "আম্মার জন্য", en: "My mother" },
+  { id: "abba", icon: "userround", bn: "আব্বার জন্য", en: "My father" },
+  { id: "child", icon: "baby", bn: "সন্তানের জন্য", en: "My child" },
 ];
 
 export const ONBOARD_EVENT = "shushtho-onboard";
@@ -65,13 +66,13 @@ export function Onboarding() {
 
       {step === 1 && (
         <div className="ob-step" key="s1">
-          <div style={{ fontSize: 44 }}>👪</div>
+          <div style={{ fontSize: 44 }}><I n="users" /></div>
           <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>{t("কার জন্য ব্যবহার করবেন?", "Who is this for?")}</div>
           <div className="muted" style={{ margin: "4px 0 20px" }}>{t("পরে পরিবারের আরও সদস্য যোগ করতে পারবেন", "You can add more family members later")}</div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, width: "100%" }}>
             {WHO.map((w) => (
               <button key={w.id} className={"ob-card" + (who === w.id ? " on" : "")} onClick={() => setWho(w.id)} aria-pressed={who === w.id}>
-                <span style={{ fontSize: 34 }}>{w.icon}</span>
+                <span className={"ic tone-" + ({ me: "green", amma: "pink", abba: "blue", child: "amber" } as Record<string, string>)[w.id]} style={{ width: 54, height: 54, borderRadius: 18 }}><I n={w.icon} size={28} /></span>
                 <b>{t(w.bn, w.en)}</b>
                 {who === w.id && <span className="ob-check">✓</span>}
               </button>
@@ -84,20 +85,20 @@ export function Onboarding() {
 
       {step === 2 && (
         <div className="ob-step" key="s2">
-          <div style={{ fontSize: 44 }}>⏰</div>
+          <div style={{ fontSize: 44 }}><I n="alarm" /></div>
           <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>{t("ওষুধের সময় মনে করিয়ে দেব", "We'll remind you of medicines")}</div>
           <div className="muted" style={{ margin: "4px 0 18px" }}>{t("নোটিফিকেশন চালু করলে ওষুধের সময় অ্যালার্ম বাজবে", "Allow notifications so alarms can ring at medicine time")}</div>
           <div className="card" style={{ margin: "0 0 16px", width: "100%", textAlign: "left" }}>
             {[
-              ["🚨", t("এক চাপে জরুরি সাহায্য ও সঠিক হাসপাতাল", "One tap for emergency help and the right hospital")],
-              ["📷", t("ক্যামেরায় ওষুধ চিনুন", "Identify medicines with your camera")],
-              ["🔊", t("সব কিছু পড়ে শোনাবে", "Everything can be read aloud")],
+              ["siren", t("এক চাপে জরুরি সাহায্য ও সঠিক হাসপাতাল", "One tap for emergency help and the right hospital")],
+              ["camera", t("ক্যামেরায় ওষুধ চিনুন", "Identify medicines with your camera")],
+              ["volume", t("সব কিছু পড়ে শোনাবে", "Everything can be read aloud")],
             ].map(([i, s]) => (
-              <div key={s} className="row" style={{ padding: "7px 0", fontSize: 14 }}><span style={{ fontSize: 20 }}>{i}</span>{s}</div>
+              <div key={s} className="row" style={{ padding: "7px 0", fontSize: 14 }}><span className="ic tone-green" style={{ width: 34, height: 34, borderRadius: 11 }}><I n={i} size={18} /></span>{s}</div>
             ))}
           </div>
           <button className="btn o" disabled={notifPerm === "granted" || notifPerm === "unsupported"} onClick={requestNotif}>
-            {notifPerm === "granted" ? t("✓ নোটিফিকেশন চালু", "✓ Notifications on") : notifPerm === "unsupported" ? t("এই ব্রাউজারে নোটিফিকেশন নেই", "No notifications in this browser") : t("🔔 নোটিফিকেশন চালু করুন", "🔔 Allow notifications")}
+            {notifPerm === "granted" ? t("✓ নোটিফিকেশন চালু", "✓ Notifications on") : notifPerm === "unsupported" ? t("এই ব্রাউজারে নোটিফিকেশন নেই", "No notifications in this browser") : t("নোটিফিকেশন চালু করুন", "Allow notifications")}
           </button>
           <button className="btn g big" style={{ marginTop: 10 }} onClick={finish}>{t("শুরু করুন", "Get started")}</button>
           <div className="disclaimer" style={{ marginTop: 10 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়। জরুরি হলে ৯৯৯।", "For information, not a substitute for a doctor. Emergency: 999.")}</div>

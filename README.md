@@ -54,6 +54,7 @@ app/
 components/
   Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
+  Icon.tsx            Lucide line icons and the morning/noon/night icon
   Providers.tsx       Language + alarm providers
   Onboarding.tsx      First-open welcome screen
   CameraCapture.tsx   Reusable camera box (back camera, upload, demo)
@@ -97,11 +98,12 @@ We list every AI tool, outside API and open-source tool used in this repo, and u
 | Claude (Anthropic) | AI tool | Helped write the code and README of this static mockup from the team's design docs and reference screens. The demo data (hospitals, doctors, prices) was also drafted with Claude and is labelled "Demo data" on screen |
 | Next.js, React, React DOM | Open source (MIT) | Frontend framework and static export |
 | TypeScript | Open source (Apache 2.0) | Type checking |
+| Lucide icons (lucide-react) | Open source (ISC) | Line icons on buttons, tiles and the bottom bar |
 | Google Fonts: Hind Siliguri | Open font (OFL) | Bangla and English text |
 | Vercel | Hosting | Public static deployment of the mockup |
 | Browser features (camera, notifications, vibration, Web Audio, local storage) | Built into the browser | Camera scan, medicine alarms and saving settings on the phone. No data is sent anywhere |
 
-No outside APIs are called and no AI runs in this mockup. There are no AI-generated images or videos; icons are standard Unicode emoji and hand-written SVG. If we add any AI-made image or video later, it will carry a clear "AI-generated" label.
+No outside APIs are called and no AI runs in this mockup. There are no AI-generated images or videos; icons are Lucide line icons and hand-written SVG. If we add any AI-made image or video later, it will carry a clear "AI-generated" label.
 
 ## Rulebook checklist for this mockup
 
