@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
@@ -22,34 +23,33 @@ type Svc = { id: string; cat: Cat; icon: string; tone: string; bn: string; en: s
 
 /* Demo data. Prices are rough Dhaka ranges for illustration only. */
 const SERVICES: Svc[] = [
-  { id: "telemed", cat: "doctor", icon: "steth", tone: "teal", bn: "ভিডিও ডাক্তার", en: "Video doctor", subBn: "২৪/৭ · ৳৩০০ থেকে", subEn: "24/7 · from Tk 300",
-    descBn: "BMDC নিবন্ধিত ডাক্তারের সাথে ভিডিও বা অডিও কলে কথা বলুন। ই-প্রেসক্রিপশন সাথে সাথে পাবেন।", descEn: "Talk to a BMDC-registered doctor on video or audio. Get an e-prescription right away.",
-    rows: [["এখন অনলাইন", "Online now", "১২ জন ডাক্তার", "12 doctors"], ["অপেক্ষা", "Wait time", "প্রায় ৪ মিনিট", "About 4 min"], ["ফি", "Fee", "৳৩০০ থেকে ৳৫০০", "Tk 300 to 500"], ["পেমেন্ট", "Payment", "bKash · Nagad · কার্ড", "bKash · Nagad · card"]],
-    actBn: "এখনই কল করুন", actEn: "Call a doctor now", doneBn: "ডাক্তার সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "Connecting to a doctor (demo)" },
+  { id: "doctor", cat: "doctor", icon: "steth", tone: "teal", bn: "ডাক্তার", en: "Doctor", subBn: "ভিডিও · অডিও · চেম্বার", subEn: "Video · audio · chamber",
+    descBn: "সব ডাক্তারের তালিকা। ভিডিও, অডিও নাকি চেম্বারে, কীভাবে দেখাবেন আপনি ঠিক করুন।", descEn: "Every doctor in one list. You choose how to see them: video, audio or at the chamber.",
+    rows: [], actBn: "ডাক্তার খুঁজুন", actEn: "Find a doctor", doneBn: "", doneEn: "", href: "/doctors/" },
   { id: "ambulance", cat: "urgent", icon: "ambulance", tone: "red", bn: "অ্যাম্বুলেন্স", en: "Ambulance", subBn: "৯৯৯ ফ্রি · প্রাইভেট", subEn: "999 free · private",
     descBn: "৯৯৯ এ ফ্রি সরকারি অ্যাম্বুলেন্স, অথবা যাচাই করা প্রাইভেট AC / ICU অ্যাম্বুলেন্স ভাড়ার আনুমানিক দাম সহ।", descEn: "Free government ambulance on 999, or verified private AC / ICU ambulances with a fare estimate.",
     rows: [["কাছাকাছি", "Nearby", "৩টি যাচাই করা", "3 verified"], ["পৌঁছাবে", "Arrives in", "৯ থেকে ১৫ মিনিট", "9 to 15 min"], ["AC ভাড়া", "AC fare", "৳১,৫০০ থেকে ৳২,৫০০", "Tk 1,500 to 2,500"], ["ICU ভাড়া", "ICU fare", "৳৫,০০০ থেকে ৳৮,০০০", "Tk 5,000 to 8,000"]],
-    actBn: "অ্যাম্বুলেন্স ডাকুন", actEn: "Call an ambulance", doneBn: "নিকটতম অ্যাম্বুলেন্সে অনুরোধ গেছে (ডেমো)", doneEn: "Request sent to the nearest ambulance (demo)" },
+    actBn: "অ্যাম্বুলেন্স ডাকুন", actEn: "Call an ambulance", doneBn: "নিকটতম অ্যাম্বুলেন্সে অনুরোধ গেছে (ডেমো)", doneEn: "Request sent to the nearest ambulance (demo)", href: "/ambulance/" },
   { id: "serial", cat: "doctor", icon: "calendar", tone: "purple", bn: "ডাক্তারের সিরিয়াল", en: "Doctor serial", subBn: "চেম্বার বুকিং", subEn: "Chamber booking",
     descBn: "বিশেষজ্ঞ ডাক্তারের চেম্বারে সিরিয়াল দিন, লাইনে না দাঁড়িয়ে। SMS এ কনফার্মেশন।", descEn: "Book a specialist's chamber serial without standing in line. Confirmation by SMS.",
     rows: [["ডা. নাসরিন (মেডিসিন)", "Dr. Nasrin (Medicine)", "আজ ৫:৩০, ৭:০০", "Today 5:30, 7:00"], ["ডা. হাসান (শিশু)", "Dr. Hasan (Child)", "কাল ১০:০০", "Tomorrow 10:00"], ["ফি", "Fee", "৳৬০০ থেকে ৳১,০০০", "Tk 600 to 1,000"]],
-    actBn: "সিরিয়াল নিন", actEn: "Book serial", doneBn: "✓ সিরিয়াল নং ১৪, আজ ৫:৩০ (ডেমো)", doneEn: "✓ Serial no. 14, today 5:30 (demo)" },
+    actBn: "সিরিয়াল নিন", actEn: "Book serial", doneBn: "✓ সিরিয়াল নং ১৪, আজ ৫:৩০ (ডেমো)", doneEn: "✓ Serial no. 14, today 5:30 (demo)", href: "/serial/" },
   { id: "lab", cat: "medicine", icon: "flask", tone: "blue", bn: "বাসায় টেস্ট", en: "Home lab test", subBn: "স্যাম্পল বাসা থেকে", subEn: "Sample from home",
     descBn: "টেকনোলজিস্ট বাসায় এসে রক্তের স্যাম্পল নেবেন। রিপোর্ট অ্যাপে আসবে, সহজ বাংলায় বোঝানো সহ।", descEn: "A technologist collects the blood sample at home. The report arrives in the app, explained in simple words.",
     rows: [["CBC", "CBC", "৳৪০০", "Tk 400"], ["ডেঙ্গু NS1", "Dengue NS1", "৳৩০০", "Tk 300"], ["সুগার (HbA1c)", "Sugar (HbA1c)", "৳১,০০০", "Tk 1,000"], ["রিপোর্ট", "Report", "২৪ ঘণ্টায়", "In 24 hours"]],
-    actBn: "স্যাম্পল কালেকশন বুক করুন", actEn: "Book sample collection", doneBn: "কাল সকাল ৮টায় আসবে (ডেমো)", doneEn: "Coming tomorrow 8 AM (demo)" },
+    actBn: "স্যাম্পল কালেকশন বুক করুন", actEn: "Book sample collection", doneBn: "কাল সকাল ৮টায় আসবে (ডেমো)", doneEn: "Coming tomorrow 8 AM (demo)", href: "/lab/" },
   { id: "pharmacy", cat: "medicine", icon: "bike", tone: "green", bn: "ওষুধ বাসায়", en: "Medicine delivery", subBn: "bKash · Nagad · ক্যাশ", subEn: "bKash · Nagad · cash",
     descBn: "প্রেসক্রিপশনের ছবি দিন, কাছের নিবন্ধিত ফার্মেসি ওষুধ বাসায় পৌঁছে দেবে। সরকারি MRP দামে।", descEn: "Send a photo of your prescription and a registered pharmacy nearby delivers at the official MRP.",
     rows: [["পৌঁছাবে", "Delivery", "১ থেকে ২ ঘণ্টা", "1 to 2 hours"], ["ডেলিভারি চার্জ", "Delivery fee", "৳৪০", "Tk 40"], ["ফার্মেসি", "Pharmacy", "নিবন্ধিত ফার্মেসি, মিরপুর ১০ (ডেমো)", "Registered pharmacy, Mirpur 10 (demo)"]],
-    actBn: "অর্ডার করুন", actEn: "Place order", doneBn: "অর্ডার নেওয়া হয়েছে (ডেমো)", doneEn: "Order placed (demo)" },
+    actBn: "অর্ডার করুন", actEn: "Place order", doneBn: "অর্ডার নেওয়া হয়েছে (ডেমো)", doneEn: "Order placed (demo)", href: "/pharmacy/" },
   { id: "blood", cat: "urgent", icon: "droplet", tone: "red", bn: "রক্তদাতা খুঁজুন", en: "Find blood donor", subBn: "রক্ত বন্ধু", subEn: "Rokto Bondhu",
     descBn: "কাছের যাচাই করা রক্তদাতাদের কাছে একসাথে অনুরোধ যাবে। থ্যালাসেমিয়া রোগীদের নিয়মিত অনুরোধও রাখা যায়।", descEn: "Your request goes to verified donors nearby at once. Thalassemia patients can keep a standing request.",
     rows: [["হাসপাতাল", "Hospital", "ঢাকা মেডিকেল", "Dhaka Medical"], ["কখন দরকার", "Needed by", "আজ সন্ধ্যা ৬টা", "Today 6 PM"], ["রাজি হয়েছেন", "Agreed", "৩ জন দাতা", "3 donors"]],
     actBn: "অনুরোধ পাঠান", actEn: "Send request", doneBn: "২৪ জন দাতার কাছে অনুরোধ গেছে (ডেমো)", doneEn: "Request sent to 24 donors (demo)" },
-  { id: "maternal", cat: "mother", icon: "baby", tone: "pink", bn: "মায়ের যত্ন", en: "Pregnancy care", subBn: "ANC চেকআপ ট্র্যাকার", subEn: "ANC check-up tracker",
+  { id: "maternal", cat: "mother", icon: "baby", tone: "pink", bn: "মা ও শিশুর যত্ন", en: "Pregnancy care", subBn: "মা ও শিশুর সব তথ্য", subEn: "Mother & child info",
     descBn: "গর্ভকালীন ৪টি চেকআপের তারিখ মনে করিয়ে দেবে, বিপদ চিহ্ন দেখাবে আর কাছের প্রসূতি সেবা কেন্দ্র খুঁজে দেবে।", descEn: "Reminds you of the 4 antenatal check-ups, shows danger signs and finds the nearest maternity centre.",
     rows: [["সপ্তাহ", "Week", "২৮ সপ্তাহ", "Week 28"], ["পরের চেকআপ", "Next check-up", "১৫ ডিসেম্বর", "15 December"], ["বিপদ চিহ্ন", "Danger signs", "রক্তপাত, খিঁচুনি, তীব্র মাথাব্যথা", "Bleeding, fits, severe headache"]],
-    src: ["DGHS মাতৃস্বাস্থ্য নির্দেশিকা ও WHO", "DGHS maternal health guidance and WHO"], actBn: "চেকআপ রিমাইন্ডার চালু", actEn: "Turn on check-up reminders", doneBn: "রিমাইন্ডার চালু হয়েছে (ডেমো)", doneEn: "Reminders on (demo)" },
+    src: ["DGHS মাতৃস্বাস্থ্য নির্দেশিকা ও WHO", "DGHS maternal health guidance and WHO"], actBn: "চেকআপ রিমাইন্ডার চালু", actEn: "Turn on check-up reminders", doneBn: "রিমাইন্ডার চালু হয়েছে (ডেমো)", doneEn: "Reminders on (demo)", href: "/pregnancy/" },
   { id: "vaccine", cat: "mother", icon: "syringe", tone: "blue", bn: "টিকার সময়সূচি", en: "Vaccine schedule", subBn: "EPI · শিশুর টিকা", subEn: "EPI · child vaccines",
     descBn: "সরকারি EPI সময়সূচি অনুযায়ী শিশুর টিকার তারিখ মনে করিয়ে দেবে। কাছের টিকা কেন্দ্র দেখাবে।", descEn: "Reminds you of your child's vaccines on the national EPI schedule and shows the nearest centre.",
     rows: [["জন্মের পর", "At birth", "BCG ✓", "BCG ✓"], ["৬, ১০, ১৪ সপ্তাহ", "6, 10, 14 weeks", "পেন্টা, PCV, OPV ✓", "Penta, PCV, OPV ✓"], ["৯ মাস", "9 months", "MR (হাম-রুবেলা) · ১০ দিন পরে", "MR (measles-rubella) · in 10 days"], ["১৫ মাস", "15 months", "MR ২য় ডোজ", "MR 2nd dose"]],
@@ -62,14 +62,14 @@ const SERVICES: Svc[] = [
     descBn: "প্রশিক্ষিত নার্স বা ফিজিওথেরাপিস্ট বাসায় এসে সেবা দেবেন: ইনজেকশন, ড্রেসিং, ক্যাথেটার, ফিজিওথেরাপি।", descEn: "A trained nurse or physiotherapist visits at home: injections, dressing, catheter care, physiotherapy.",
     rows: [["প্রতি ভিজিট", "Per visit", "৳৮০০ থেকে ৳১,৫০০", "Tk 800 to 1,500"], ["১২ ঘণ্টা", "12-hour shift", "৳১,৫০০ থেকে ৳২,৫০০", "Tk 1,500 to 2,500"]],
     actBn: "নার্স বুক করুন", actEn: "Book a nurse", doneBn: "অনুরোধ গেছে, ফোন আসবে (ডেমো)", doneEn: "Request sent, you'll get a call (demo)" },
-  { id: "mental", cat: "care", icon: "brain", tone: "purple", bn: "মন খারাপ?", en: "Mental health", subBn: "কাউন্সেলরের সাথে কথা", subEn: "Talk to a counsellor",
+  { id: "mental", cat: "care", icon: "brain", tone: "purple", bn: "মানসিক স্বাস্থ্য", en: "Mental health", subBn: "সাইকোলজিস্ট ও সময়সূচি", subEn: "Psychologists & times",
     descBn: "গোপনে প্রশিক্ষিত কাউন্সেলরের সাথে কথা বলুন। নিজের ক্ষতির চিন্তা এলে এখনই ৯৯৯ এ কল করুন।", descEn: "Talk privately with a trained counsellor. If you think of harming yourself, call 999 now.",
     rows: [["সময়", "Hours", "প্রতিদিন সকাল ৯টা থেকে রাত ১১টা", "Daily 9 AM to 11 PM"], ["গোপনীয়তা", "Privacy", "নাম ছাড়াই কথা বলা যায়", "You can stay anonymous"]],
-    src: ["WHO", "WHO"], actBn: "কথা বলুন", actEn: "Start talking", doneBn: "কাউন্সেলর সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "Connecting to a counsellor (demo)" },
+    src: ["WHO", "WHO"], actBn: "কথা বলুন", actEn: "Start talking", doneBn: "কাউন্সেলর সংযুক্ত হচ্ছেন (ডেমো)", doneEn: "Connecting to a counsellor (demo)", href: "/mental/" },
   { id: "clinic", cat: "govt", icon: "landmark", tone: "green", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine",
     descBn: "কাছের কমিউনিটি ক্লিনিক, উপজেলা স্বাস্থ্য কমপ্লেক্স আর সরকারি হাসপাতাল খুঁজুন। খোলার সময় আর ফ্রি সেবা দেখুন।", descEn: "Find the nearest community clinic, upazila health complex or government hospital, with hours and free services.",
     rows: [["কাছের ক্লিনিক", "Nearest clinic", "১.২ কিমি", "1.2 km"], ["খোলা", "Open", "শনি থেকে বৃহস্পতি, ৯টা থেকে ৩টা", "Sat to Thu, 9 AM to 3 PM"], ["ফ্রি", "Free", "৩০ ধরনের ওষুধ, টিকা, প্রসূতি সেবা", "30 medicines, vaccines, maternal care"]],
-    actBn: "দিক দেখান", actEn: "Show directions", doneBn: "ম্যাপে দেখানো হচ্ছে (ডেমো)", doneEn: "Showing on map (demo)" },
+    actBn: "দিক দেখান", actEn: "Show directions", doneBn: "ম্যাপে দেখানো হচ্ছে (ডেমো)", doneEn: "Showing on map (demo)", href: "/clinics/" },
   { id: "firstaid", cat: "urgent", icon: "firstaid", tone: "red", bn: "প্রাথমিক চিকিৎসা", en: "First aid", subBn: "পোড়া, কাটা, মচকানো, সাপ", subEn: "Burns, cuts, sprains, snakes",
     descBn: "হঠাৎ আঘাত বা অসুস্থতায় ডাক্তার আসার আগে কী করবেন, ধাপে ধাপে: পোড়া, কাটা ও রক্তপাত, মচকানো, সাপে কামড়, পানিতে ডোবা, বিদ্যুৎস্পৃষ্ট, অজ্ঞান, গলায় আটকানো, হিট স্ট্রোক।", descEn: "Step-by-step help for sudden injury or illness before medical help arrives: burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke.",
     rows: [["গাইড", "Guides", "৯টি, বাংলা ও ইংরেজিতে", "9, in Bangla and English"], ["ইন্টারনেট ছাড়া", "Offline", "বিল্ড ফেজে", "Build phase"]],
@@ -77,7 +77,7 @@ const SERVICES: Svc[] = [
   { id: "vault", cat: "care", icon: "folder", tone: "slate", bn: "হেলথ ভল্ট", en: "Health vault", subBn: "রিপোর্ট ও প্রেসক্রিপশন", subEn: "Reports & prescriptions",
     descBn: "পরিবারের সবার রিপোর্ট, প্রেসক্রিপশন আর টিকার কার্ড এক জায়গায়। ডাক্তারকে QR কোড দিয়ে দেখান।", descEn: "Every family member's reports, prescriptions and vaccine cards in one place. Show them to a doctor with a QR code.",
     rows: [["সেভ করা", "Saved", "২৩টি ডকুমেন্ট", "23 documents"], ["জরুরি কার্ড", "Emergency card", "রক্তের গ্রুপ, অ্যালার্জি, ওষুধ", "Blood group, allergies, medicines"]],
-    actBn: "QR কোড দেখান", actEn: "Show QR code", doneBn: "QR কোড তৈরি হয়েছে (ডেমো)", doneEn: "QR code ready (demo)" },
+    actBn: "QR কোড দেখান", actEn: "Show QR code", doneBn: "QR কোড তৈরি হয়েছে (ডেমো)", doneEn: "QR code ready (demo)", href: "/vault/" },
   { id: "probashi", cat: "care", icon: "plane", tone: "blue", bn: "প্রবাসী কেয়ার", en: "Probashi care", subBn: "বিদেশ থেকে বাবা-মার যত্ন", subEn: "Care for parents from abroad",
     descBn: "বিদেশে থাকা সন্তান দেখতে পাবেন বাবা-মা ওষুধ খেলেন কি না, পরের অ্যাপয়েন্টমেন্ট কবে, আর বিদেশ থেকেই বুক ও পেমেন্ট করতে পারবেন।", descEn: "Children abroad can see if parents took their medicines and when the next appointment is, and book and pay from abroad.",
     rows: [["আম্মা আজ", "Mother today", "৪টির মধ্যে ২টি ওষুধ খেয়েছেন", "Took 2 of 4 medicines"], ["পরের অ্যাপয়েন্টমেন্ট", "Next appointment", "১০ ডিসেম্বর", "10 December"]],
@@ -91,7 +91,6 @@ const SERVICES: Svc[] = [
     rows: [], actBn: "রোগ রাডার খুলুন", actEn: "Open Rog Radar", doneBn: "", doneEn: "", href: "/radar/" },
 ];
 
-const PAY = ["bKash", "Nagad", "Rocket", "COD"];
 const GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
 
 export default function Services() {
@@ -108,13 +107,13 @@ function Body() {
   const [cat, setCat] = useState<Cat>("all");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Svc | null>(null);
-  const [pay, setPay] = useState("bKash");
   const [group, setGroup] = useState("B+");
 
   useEffect(() => {
     const s = new URLSearchParams(window.location.search).get("s");
-    const found = SERVICES.find((x) => x.id === s);
-    if (found) setOpen(found);
+    const found = SERVICES.find((x) => x.id === (s === "telemed" ? "doctor" : s));
+    if (found?.href) window.location.replace(found.href);
+    else if (found) setOpen(found);
   }, []);
 
   const list = useMemo(() => {
@@ -136,6 +135,15 @@ function Body() {
 
       <div className="svc-grid stagger" key={cat + q}>
         {list.map((s) => (
+          s.href ? (
+            <Link key={s.id} href={s.href} style={{ display: "block", textAlign: "center" }}>
+              <Tilt max={14} className={"svc tinted tone-" + s.tone}>
+                <span className={"ic z1 tone-" + s.tone}><I n={s.icon} size={22} /></span>
+                <b className="z1" style={{ fontSize: 12.5 }}>{t(s.bn, s.en)}</b>
+                <small className="z1">{t(s.subBn, s.subEn)}</small>
+              </Tilt>
+            </Link>
+          ) : (
           <button key={s.id} onClick={() => setOpen(s)} style={{ display: "block", textAlign: "center" }}>
             <Tilt max={14} className={"svc tinted tone-" + s.tone}>
               <span className={"ic z1 tone-" + s.tone}><I n={s.icon} size={22} /></span>
@@ -143,6 +151,7 @@ function Body() {
               <small className="z1">{t(s.subBn, s.subEn)}</small>
             </Tilt>
           </button>
+          )
         ))}
       </div>
       {list.length === 0 && <div className="muted" style={{ textAlign: "center", padding: 20 }}>{t("কিছু পাওয়া যায়নি", "Nothing found")}</div>}
@@ -198,20 +207,11 @@ function Body() {
             </div>
           )}
 
-          {(open.id === "pharmacy" || open.id === "telemed" || open.id === "lab") && (
-            <div style={{ marginBottom: 12 }}>
-              <div className="small muted" style={{ marginBottom: 6 }}>{t("কীভাবে পেমেন্ট করবেন", "How will you pay")}</div>
-              <div className="pay">
-                {PAY.map((p) => <button key={p} className={pay === p ? "on" : ""} onClick={() => setPay(p)}>{p === "COD" ? t("ক্যাশ অন ডেলিভারি", "Cash on delivery") : p}</button>)}
-              </div>
-            </div>
-          )}
-
           {open.href ? (
             <a href={open.href} className="btn g">{t(open.actBn, open.actEn)} →</a>
           ) : (
             <button className="btn g" onClick={() => {
-              const extra = open.id === "blood" ? ` · ${group}` : (open.id === "pharmacy" || open.id === "telemed" || open.id === "lab") ? ` · ${pay === "COD" ? t("ক্যাশ", "Cash") : pay}` : "";
+              const extra = open.id === "blood" ? ` · ${group}` : "";
               toast(t(open.doneBn, open.doneEn) + extra);
               setOpen(null);
             }}>{t(open.actBn, open.actEn)}</button>

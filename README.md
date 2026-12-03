@@ -17,8 +17,17 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: video doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Rog Radar |
+| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters: doctor, ambulance, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Rog Radar |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
+| 7c | `/doctors/` | Doctor | Every doctor in one list. Pick how to see them (video, audio or at the chamber), filter by specialty or female doctor, see fees per mode, pick a slot and payment, book (demo) |
+| 7d | `/serial/` | Doctor serial | Full doctor list with chamber days (week strip), hours, new and follow-up fees, area and "sits today" filters, take a serial number (demo) |
+| 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
+| 7f | `/pharmacy/` | Medicine delivery | Medicines from every pharmacy with each one's price and stock, cart across pharmacies, prescription photo required for prescription medicines, payment methods |
+| 7g | `/ambulance/` | Ambulance | 999 first, then nearby ambulances (AC, non-AC, ICU, freezer van) with distance, arrival time, fare estimate and phone number, send to my location (demo) |
+| 7h | `/pregnancy/` | Pregnancy care | Mother: danger signs first, week tracker with due date, ANC check-ups, food, rest, vaccines, birth plan, after-birth care. Child: danger signs first, then care by age from newborn to 5 years. Sourced to WHO, DGHS, EPI and UNICEF |
+| 7i | `/vault/` | Health vault | Photograph or upload reports, prescriptions, X-rays, bills and vaccine cards, sort by type and family member. Files are kept only in the browser (IndexedDB), nothing is uploaded |
+| 7j | `/mental/` | Mental health | Psychologists and psychiatrists with phone numbers, days and hours, fees per mode and focus areas, book a session (demo), 999 / 16263 first |
+| 7k | `/clinics/` | Community clinic | Nearby government community clinics by upazila: open now, vaccine day, provider (CHCP), services, free medicines, referral hospital |
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 
@@ -30,7 +39,7 @@ On a laptop the patient screens show inside a phone frame, with a screen list on
 
 The 3D effects (tilting cards that follow the mouse or phone tilt, the 3D map, the spinning orb and capsule) are pure CSS, so they run on low-end Android phones without WebGL, and they switch off when the phone asks for reduced motion.
 
-The "demo" behaviour (triage result, ETAs, scan result) comes from small hard-coded tables in each page. Camera, notifications, vibration and sound are real browser features, but nothing leaves the phone: there is no server. Alarms ring while the page is open; real background alarms come with the installable app in the build phase. The camera needs HTTPS, which Vercel provides.
+The "demo" behaviour (triage result, ETAs, scan result, service directories) comes from small hard-coded tables. All people, numbers and prices in the directories are made up; demo phone numbers start with 010, which no Bangladesh operator uses. Camera, notifications, vibration and sound are real browser features, but nothing leaves the phone: there is no server. Alarms ring while the page is open; real background alarms come with the installable app in the build phase. The camera needs HTTPS, which Vercel provides.
 
 ## Tech
 
@@ -51,6 +60,7 @@ app/
   reminders/page.tsx  6. Medicine alarms
   services/page.tsx   7. All services
   first-aid/page.tsx  7b. First aid guides
+  doctors/ serial/ lab/ pharmacy/ ambulance/ pregnancy/ vault/ mental/ clinics/   7c to 7k. Service screens
   radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
 components/
@@ -61,10 +71,13 @@ components/
   Onboarding.tsx      First-open welcome screen
   CameraCapture.tsx   Reusable camera box (back camera, upload, demo)
   RxScanner.tsx       Prescription photo flow: read, confirm, add medicines and alarms
+  Dir.tsx             Shared pieces for the service directories (search, filters, sheet, demo call button, payment picker)
   MicIcon.tsx
 lib/
   i18n.tsx            বাংলা / English switch and number formatting
   alarms.tsx          Medicine schedule, alarm clock, sound, vibration, notifications
+  demo.ts             Demo doctors, psychologists, labs, pharmacies, medicines, ambulances and clinics (all made up)
+  vault.ts            Health vault storage in the browser (IndexedDB) and photo compression
 ```
 
 ## Run locally

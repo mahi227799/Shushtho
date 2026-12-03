@@ -342,3 +342,43 @@ button.chip::after, button.pill::after, .toggle::before, .stepper button::after,
 @keyframes radarSpin { to { transform: rotate(360deg); } }
 @keyframes radarDot { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .radar .sweep, .radar i { animation: none; } }
+
+/* ---------- Service directories ---------- */
+.demo-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 14px 10px; padding: 8px 12px; border-radius: 14px; font-size: 12px; color: #ffd591; background: rgba(255,181,71,.08); border: 1px dashed rgba(255,181,71,.35); }
+.demo-note .lic { margin-top: 1px; }
+.dir-list { display: flex; flex-direction: column; gap: 8px; padding: 0 14px 12px; }
+.dir-row { width: 100%; text-align: left; align-items: flex-start; }
+.dir-row .ic { width: 44px; height: 44px; }
+.dir-row b { font-size: 14.5px; line-height: 1.3; }
+.dir-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 5px; font-size: 12px; color: var(--m); }
+.dir-meta .lic { vertical-align: -2px; }
+.call-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; color: var(--g); background: var(--gd); border: 1px solid rgba(34,211,155,.3); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 14px 12px; }
+.mode { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 6px; border-radius: 18px; border: 1.5px solid var(--tl); background: linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%); font-size: 13px; font-weight: 700; min-height: 48px; transition: transform .1s, border-color .15s, box-shadow .15s; }
+.mode small { font-weight: 500; color: var(--m); font-size: 11px; }
+.mode.on { border-color: var(--tc); box-shadow: 0 0 0 3px var(--tb), 0 6px 18px rgba(0,0,0,.25); }
+.mode:disabled { opacity: .35; }
+.mode:active { transform: scale(.97); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0 0 12px; }
+.week span { text-align: center; font-size: 11px; padding: 7px 0; border-radius: 10px; background: var(--s2); color: var(--m); border: 1px solid var(--line); }
+.week span.on { background: var(--gd); color: var(--g); border-color: rgba(34,211,155,.4); font-weight: 700; }
+.week span.today { outline: 1.5px solid var(--a); }
+.slots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tbl td:last-child { text-align: right; font-weight: 700; }
+.tbl tr:last-child td { border-bottom: none; }
+.cartbar { position: sticky; bottom: 92px; z-index: 5; margin: 0 14px 12px; padding: 10px 12px; border-radius: 18px; background: linear-gradient(135deg, #12382d, #0d211c); border: 1px solid rgba(34,211,155,.4); box-shadow: 0 10px 30px rgba(0,0,0,.45); display: flex; align-items: center; gap: 10px; }
+.check-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; min-height: 48px; font-size: 13.5px; }
+.check-row:last-child { border-bottom: none; }
+.box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line); display: grid; place-items: center; flex-shrink: 0; color: #04221a; }
+.box.on { background: var(--g); border-color: var(--g); }
+.vault-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 14px 12px; }
+.vault-card { border-radius: 18px; overflow: hidden; border: 1px solid var(--tl); background: linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%); text-align: left; display: flex; flex-direction: column; }
+.vault-thumb { aspect-ratio: 4 / 3; background: var(--s2); display: grid; place-items: center; color: var(--tc); overflow: hidden; }
+.vault-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.vault-card .vc-b { padding: 8px 10px 10px; font-size: 13px; }
+.info-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+.info-list li { margin-bottom: 4px; }
+.redcard { background: linear-gradient(135deg, #4a1520, #24100f); border-color: #7a2333; }
+@media (min-width: 700px) { .vault-grid { grid-template-columns: repeat(2, 1fr); } }

@@ -229,7 +229,7 @@ function Body() {
             <button className="btn o" style={{ flex: 1, fontSize: 14 }} onClick={again}><I n="camera" /> {t("আরেকটা স্ক্যান", "Scan another")}</button>
           </div>
           <div className="row" style={{ padding: "8px 14px 0" }}>
-            <Link href="/services/?s=pharmacy" className="btn o sm"><I n="bike" /> {t("ফার্মেসি থেকে বাসায় আনুন", "Order from a pharmacy")}</Link>
+            <Link href="/pharmacy/" className="btn o sm"><I n="bike" /> {t("ফার্মেসি থেকে বাসায় আনুন", "Order from a pharmacy")}</Link>
           </div>
         </div>
       )}

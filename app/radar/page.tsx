@@ -261,8 +261,8 @@ function Body() {
                 </div>
               )}
               <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
-                <Link href="/services/?s=telemed" className="btn g sm" style={{ flex: 1 }}><I n="video" size={16} /> {t("ডাক্তার দেখান", "See a doctor")}</Link>
-                <Link href="/services/?s=lab" className="btn o sm" style={{ flex: 1 }}><I n="flask" size={16} /> {t("টেস্ট বুক করুন", "Book a test")}</Link>
+                <Link href="/doctors/" className="btn g sm" style={{ flex: 1 }}><I n="video" size={16} /> {t("ডাক্তার দেখান", "See a doctor")}</Link>
+                <Link href="/lab/" className="btn o sm" style={{ flex: 1 }}><I n="flask" size={16} /> {t("টেস্ট বুক করুন", "Book a test")}</Link>
               </div>
               <div style={{ padding: "0 14px 12px" }}>
                 <button className="btn o sm" onClick={() => { setChecked(false); document.querySelector(".phone-scroll")?.scrollTo({ top: 0, behavior: "smooth" }); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{t("লক্ষণ বদলান", "Change symptoms")}</button>

@@ -121,7 +121,7 @@ function HomeBody() {
           { href: "/scan/", icon: "camera", tone: "blue", bn: "ওষুধ স্ক্যান", en: "Scan medicine" },
           { href: "/reminders/", icon: "alarm", tone: "purple", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms" },
           { href: "/radar/", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar" },
-          { href: "/services/?s=telemed", icon: "steth", tone: "teal", bn: "ভিডিও ডাক্তার", en: "Video doctor" },
+          { href: "/doctors/", icon: "steth", tone: "teal", bn: "ডাক্তার", en: "Doctor" },
           { href: "/services/?s=blood", icon: "droplet", tone: "red", bn: "রক্ত দরকার", en: "Need blood" },
         ].map((q) => (
           <Link key={q.href} href={q.href} style={{ display: "block" }}>
