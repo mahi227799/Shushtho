@@ -19,7 +19,7 @@ const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }
   { href: "/burn/", l: ["জরুরি বার্ন ইউনিট", "Emergency burn unit"], icon: "flame", tone: "amber", keys: "burn বার্ন পোড়া" },
   { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue", keys: "test টেস্ট lab ল্যাব blood রক্ত cbc report" },
   { href: "/pharmacy/", l: ["ওষুধ বাসায়", "Medicine delivery"], icon: "bike", tone: "green", keys: "medicine ওষুধ pharmacy ফার্মেসি delivery" },
-  { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Mother & child care"], icon: "baby", tone: "pink", keys: "special child বিশেষ শিশু autism অটিজম development বিকাশ pregnancy গর্ভ মা baby শিশু anc" },
+  { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Mother & child care"], icon: "baby", tone: "pink", keys: "special child বিশেষ শিশু autism অটিজম down syndrome ডাউন সিনড্রোম development বিকাশ pregnancy গর্ভ মা baby শিশু anc" },
   { href: "/mental/", l: ["মানসিক স্বাস্থ্য", "Mental health"], icon: "brain", tone: "purple", keys: "mental মানসিক psychologist সাইকোলজিস্ট" },
   { href: "/clinics/", l: ["কমিউনিটি ক্লিনিক", "Community clinic"], icon: "landmark", tone: "green", keys: "clinic ক্লিনিক free ফ্রি" },
   { href: "/vault/", l: ["হেলথ ভল্ট", "Health vault"], icon: "folder", tone: "slate", keys: "vault ভল্ট report রিপোর্ট document" },

@@ -146,6 +146,7 @@ export function SpecialChild() {
 
   return (
     <>
+      <div className="small muted" style={{ padding: "2px 18px 4px" }}>{t("অটিজম, ডাউন সিনড্রোম, দেরিতে কথা বলা বা বিকাশের অন্য চাহিদা আছে এমন শিশুর জন্য: লক্ষণ, থেরাপি কেন্দ্র ও অধিকার।", "For children with autism, Down syndrome, late talking or other developmental needs: signs, therapy centres and rights.")}</div>
       <Anchor id="s-dev">
       <Section>{t("বেড়ে ওঠা ঠিক আছে কি না দেখুন", "Check your child's development")}</Section>
       <Pills items={AGES} value={age} onChange={(v) => { setAge(v); }} label={t("শিশুর বয়স", "Child's age")} />

@@ -27,6 +27,7 @@ const MODES: { id: Mode; icon: string; tone: string; l: L; tag: L }[] = [
 type UNode = { l: L; go?: Record<string, string>; end?: boolean };
 const BACK = { "0": "menu" };
 const U: Record<string, UNode> = {
+  lang: { l: ["সুস্থ (ডেমো)\nভাষা বেছে নিন\nChoose language\n1 বাংলা\n2 English", "Sustho (DEMO)\nChoose language\nভাষা বেছে নিন\n1 বাংলা\n2 English"], go: { "1": "menu", "2": "menu" } },
   menu: { l: ["সুস্থ (ডেমো)\n১ লক্ষণ\n২ কাছের হাসপাতাল\n৩ অ্যাম্বুলেন্স\n৪ স্বাস্থ্য টিপস\n০ বের হন", "Sustho (DEMO)\n1 Symptoms\n2 Nearest hospital\n3 Ambulance\n4 Health tips\n0 Exit"], go: { "1": "sym", "2": "hosp", "3": "amb", "4": "tips", "0": "exit" } },
   sym: { l: ["প্রধান সমস্যা?\n১ জ্বর\n২ বুকে ব্যথা\n৩ পাতলা পায়খানা\n৪ শ্বাসকষ্ট\n৫ গর্ভাবস্থার সমস্যা\n০ পেছনে", "Main problem?\n1 Fever\n2 Chest pain\n3 Loose motion\n4 Breathing trouble\n5 Pregnancy problem\n0 Back"], go: { "1": "s1", "2": "s2", "3": "s3", "4": "s4", "5": "s5", "0": "menu" } },
   s1: { l: ["বিপদ: খিঁচুনি, ঘাড় শক্ত, রক্তপাত, খুব ঝিমানো বা ৩ মাসের কম শিশু হলে এখনই হাসপাতালে যান।\nনইলে বিশ্রাম, পানি, লেবেল মেনে প্যারাসিটামল। ৩ দিনের বেশি জ্বর থাকলে ডাক্তার দেখান।\n০ মেনু", "DANGER: fits, stiff neck, bleeding, very drowsy, or a baby under 3 months: go to hospital now.\nElse rest, water, paracetamol as the label says. Fever over 3 days: see a doctor.\n0 Menu"], go: BACK },
@@ -57,15 +58,18 @@ function BasicPhone() {
   const [reply, setReply] = useState("");
   const [msg, setMsg] = useState<L | null>(null);
   const [err, setErr] = useState(false);
+  /* language picked on the first USSD screen; null until then (falls back to the app language) */
+  const [ul, setUl] = useState<"bn" | "en" | null>(null);
+  const ut = (l: L) => (ul ? l[ul === "bn" ? 0 : 1] : tt(l));
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   const connect = () => {
     setMode("wait");
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => { setMode("on"); setNode("menu"); setReply(""); setErr(false); }, 900);
+    timer.current = setTimeout(() => { setMode("on"); setNode("lang"); setUl(null); setReply(""); setErr(false); }, 900);
   };
-  const reset = () => { setMode("idle"); setTyped(""); setReply(""); setErr(false); setMsg(null); };
+  const reset = () => { setMode("idle"); setTyped(""); setReply(""); setErr(false); setMsg(null); setUl(null); };
   const press = (k: string) => {
     if (mode === "wait") return;
     if (mode === "msg") { reset(); setTyped(k); return; }
@@ -78,6 +82,7 @@ function BasicPhone() {
       const next = U[node].go?.[reply];
       setReply("");
       if (!next) return setErr(true);
+      if (node === "lang") setUl(reply === "1" ? "bn" : "en");
       if (U[next].end) { setMode("msg"); setMsg(U[next].l); return; }
       setNode(next);
       return;
@@ -108,12 +113,12 @@ function BasicPhone() {
           {mode === "wait" && <div>{t(`${CODE}\n\nসংযোগ হচ্ছে...`, `${CODE}\n\nConnecting...`)}</div>}
           {mode === "on" && (
             <>
-              <div>{tt(U[node].l)}</div>
-              {err && <div className="fp-err">{t("ভুল নম্বর, আবার চেষ্টা করুন", "Invalid choice, try again")}</div>}
-              <div className="fp-input">{t("উত্তর: ", "Reply: ")}{reply}<span className="fp-caret">_</span></div>
+              <div>{ut(U[node].l)}</div>
+              {err && <div className="fp-err">{ut(["ভুল নম্বর, আবার চেষ্টা করুন", "Invalid choice, try again"])}</div>}
+              <div className="fp-input">{ut(["উত্তর: ", "Reply: "])}{reply}<span className="fp-caret">_</span></div>
             </>
           )}
-          {mode === "msg" && msg && <div>{tt(msg)}</div>}
+          {mode === "msg" && msg && <div>{ut(msg)}</div>}
         </div>
         <div className="fp-soft">
           <button className="fp-key call" onClick={send} aria-label={t("কল বা পাঠান", "Call or send")}><I n="phone" size={18} /><small>{mode === "on" ? t("পাঠান", "SEND") : t("কল", "CALL")}</small></button>
@@ -127,7 +132,7 @@ function BasicPhone() {
         </div>
       </div>
       <div className="small muted" style={{ textAlign: "center", padding: "0 24px 12px" }}>
-        {t("ইন্টারনেট বা অ্যাপ লাগে না। মেনুর নম্বর চেপে সবুজ বোতামে পাঠান।", "No internet or app needed. Type a menu number, then press the green key to send.")}
+        {t("ইন্টারনেট বা অ্যাপ লাগে না। কোড ডায়াল করুন, ১ বাংলা বা ২ English বেছে নিন, তারপর মেনুর নম্বর চেপে সবুজ বোতামে পাঠান।", "No internet or app needed. Dial the code, pick 1 Bangla or 2 English, then type a menu number and press the green key to send.")}
       </div>
     </>
   );
