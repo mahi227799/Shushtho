@@ -160,11 +160,11 @@ function HomeBody() {
           { href: "/serial/", icon: "steth", tone: "teal", bn: "ডাক্তার", en: "Doctor" },
           { href: "/blood/", icon: "droplet", tone: "red", bn: "রক্ত দরকার", en: "Need blood" },
         ].map((q) => (
-          <Link key={q.href} href={q.href} style={{ display: "block" }}>
-            <Tilt max={14} className={"tile tinted tone-" + q.tone}>
+          <Link key={q.href} href={q.href} className="svc-link">
+            <div className={"tile tinted tone-" + q.tone}>
               <div className={"ic z1 tone-" + q.tone}><I n={q.icon} size={20} /></div>
               <div className="z1">{t(q.bn, q.en)}</div>
-            </Tilt>
+            </div>
           </Link>
         ))}
       </div>

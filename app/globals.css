@@ -655,3 +655,11 @@ html[data-theme="light"] .hx-dot { background: #8fb000; box-shadow: none; }
 html[data-theme="light"] .hx-meds { background: linear-gradient(135deg, #d3f2e3 0%, #f2fbf6 100%); border-color: #93d6b9; }
 html[data-theme="light"] .hx-pill { color: #0b9466; }
 html[data-theme="light"] .hx-hero { box-shadow: 0 14px 30px rgba(181,23,45,.25); }
+
+/* ---------- Flat, even tile grids: every tile in a row has the same height, no tilt on phones ---------- */
+.svc-grid, .grid3 { grid-auto-rows: 1fr; align-items: stretch; }
+.svc-link { display: block; height: 100%; text-align: center; }
+.svc-link > .svc, .svc-link > .tile { height: 100%; }
+.svc { justify-content: flex-start; }
+.svc-link:active > .svc { transform: scale(.97); }
+@media (pointer: coarse) { .tilt { transform: none !important; will-change: auto; } }

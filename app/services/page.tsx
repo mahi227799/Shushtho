@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Disclaimer, Phone, TopBack } from "@/components/Phone";
-import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { I } from "@/components/Icon";
 import { Section } from "@/components/Dir";
@@ -55,12 +54,12 @@ function Grid({ items, k }: { items: Svc[]; k?: string }) {
   return (
     <div className="svc-grid stagger" key={k}>
       {items.map((s) => (
-        <Link key={s.id} href={s.href} style={{ display: "block", textAlign: "center" }}>
-          <Tilt max={14} className={"svc tinted tone-" + s.tone}>
+        <Link key={s.id} href={s.href} className="svc-link">
+          <div className={"svc tinted tone-" + s.tone}>
             <span className={"ic z1 tone-" + s.tone}><I n={s.icon} size={22} /></span>
             <b className="z1" style={{ fontSize: 12.5 }}>{t(s.bn, s.en)}</b>
             <small className="z1">{t(s.subBn, s.subEn)}</small>
-          </Tilt>
+          </div>
         </Link>
       ))}
     </div>

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LangSwitch } from "@/components/Phone";
-import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { AiTag } from "@/components/AiTag";
 
@@ -84,10 +83,10 @@ export default function Partner() {
             { l: t("ডিউটিতে ডাক্তার", "Doctors on duty"), v: n(onDuty + 3), c: "var(--t)" },
             { l: t("আজকের বুকিং", "Bookings today"), v: n(41), c: "var(--b)" },
           ].map((k) => (
-            <Tilt key={k.l} max={10} className="card">
+            <div key={k.l} className="card">
               <div className="muted small z1">{k.l}</div>
               <div className="kpi-n z1" style={{ color: k.c }}>{k.v}</div>
-            </Tilt>
+            </div>
           ))}
         </div>
 

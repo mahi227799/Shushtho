@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 
 type TiltProps = React.HTMLAttributes<HTMLDivElement> & { max?: number; glare?: boolean; as?: "div" };
 
-/** Card that tilts toward the mouse on laptops, and gently follows phone tilt (gyroscope) on Android. */
+/** Card that tilts toward the mouse on laptops. On phones it stays flat (no gyroscope tilt). */
 export function Tilt({ max = 10, glare = true, className = "", children, style, ...rest }: TiltProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -29,20 +29,11 @@ export function Tilt({ max = 10, glare = true, className = "", children, style, 
       set((0.5 - py) * max, (px - 0.5) * max, px * 100, py * 100);
     };
     const leave = () => set(0, 0);
-    const orient = (e: DeviceOrientationEvent) => {
-      if (e.beta == null || e.gamma == null) return;
-      const rx = Math.max(-1, Math.min(1, (e.beta - 40) / 30)) * -max * 0.5;
-      const ry = Math.max(-1, Math.min(1, e.gamma / 30)) * max * 0.5;
-      set(rx, ry, 50 + ry * 4, 50 - rx * 4);
-    };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
-    const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (coarse) window.addEventListener("deviceorientation", orient);
     return () => {
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
-      window.removeEventListener("deviceorientation", orient);
     };
   }, [max]);
 
