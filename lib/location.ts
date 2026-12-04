@@ -65,9 +65,9 @@ export const LOCS: Division[] = [
 
 export type Loc = { d: number; z: number; a: number };
 export const DEFAULT_LOC: Loc = { d: 0, z: 0, a: 0 };
-const KEY = "shushtho-loc";
-const RECENT = "shushtho-loc-recent";
-const EVT = "shushtho-loc";
+const KEY = "sustho-loc";
+const RECENT = "sustho-loc-recent";
+const EVT = "sustho-loc";
 
 const valid = (l: Loc | null | undefined): l is Loc => !!l && !!LOCS[l.d]?.districts[l.z]?.areas[l.a];
 export const sameLoc = (a: Loc, b: Loc) => a.d === b.d && a.z === b.z && a.a === b.a;

@@ -45,7 +45,7 @@ function BloodTab() {
   const [view, setView] = useState<"donors" | "banks">("donors");
   const [area, setArea] = useState(-1);
   const [compat, setCompat] = useState(false);
-  const [mine, setMine] = useStored<MyDonor[]>("shushtho-donors", []);
+  const [mine, setMine] = useStored<MyDonor[]>("sustho-donors", []);
   const [open, setOpen] = useState<Donor | null>(null);
   const [bank, setBank] = useState<BloodBank | null>(null);
   const [join, setJoin] = useState(false);

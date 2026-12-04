@@ -23,11 +23,11 @@ const WHERE: L[] = [["হোম", "Home"], ["জরুরি / ট্রায�
 
 function usePrefs() {
   const [p, setP] = useState<Prefs>(DEF);
-  useEffect(() => { try { setP({ ...DEF, ...JSON.parse(localStorage.getItem("shushtho-settings") || "{}") }); } catch { /* keep defaults */ } }, []);
-  const set = (k: keyof Prefs, v: boolean) => setP((old) => { const n = { ...old, [k]: v }; localStorage.setItem("shushtho-settings", JSON.stringify(n)); return n; });
+  useEffect(() => { try { setP({ ...DEF, ...JSON.parse(localStorage.getItem("sustho-settings") || "{}") }); } catch { /* keep defaults */ } }, []);
+  const set = (k: keyof Prefs, v: boolean) => setP((old) => { const n = { ...old, [k]: v }; localStorage.setItem("sustho-settings", JSON.stringify(n)); return n; });
   return [p, set] as const;
 }
-function readReports(): Report[] { try { return JSON.parse(localStorage.getItem("shushtho-reports") || "[]"); } catch { return []; } }
+function readReports(): Report[] { try { return JSON.parse(localStorage.getItem("sustho-reports") || "[]"); } catch { return []; } }
 
 export default function SettingsPage() {
   return (
@@ -76,17 +76,17 @@ function Body() {
     const data: Record<string, unknown> = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i)!;
-      if (k.startsWith("shushtho-")) { try { data[k] = JSON.parse(localStorage.getItem(k)!); } catch { data[k] = localStorage.getItem(k); } }
+      if (k.startsWith("sustho-")) { try { data[k] = JSON.parse(localStorage.getItem(k)!); } catch { data[k] = localStorage.getItem(k); } }
     }
     const url = URL.createObjectURL(new Blob([JSON.stringify({ exported: new Date().toISOString(), data }, null, 2)], { type: "application/json" }));
-    const a = document.createElement("a"); a.href = url; a.download = "shushtho-my-data.json"; a.click();
+    const a = document.createElement("a"); a.href = url; a.download = "sustho-my-data.json"; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
     toast(t("আপনার ডেটা ডাউনলোড হয়েছে", "Your data was downloaded"));
   };
   const wipeAll = () => {
     if (!wipe) { setWipe(true); return; }
-    Object.keys(localStorage).filter((k) => k.startsWith("shushtho-")).forEach((k) => localStorage.removeItem(k));
-    try { indexedDB.deleteDatabase("shushtho-vault"); } catch { /* ignore */ }
+    Object.keys(localStorage).filter((k) => k.startsWith("sustho-")).forEach((k) => localStorage.removeItem(k));
+    try { indexedDB.deleteDatabase("sustho-vault"); } catch { /* ignore */ }
     window.location.href = "/";
   };
 
@@ -172,7 +172,7 @@ function Body() {
 
       {sheet === "profile" && acc && <ProfileSheet acc={acc} onClose={() => setSheet(null)} onSave={(a) => { save(a); setSheet(null); toast(t("প্রোফাইল সেভ হয়েছে", "Profile saved")); }} />}
       {sheet === "help" && <HelpSheet onClose={() => setSheet(null)} onReport={(k) => setSheet(k)} />}
-      {(sheet === "bug" || sheet === "issue") && <ReportSheet kind={sheet} acc={acc} onClose={() => setSheet(null)} onSent={(r) => { const all = [r, ...readReports()].slice(0, 30); localStorage.setItem("shushtho-reports", JSON.stringify(all)); setReports(all); }} />}
+      {(sheet === "bug" || sheet === "issue") && <ReportSheet kind={sheet} acc={acc} onClose={() => setSheet(null)} onSent={(r) => { const all = [r, ...readReports()].slice(0, 30); localStorage.setItem("sustho-reports", JSON.stringify(all)); setReports(all); }} />}
       {sheet === "policy" && <PolicySheet onClose={() => setSheet(null)} />}
       {sheet === "reports" && <ReportsSheet reports={reports} onClose={() => setSheet(null)} />}
     </>

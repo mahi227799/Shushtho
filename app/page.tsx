@@ -38,10 +38,10 @@ function HomeBody() {
   const { acc } = useAccount();
   const firstName = acc ? acc.name.split(/\s+/)[0] : t("তানভীর", "Tanvir");
   useEffect(() => {
-    const read = () => { const f = FAMILY.find((x) => x.id === localStorage.getItem("shushtho-for")); if (f) setWho(f); };
+    const read = () => { const f = FAMILY.find((x) => x.id === localStorage.getItem("sustho-for")); if (f) setWho(f); };
     read();
-    window.addEventListener("shushtho-for", read);
-    return () => window.removeEventListener("shushtho-for", read);
+    window.addEventListener("sustho-for", read);
+    return () => window.removeEventListener("sustho-for", read);
   }, []);
   const active = meds.filter((m) => m.on);
   const done = active.filter((m) => taken[m.id]).length;

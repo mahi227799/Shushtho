@@ -58,9 +58,9 @@ function Body() {
   const { t, n, tt } = useT();
   const fmt = useFmtDate();
   const toast = useToast();
-  const [people, setPeople] = useStored<Person[]>("shushtho-vax", [DEMO]);
+  const [people, setPeople] = useStored<Person[]>("sustho-vax", [DEMO]);
   const [selId, setSel] = useState<string>("demo");
-  const [remind, setRemind] = useStored<Remind>("shushtho-vax-remind", { on: true, before: 3 });
+  const [remind, setRemind] = useStored<Remind>("sustho-vax-remind", { on: true, before: 3 });
   const [visit, setVisit] = useState<string | null>(null);
   const [add, setAdd] = useState(false);
   const [scan, setScan] = useState<null | "cam" | "reading" | "review">(null);

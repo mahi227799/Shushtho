@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { MOVE_SAVED_DATA } from "@/lib/legacy";
 
 export const metadata: Metadata = {
   title: "Sustho (সুস্থ) · Static prototype",
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="bn" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: MOVE_SAVED_DATA }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="manifest" href="/manifest.webmanifest" />

@@ -116,11 +116,11 @@ function Body() {
   const [due, setDue] = useState("");
 
   useEffect(() => {
-    const w = Number(localStorage.getItem("shushtho-preg-week"));
+    const w = Number(localStorage.getItem("sustho-preg-week"));
     if (w >= 4 && w <= 42) setWeek(w);
   }, []);
   useEffect(() => {
-    localStorage.setItem("shushtho-preg-week", String(week));
+    localStorage.setItem("sustho-preg-week", String(week));
     const d = new Date(Date.now() + (40 - week) * 7 * 864e5);
     setDue(d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric" }));
   }, [week, lang]);

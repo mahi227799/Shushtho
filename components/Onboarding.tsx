@@ -15,7 +15,7 @@ export const WHO = [
   { id: "child", icon: "baby", bn: "সন্তানের জন্য", en: "My child" },
 ];
 
-export const ONBOARD_EVENT = "shushtho-onboard";
+export const ONBOARD_EVENT = "sustho-onboard";
 
 export function Onboarding() {
   const { t, setLang, lang } = useLang();
@@ -25,7 +25,7 @@ export function Onboarding() {
   const [who, setWho] = useState("amma");
 
   useEffect(() => {
-    if (!localStorage.getItem("shushtho-onboarded")) setShow(true);
+    if (!localStorage.getItem("sustho-onboarded")) setShow(true);
     const replay = () => { setStep(0); setShow(true); };
     window.addEventListener(ONBOARD_EVENT, replay);
     return () => window.removeEventListener(ONBOARD_EVENT, replay);
@@ -35,9 +35,9 @@ export function Onboarding() {
 
   const pickLang = (l: Lang) => { setLang(l); setStep(1); };
   const finish = () => {
-    localStorage.setItem("shushtho-onboarded", "1");
-    localStorage.setItem("shushtho-for", who);
-    window.dispatchEvent(new Event("shushtho-for"));
+    localStorage.setItem("sustho-onboarded", "1");
+    localStorage.setItem("sustho-for", who);
+    window.dispatchEvent(new Event("sustho-for"));
     setShow(false);
   };
 

@@ -66,19 +66,19 @@ export function AlarmProvider({ children }: { children: React.ReactNode }) {
   // load / save
   useEffect(() => {
     try {
-      const m = localStorage.getItem("shushtho-meds");
+      const m = localStorage.getItem("sustho-meds");
       if (m) setMeds(JSON.parse(m));
-      const tk = JSON.parse(localStorage.getItem("shushtho-taken") || "null");
+      const tk = JSON.parse(localStorage.getItem("sustho-taken") || "null");
       if (tk && tk.day === today()) setTaken(tk.v);
     } catch {}
     setNotifPerm(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
     loaded.current = true;
   }, []);
   useEffect(() => {
-    if (loaded.current) localStorage.setItem("shushtho-meds", JSON.stringify(meds));
+    if (loaded.current) localStorage.setItem("sustho-meds", JSON.stringify(meds));
   }, [meds]);
   useEffect(() => {
-    if (loaded.current) localStorage.setItem("shushtho-taken", JSON.stringify({ day: today(), v: taken }));
+    if (loaded.current) localStorage.setItem("sustho-taken", JSON.stringify({ day: today(), v: taken }));
   }, [taken]);
 
   // Unlock audio on the first tap anywhere (browsers block sound until the user interacts)

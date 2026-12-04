@@ -19,8 +19,8 @@ export type Account = {
   since: number;
 };
 
-const KEY = "shushtho-account";
-const EVT = "shushtho-account";
+const KEY = "sustho-account";
+const EVT = "sustho-account";
 
 export function readAccount(): Account | null {
   try {

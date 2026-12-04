@@ -42,7 +42,7 @@ export default function Insurance() {
 function Body() {
   const { t } = useT();
   const [tab, setTab] = useState<Tab>("plans");
-  const [policy, setPolicy] = useStored<Policy | null>("shushtho-insurance", DEMO_POLICY);
+  const [policy, setPolicy] = useStored<Policy | null>("sustho-insurance", DEMO_POLICY);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab");
     if (q === "mine" || q === "claims") setTab(q);

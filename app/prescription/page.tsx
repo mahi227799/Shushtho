@@ -77,14 +77,14 @@ function Body() {
   const [reminder, setReminder] = useState(false);
   const [added, setAdded] = useState<RxMed[]>([]);
   useEffect(() => {
-    try { setAdded(JSON.parse(localStorage.getItem("shushtho-rx-added") || "[]")); } catch {}
+    try { setAdded(JSON.parse(localStorage.getItem("sustho-rx-added") || "[]")); } catch {}
   }, []);
   const rx = [...added, ...MEDS];
   const SLOT_TIME = ["08:00", "14:00", "21:00"];
   const onAdd = (meds: RxMed[]) => {
     const next = [...meds, ...added.filter((a) => !meds.some((m) => m.brand === a.brand))];
     setAdded(next);
-    localStorage.setItem("shushtho-rx-added", JSON.stringify(next));
+    localStorage.setItem("sustho-rx-added", JSON.stringify(next));
     meds.forEach((m) => m.dose.forEach((d, i) => {
       if (d > 0) addMed({ bn: m.brand, forBn: m.use, forEn: m.useEn, time: SLOT_TIME[i], dose: String(d), foodBn: m.food, foodEn: m.foodEn, abx: m.abx });
     }));

@@ -22,7 +22,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("bn");
 
   useEffect(() => {
-    const saved = localStorage.getItem("shushtho-lang");
+    const saved = localStorage.getItem("sustho-lang");
     if (saved === "en" || saved === "bn") setLangState(saved);
   }, []);
   useEffect(() => {
@@ -31,7 +31,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
-    localStorage.setItem("shushtho-lang", l);
+    localStorage.setItem("sustho-lang", l);
   }, []);
 
   const n = useCallback(

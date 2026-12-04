@@ -83,8 +83,8 @@ function Body() {
   const fmt = useFmtDate();
   const toast = useToast();
   const [kind, setKind] = useState<Kind>("sugar");
-  const [list, setList] = useStored<Reading[]>("shushtho-ncd", DEMO);
-  const [prefs, setPrefs] = useStored<{ unit: "mmol" | "mg"; preg: boolean }>("shushtho-ncd-prefs", { unit: "mmol", preg: false });
+  const [list, setList] = useStored<Reading[]>("sustho-ncd", DEMO);
+  const [prefs, setPrefs] = useStored<{ unit: "mmol" | "mg"; preg: boolean }>("sustho-ncd-prefs", { unit: "mmol", preg: false });
   const [val, setVal] = useState("");
   const [when, setWhen] = useState<When>("fasting");
   const [sys, setSys] = useState("");

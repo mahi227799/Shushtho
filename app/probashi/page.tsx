@@ -49,8 +49,8 @@ export default function Probashi() {
 function Body() {
   const { t, n, tt } = useT();
   const toast = useToast();
-  const [sid, setSid, sidReady] = useStored<string>("shushtho-sid", "");
-  const [links, setLinks] = useStored<FLink[]>("shushtho-family", DEFAULT);
+  const [sid, setSid, sidReady] = useStored<string>("sustho-sid", "");
+  const [links, setLinks] = useStored<FLink[]>("sustho-family", DEFAULT);
   const [tab, setTab] = useState<Dir>("see");
   const [connect, setConnect] = useState(false);
   const [view, setView] = useState<string | null>(null);
