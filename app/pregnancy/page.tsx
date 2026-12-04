@@ -2,26 +2,16 @@
 
 /* Mother and child care: information for the mother (pregnancy and after birth), the child (newborn to 5 years)
    and children with special needs, with a problem finder that leads to a doctor call or booking.
-   Each tab has one short warning to see a doctor (asked by the team instead of long danger lists). Content follows WHO and DGHS guidance; the week tracker is demo only. */
+   Each tab is organised the same way: tools on top (tracker, check-ups, vaccines, growth, development check), then one
+   short warning to see a doctor with the problem list, then the care guide. Content follows WHO and DGHS guidance. */
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
-import { Pills, SearchBox, useT, type L } from "@/components/Dir";
+import { Pills, SearchBox, Section, useT, type L } from "@/components/Dir";
 import { ProblemList, ProblemResults, SpecialChild } from "@/components/MchFinder";
-
-const ANC: { w: number; l: L; d: L }[] = [
-  { w: 16, l: ["১ম চেকআপ", "1st check-up"], d: ["১৬ সপ্তাহের মধ্যে", "By week 16"] },
-  { w: 28, l: ["২য় চেকআপ", "2nd check-up"], d: ["২৪ থেকে ২৮ সপ্তাহ", "Weeks 24 to 28"] },
-  { w: 32, l: ["৩য় চেকআপ", "3rd check-up"], d: ["৩২ সপ্তাহ", "Week 32"] },
-  { w: 36, l: ["৪র্থ চেকআপ", "4th check-up"], d: ["৩৬ সপ্তাহ", "Week 36"] },
-];
-const STAGE_TEXT = (w: number): L =>
-  w <= 12 ? ["শিশুর হৃদপিণ্ড, মস্তিষ্ক ও অঙ্গ তৈরি হচ্ছে। বমি ভাব স্বাভাবিক, অল্প অল্প করে খান।", "The baby's heart, brain and organs are forming. Nausea is normal, eat small meals often."]
-  : w <= 27 ? ["শিশু নড়াচড়া শুরু করে, ১৮ থেকে ২০ সপ্তাহে টের পাবেন। এখন খাবার ও বিশ্রাম সবচেয়ে জরুরি।", "The baby starts moving, you will feel it around weeks 18 to 20. Food and rest matter most now."]
-  : w <= 36 ? ["শিশুর ওজন দ্রুত বাড়ছে। প্রতিদিন শিশুর নড়াচড়া খেয়াল করুন। বাম কাত হয়ে ঘুমান।", "The baby is gaining weight fast. Notice the baby's movements every day. Sleep on your left side."]
-  : ["যেকোনো দিন প্রসব হতে পারে। হাসপাতালের ব্যাগ, টাকা ও যানবাহন ঠিক রাখুন।", "Birth can happen any day. Keep the hospital bag, money and transport ready."];
+import { Anchor, ChildTools, JumpChips, MotherTools } from "@/components/MchTools";
 
 type Stage = "newborn" | "m6" | "m12" | "y2" | "y5";
 const STAGES: { id: Stage; l: L }[] = [
@@ -59,6 +49,26 @@ const BABY: Record<Stage, { icon: string; tone: string; title: L; items: L[] }[]
   ],
 };
 
+const JUMP = {
+  mother: [
+    { id: "m-track", icon: "baby", l: ["ট্র্যাকার", "Tracker"] as L },
+    { id: "m-anc", icon: "calendar", l: ["চেকআপ", "Check-ups"] as L },
+    { id: "m-problems", icon: "search", l: ["সমস্যা", "Problems"] as L },
+    { id: "m-guide", icon: "list", l: ["যত্নের গাইড", "Care guide"] as L },
+  ],
+  child: [
+    { id: "c-vax", icon: "syringe", l: ["টিকা", "Vaccines"] as L },
+    { id: "c-growth", icon: "scale", l: ["বৃদ্ধি", "Growth"] as L },
+    { id: "c-problems", icon: "search", l: ["সমস্যা", "Problems"] as L },
+    { id: "c-guide", icon: "list", l: ["যত্নের গাইড", "Care guide"] as L },
+  ],
+  special: [
+    { id: "s-dev", icon: "sparkles", l: ["বেড়ে ওঠা", "Development"] as L },
+    { id: "s-signs", icon: "search", l: ["লক্ষণ", "Signs"] as L },
+    { id: "s-help", icon: "handheart", l: ["সাহায্য", "Help"] as L },
+  ],
+};
+
 export default function PregnancyPage() {
   return (
     <Phone tab="services">
@@ -77,12 +87,10 @@ function Block({ icon, tone, title, items }: { icon: string; tone: string; title
 }
 
 function Body() {
-  const { t, n, tt, lang } = useT();
+  const { t, tt } = useT();
   const [tab, setTab] = useState<"mother" | "baby" | "special">("mother");
   const [q, setQ] = useState("");
-  const [week, setWeek] = useState(20);
   const [stage, setStage] = useState<Stage>("newborn");
-  const [due, setDue] = useState("");
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
@@ -91,19 +99,6 @@ function Body() {
     if (tb === "special") setTab("special");
     setQ(p.get("q") ?? "");
   }, []);
-  useEffect(() => {
-    const w = Number(localStorage.getItem("sustho-preg-week"));
-    if (w >= 4 && w <= 42) setWeek(w);
-  }, []);
-  useEffect(() => {
-    localStorage.setItem("sustho-preg-week", String(week));
-    const d = new Date(Date.now() + (40 - week) * 7 * 864e5);
-    setDue(d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "long", year: "numeric" }));
-  }, [week, lang]);
-
-  const tri = week <= 12 ? 1 : week <= 27 ? 2 : 3;
-  const nextAnc = ANC.find((a) => week <= a.w);
-
   return (
     <>
       <TopBack title={t("মা ও শিশুর যত্ন", "Mother & child care")} back="/services/" />
@@ -117,44 +112,11 @@ function Body() {
 
       {tab === "mother" ? (
         <div className="fade-in">
-          <ProblemList who="mother" />
-
-          <div className="card tone-pink" style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
-            <div className="row">
-              <span className="ic"><I n="baby" size={22} /></span>
-              <div style={{ flex: 1 }}>
-                <div className="small muted">{t("আপনি কত সপ্তাহের গর্ভবতী", "Weeks pregnant")}</div>
-                <b style={{ fontSize: 22 }}>{t(`${n(week)} সপ্তাহ`, `Week ${week}`)}</b>
-                <div className="small" style={{ color: "var(--tc)" }}>{t(`${["১ম", "২য়", "৩য়"][tri - 1]} ত্রৈমাসিক`, `Trimester ${tri}`)} · {t("সম্ভাব্য তারিখ", "Due about")} {due}</div>
-              </div>
-              <span className="stepper">
-                <button onClick={() => setWeek(Math.max(4, week - 1))} aria-label={t("এক সপ্তাহ কম", "One week less")}>−</button>
-                <button onClick={() => setWeek(Math.min(42, week + 1))} aria-label={t("এক সপ্তাহ বেশি", "One week more")}>+</button>
-              </span>
-            </div>
-            <div style={{ height: 6, borderRadius: 9, background: "var(--s3)", margin: "12px 0 10px", overflow: "hidden" }}>
-              <div style={{ width: `${Math.min(100, (week / 40) * 100)}%`, height: "100%", background: "var(--tc)", transition: "width .3s" }} />
-            </div>
-            <div style={{ fontSize: 13.5 }}>{tt(STAGE_TEXT(week))}</div>
-          </div>
-
-          <div className="card">
-            <div className="row" style={{ marginBottom: 8 }}><span className="ic tone-blue"><I n="calendar" size={20} /></span><b style={{ flex: 1 }}>{t("গর্ভকালীন চেকআপ (ANC)", "Pregnancy check-ups (ANC)")}</b></div>
-            {ANC.map((a) => {
-              const past = week > a.w;
-              const next = nextAnc === a;
-              return (
-                <div key={a.w} className="row" style={{ padding: "8px 0", borderBottom: "1px solid var(--line)", fontSize: 13.5 }}>
-                  <span className={"box" + (past ? " on" : "")}>{past && <I n="check" size={14} stroke={3} />}</span>
-                  <b style={{ flex: 1 }}>{tt(a.l)}</b>
-                  <span className={next ? "chip a" : "muted small"}>{tt(a.d)}{next && t(" · পরেরটা", " · next")}</span>
-                </div>
-              );
-            })}
-            <div className="small muted" style={{ marginTop: 8 }}>{t("অন্তত ৪ বার চেকআপ। WHO আরও বেশি (৮ বার) যোগাযোগের পরামর্শ দেয়। কমিউনিটি ক্লিনিকে ফ্রি।", "At least 4 check-ups. WHO advises more contacts (8). Free at community clinics.")}</div>
-            <Link href="/clinics/" className="btn o sm" style={{ marginTop: 10 }}><I n="landmark" size={16} /> {t("কাছের কমিউনিটি ক্লিনিক", "Nearby community clinic")}</Link>
-          </div>
-
+          <JumpChips items={JUMP.mother} />
+          <MotherTools />
+          <Anchor id="m-problems"><ProblemList who="mother" /></Anchor>
+          <Anchor id="m-guide">
+          <Section>{t("যত্নের গাইড", "Care guide")}</Section>
           <Block icon="food" tone="amber" title={t("খাবার ও ওষুধ", "Food and supplements")} items={[
             t("প্রতিদিন একবেলা বেশি খান: মাছ, ডিম, ডাল, শাক সবজি ও ফল।", "Eat one extra meal a day: fish, egg, lentils, greens and fruit."),
             t("আয়রন ও ফলিক অ্যাসিড বড়ি প্রতিদিন, ক্যালসিয়াম স্বাস্থ্যকর্মীর পরামর্শে।", "Iron and folic acid tablet every day, calcium as the health worker advises."),
@@ -174,17 +136,22 @@ function Body() {
             t("দুই সপ্তাহের বেশি খুব মন খারাপ থাকলে কারো সাথে কথা বলুন।", "If you feel very low for more than two weeks, talk to someone."),
           ]} />
           <div style={{ padding: "0 14px 12px" }}><Link href="/mental/" className="btn o sm"><I n="brain" size={16} /> {t("মানসিক স্বাস্থ্য সেবা", "Mental health support")}</Link></div>
+          </Anchor>
         </div>
       ) : tab === "special" ? (
-        <div className="fade-in"><SpecialChild /></div>
+        <div className="fade-in"><JumpChips items={JUMP.special} /><SpecialChild /></div>
       ) : (
         <div className="fade-in">
-          <ProblemList who="child" />
+          <JumpChips items={JUMP.child} />
+          <ChildTools />
+          <Anchor id="c-problems"><ProblemList who="child" /></Anchor>
+          <Anchor id="c-guide">
+          <Section>{t("বয়স অনুযায়ী যত্ন", "Care by age")}</Section>
           <Pills items={STAGES} value={stage} onChange={setStage} label={t("শিশুর বয়স", "Child's age")} />
           <div key={stage} className="stagger">
             {BABY[stage].map((b) => <Block key={b.title[1]} icon={b.icon} tone={b.tone} title={tt(b.title)} items={b.items.map(tt)} />)}
           </div>
-          <div style={{ padding: "0 14px 12px" }}><Link href="/vaccine/" className="btn o sm"><I n="syringe" size={16} /> {t("পুরো টিকার সময়সূচি", "Full vaccine schedule")}</Link></div>
+          </Anchor>
         </div>
       )}
       </>)}

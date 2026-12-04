@@ -312,8 +312,8 @@ input:focus, select:focus { outline: 2px solid var(--g); outline-offset: 0; }
 .ob-skip { position: absolute !important; top: 28px; right: 20px; }
 
 /* ---------- Tap targets: at least 48 px (rules.md 3.9) without changing the look ---------- */
-button.chip, .pill, .toggle, .stepper button, .lang button, .back, .listen, .menu button, .ob-skip, .side .scr { position: relative; }
-button.chip::after, button.pill::after, .toggle::before, .stepper button::after, .lang button::after, .back::after, .listen::after, .ob-skip::after {
+button.chip, .pill, .toggle, .stepper button, .lang button, .back, .listen, .menu button, .ob-skip, .side .scr, button.box { position: relative; }
+button.chip::after, button.pill::after, .toggle::before, .stepper button::after, .lang button::after, .back::after, .listen::after, .ob-skip::after, button.box::after {
   content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: 48px; min-height: 48px; width: 100%; height: 100%;
 }
 .back { width: 44px; height: 44px; }

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, Pills, Section, Sheet, useT, type L } from "@/components/Dir";
+import { Anchor } from "@/components/MchTools";
 import { DOCTORS, type Doctor } from "@/lib/demo";
 import { MILESTONES, PROBLEMS, SPECIAL_HELP, SPECIAL_RIGHTS, type Problem, type Who } from "@/lib/mch";
 
@@ -145,8 +146,7 @@ export function SpecialChild() {
 
   return (
     <>
-      <ProblemList who="special" />
-
+      <Anchor id="s-dev">
       <Section>{t("বেড়ে ওঠা ঠিক আছে কি না দেখুন", "Check your child's development")}</Section>
       <Pills items={AGES} value={age} onChange={(v) => { setAge(v); }} label={t("শিশুর বয়স", "Child's age")} />
       <div className="set-group">
@@ -172,7 +172,11 @@ export function SpecialChild() {
           <div className="small" style={{ marginTop: 4 }}>{t("খেলুন, কথা বলুন, বই দেখান। কোনো চিন্তা থাকলে ডাক্তারকে জিজ্ঞেস করুন।", "Keep playing, talking and showing books. Ask a doctor if anything worries you.")}</div>
         </div>
       ) : null}
+      </Anchor>
 
+      <Anchor id="s-signs"><ProblemList who="special" /></Anchor>
+
+      <Anchor id="s-help">
       <Section>{t("কোথায় সাহায্য পাবেন", "Where to get help")}</Section>
       <DemoNote what={["ডেমো ডেটা: নাম ও নম্বর বানানো। আসল তালিকা আসবে যাচাই করা পার্টনার থেকে।", "Demo data: names and numbers are made up. Real lists come from verified partners."]} />
       {SPECIAL_HELP.map((h) => (
@@ -192,6 +196,7 @@ export function SpecialChild() {
         <div className="row" style={{ marginBottom: 6 }}><span className="ic tone-blue"><I n="shieldok" size={18} /></span><b style={{ flex: 1 }}>{t("অধিকার ও সরকারি সহায়তা", "Rights and government support")}</b></div>
         <ul className="info-list">{SPECIAL_RIGHTS.map((x) => <li key={x[1]}>{tt(x)}</li>)}</ul>
       </div>
+      </Anchor>
     </>
   );
 }

@@ -26,7 +26,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
 | 7f | `/pharmacy/` | Medicine delivery | Medicines from every pharmacy with each one's price and stock, cart across pharmacies, prescription photo required for prescription medicines, payment methods |
 | 7g | `/ambulance/` | Ambulance | 999 first, then nearby ambulances (AC, non-AC, ICU, freezer van) with distance, arrival time, fare estimate and phone number, send to my location (demo) |
-| 7h | `/pregnancy/` | Mother & child care | Search bar at the top finds problems across mothers, children and special children. Three tabs: Mother, Child, Special child. Each tab lists common problems under one short warning to see a doctor if they happen; each problem opens when to see a doctor, what is often normal with home care, and a gynae, child or neuro doctor to call or book. Mother: week tracker with due date, ANC check-ups, food, rest, vaccines, birth plan, after-birth care. Child: care by age from newborn to 5 years. Special child: a development check by age that suggests booking a child specialist when something is not yet there, help centres (demo), and rights and government support |
+| 7h | `/pregnancy/` | Mother & child care | Search bar at the top finds problems across mothers, children and special children. Three tabs (Mother, Child, Special child), each organised the same way with jump chips: tools first, then one short warning to see a doctor with the problem list, then the care guide. Mother: pregnancy tracker from the due date with week by week baby size and changes, and the 4 ANC check-ups with dates, done ticks, a reminder and a nearby clinic or gynae doctor to book. Child: next EPI vaccine with "Given today" and reminders (shared with the vaccine card at `/vaccine/`), and a height and weight growth chart against approximate WHO ranges that flags low height as a possible early sign of stunting and suggests a child doctor. Special child: development check by age, signs and conditions, help centres (demo), rights and government support. Each problem opens when to see a doctor, what is often normal with home care, and a doctor to call or book. Everything stays on the phone |
 | 7i | `/vault/` | Health vault | Photograph or upload reports, prescriptions, X-rays, bills and vaccine cards, sort by type and family member. A prescription or test report can be explained in simple words (demo explanation, labelled): what each medicine is for, when to take it (morning, afternoon, night, before or after food, how many days), when to see the doctor again with a follow-up booking, set alarms for the medicines; for a report, danger check first, then what each result means and when to see a doctor. Files are kept only in the browser (IndexedDB), nothing is uploaded |
 | 7j | `/mental/` | Mental health | Psychologists and psychiatrists with phone numbers, days and hours, fees per mode and focus areas, book a session (demo), 999 / 16263 first |
 | 7k | `/clinics/` | Community clinic | Nearby government community clinics by upazila: open now, vaccine day, provider (CHCP), services, free medicines, referral hospital |
@@ -105,6 +105,7 @@ components/
   HomeSearch.tsx      Home search bar with problem categories
   LocationPicker.tsx  Manual location picker (burn unit)
   MchFinder.tsx       Mother and child problem finder, problem sheet with doctor call or booking, Special child section
+  MchTools.tsx        Pregnancy tracker, ANC check-ups, child vaccines and growth chart, jump chips for the Mother & child tabs
   HospSearch.tsx      Thik Hospital search by hospital name or test, place sheet with tests and prices
   MicIcon.tsx
 public/
@@ -123,6 +124,8 @@ lib/
   insurance.ts        Demo insurers, plans, network hospitals, claim papers and insurance words (all made up)
   period.ts           Period tracker maths: predictions, fertile window, cycle checks, demo cycles
   mch.ts              Mother, child and special child problems (danger signs, when to see a doctor, home care), milestones, help centres
+  mchtools.ts         Pregnancy weeks (baby size and changes), ANC visit windows, approximate WHO growth ranges, demo growth log
+  vax.ts              EPI schedule and dose status shared by the vaccine card and the Child tab
   hospsearch.ts       Tests catalogue and places with hours and prices for the Thik Hospital search (all made up)
   store.ts            Small helpers to keep screen data in the browser and work with dates
 ```
