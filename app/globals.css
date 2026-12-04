@@ -273,11 +273,11 @@ input:focus, select:focus { outline: 2px solid var(--g); outline-offset: 0; }
 .detect-box span { position: absolute; top: -28px; left: -2px; background: var(--g); color: #04221a; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
 
 /* ---------- 3D map ---------- */
-.map3d { height: 300px; position: relative; overflow: hidden; background: radial-gradient(80% 70% at 50% 30%, #12241f, #070e0c); perspective: 700px; }
-.map-plane { position: absolute; left: -10%; right: -10%; top: -6%; height: 120%; transform-origin: 50% 60%; transition: transform .8s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
-.map3d.is3d .map-plane { transform: rotateX(52deg) scale(1.15) translateY(-30px); }
-.pin { position: absolute; transform-style: preserve-3d; transform: translate(-50%, -100%); transition: transform .8s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 100%; }
-.map3d.is3d .pin { transform: translate(-50%, -100%) rotateX(-52deg); }
+.map3d { height: 300px; position: relative; overflow: hidden; background: radial-gradient(80% 70% at 50% 30%, #12241f, #070e0c); perspective: 700px; -webkit-perspective: 700px; isolation: isolate; }
+.map-plane { position: absolute; left: -10%; right: -10%; top: -6%; height: 120%; transform-origin: 50% 60%; transition: transform .8s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+.map-pins { position: absolute; inset: 0; pointer-events: none; }
+.map3d.is3d .map-plane { -webkit-transform: rotateX(52deg) scale(1.15) translateY(-30px); transform: rotateX(52deg) scale(1.15) translateY(-30px); }
+.pin { position: absolute; transform: translate(-50%, -100%); transition: left .8s cubic-bezier(.2,.8,.2,1), top .8s cubic-bezier(.2,.8,.2,1), opacity .3s; }
 .pin .head { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.5); }
 .pin .head b { transform: rotate(45deg); font-size: 12px; }
 .pin .lbl { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; font-weight: 700; background: rgba(8,17,15,.85); padding: 1px 7px; border-radius: 8px; border: 1px solid var(--line); }

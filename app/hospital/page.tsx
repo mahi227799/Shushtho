@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Disclaimer, LangSwitch, Phone, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
@@ -23,7 +23,22 @@ const ETA = {
 
 const W = 400, H = 360;
 const ROUTE = [[130, 290], [160, 245], [250, 215], [285, 170], [340, 125]];
-const pct = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
+const MAP_H = 300;
+
+/* Where a map point lands on screen. The map plane is tilted with one CSS 3D transform
+   (rotateX 52deg, scale 1.15, up 30px, perspective 700px, see .map3d in globals.css). The pins sit in a
+   flat layer above it and are placed with the same maths, so no nested 3D (preserve-3d) is needed:
+   that nesting is what phone browsers such as Safari on iPhone fail to draw. */
+function project(x: number, y: number, mw: number, tilt: boolean) {
+  const pw = mw * 1.2, ph = MAP_H * 1.2, pl = -0.1 * mw, pt = -0.06 * MAP_H;
+  const px = (x / W) * pw, py = (y / H) * ph;
+  if (!tilt) return { left: pl + px, top: pt + py };
+  const a = (52 * Math.PI) / 180, s = 1.15, lift = -30, persp = 700;
+  const x2 = s * (px - 0.5 * pw), y2 = s * (py - 0.6 * ph + lift);
+  const X = pl + 0.5 * pw + x2, Y = pt + 0.6 * ph + y2 * Math.cos(a), Z = y2 * Math.sin(a);
+  const f = persp / (persp - Z);
+  return { left: mw / 2 + (X - mw / 2) * f, top: MAP_H / 2 + (Y - MAP_H / 2) * f };
+}
 
 export default function Hospital() {
   return (
@@ -39,6 +54,18 @@ function HospitalBody() {
   const [traffic, setTraffic] = useState<Traffic>("mid");
   const [is3d, setIs3d] = useState(true);
   const [sheet, setSheet] = useState<null | "alert" | "sent">(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [mw, setMw] = useState(0);
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const fit = () => setMw(el.clientWidth);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const pin = (x: number, y: number) => ({ ...project(x, y, mw, is3d), opacity: mw ? 1 : 0 });
   const etaA = ETA.A[traffic];
   const trafficColor = traffic === "heavy" ? "#FF4D61" : traffic === "mid" ? "#FFB547" : "#22D39B";
   const d = ROUTE.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
@@ -46,7 +73,7 @@ function HospitalBody() {
   return (
     <>
       {/* 3D map */}
-      <div className={"map3d" + (is3d ? " is3d" : "")}>
+      <div ref={mapRef} className={"map3d" + (is3d ? " is3d" : "")}>
         <div className="map-plane">
           <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0 }}>
             <defs>
@@ -64,23 +91,26 @@ function HospitalBody() {
               <rect key={i} x={x} y={y} width={w} height={h} rx="3" fill="#13231f" stroke="#1c312b" />
             ))}
             <path d={d} stroke={trafficColor} strokeOpacity=".35" strokeWidth="14" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke .4s" }} />
-            <path className="route" d={d} stroke="#22D39B" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 6px #22D39B)" }} />
+            <path d={d} stroke="#22D39B" strokeOpacity=".25" strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="route" d={d} stroke="#22D39B" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <circle className="pulse-dot" cx="130" cy="290" r="12" fill="#5AB8FF" />
             <circle cx="130" cy="290" r="8" fill="#5AB8FF" stroke="#08110F" strokeWidth="3" />
           </svg>
-          <div className="pin" style={pct(340, 125)}>
+        </div>
+        <div className="map-pins">
+          <div className="pin" style={pin(340, 125)}>
             <span className="lbl" style={{ color: "var(--g)" }}>A · {n(etaA)} {t("মি", "min")}</span>
             <div className="head" style={{ background: "linear-gradient(135deg,#2BE3A8,#0FA97A)", boxShadow: "0 0 18px rgba(34,211,155,.7)" }}><b style={{ color: "#04221A" }}><I n="hospital" /></b></div>
           </div>
-          <div className="pin" style={pct(70, 180)}>
+          <div className="pin" style={pin(70, 180)}>
             <span className="lbl">B · {n(ETA.B[traffic])} {t("মি", "min")}</span>
             <div className="head" style={{ background: "#1E6B52" }}><b><I n="hospital" /></b></div>
           </div>
-          <div className="pin" style={pct(175, 330)}>
+          <div className="pin" style={pin(175, 330)}>
             <span className="lbl muted">C · {t("CT নেই", "no CT")}</span>
             <div className="head" style={{ background: "#3A4A45" }}><b>✚</b></div>
           </div>
-          <div className="pin" style={pct(130, 282)}>
+          <div className="pin" style={pin(130, 282)}>
             <span className="lbl" style={{ color: "var(--b)" }}>{t("আপনি", "You")}</span>
           </div>
         </div>
