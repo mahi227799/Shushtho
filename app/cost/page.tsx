@@ -3,6 +3,7 @@
 /* Compare Cost: rough prices of common tests and of hospital admission and procedures, side by side,
    ranked from lowest to highest with the difference shown. Government and private. Demo prices. */
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
@@ -160,6 +161,12 @@ function Body() {
           </div>
         ))}
       </div>
+
+      <Link href="/insurance/" className="card row" style={{ fontSize: 13, display: "flex" }}>
+        <span className="ic tone-green"><I n="shieldok" size={18} /></span>
+        <span style={{ flex: 1 }}><b style={{ display: "block" }}>{t("বিমা আছে বা নিতে চান?", "Have insurance or want some?")}</b><span className="muted">{t("ইন্স্যুরেন্স হাবে প্ল্যান তুলনা আর ক্যাশলেস হাসপাতাল দেখুন", "Compare plans and see cashless hospitals in the Insurance Hub")}</span></span>
+        <I n="chevron" size={18} style={{ color: "var(--m)" }} />
+      </Link>
 
       <div className="card" style={{ fontSize: 13 }}>
         <b>{t("খরচ কমানোর উপায়", "Ways to spend less")}</b>

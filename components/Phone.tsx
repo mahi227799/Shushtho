@@ -25,6 +25,7 @@ export const SCREENS = [
   { href: "/nurse/", bn: "বাসায় নার্স", en: "Home nurse", icon: "handheart" },
   { href: "/probashi/", bn: "প্রবাসী কেয়ার", en: "Probashi care", icon: "plane" },
   { href: "/cost/", bn: "খরচ তুলনা", en: "Compare costs", icon: "scale" },
+  { href: "/insurance/", bn: "ইন্স্যুরেন্স হাব", en: "Insurance Hub", icon: "shieldok" },
   { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
   { href: "/radar/", bn: "রোগ রাডার", en: "Rog Radar", icon: "radar" },
   { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "monitor" },

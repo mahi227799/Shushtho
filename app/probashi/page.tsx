@@ -365,6 +365,9 @@ function Dashboard({ link, onBack, onStop }: { link: FLink; onBack: () => void; 
         <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("বিদেশি কার্ড বা রেমিট্যান্স ওয়ালেট দিয়ে পেমেন্ট (ডেমো)", "Pay by foreign card or remittance wallet (demo)"))}><I n="wallet" size={16} /> {t("বিদেশ থেকে পেমেন্ট", "Pay from abroad")}</button>
       </div>
       <div style={{ padding: "0 14px 12px" }}>
+        <Link href="/insurance/" className="btn o sm"><I n="shieldok" size={16} /> {t("পরিবারের জন্য স্বাস্থ্য বিমা দেখুন", "Health insurance for the family")}</Link>
+      </div>
+      <div style={{ padding: "0 14px 12px" }}>
         <button className="btn o sm" onClick={onStop}><I n="unlink" size={16} /> {t("আর দেখব না", "Stop looking after")}</button>
       </div>
       <Disclaimer />

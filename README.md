@@ -18,7 +18,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 17 Bangladesh services with search and category filters, each opening its own screen: doctors and serial, ambulance, blood and organ donors, emergency burn unit, first aid, Rog Radar, home lab test, medicine delivery, cost comparison, pregnancy care, vaccine schedule, sugar and BP, home nurse, mental health, health vault, Probashi care, community clinic |
+| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters, each opening its own screen: doctors and serial, ambulance, blood and organ donors, emergency burn unit, first aid, Rog Radar, home lab test, medicine delivery, cost comparison, Insurance Hub, pregnancy care, vaccine schedule, sugar and BP, home nurse, mental health, health vault, Probashi care, community clinic |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
 | 7d | `/serial/` | Doctors and serial | The one doctor option (old `/doctors/` links redirect here, keeping their filters). Full doctor list with specialty, area, "sits today" and female filters; pick video call, audio call or chamber and see the fee for each; chamber days (week strip), hours, new and follow-up fees; book a call slot with payment, or take a chamber serial number (demo) |
 | 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
@@ -35,6 +35,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7p | `/nurse/` | Home nurse | Nurses and physiotherapists with phone numbers, services, areas, rates per visit, 12-hour shift or 24 hours; filter by service, shift, area or female nurse; book with start day, visits or days, total with service charge and payment (demo) |
 | 7q | `/probashi/` | Probashi care | My Shushtho ID (copy or share). Connect to a family member by their ID, choose "I look after them" or "they look after me" and what is shared; they must accept (demo button). A linked family dashboard shows their local time, medicines taken or missed today, sugar and BP, appointments, reports and SOS, with alerts. Change what you share or stop any time |
 | 7r | `/cost/` | Compare costs | Rough prices of 12 tests and of admission and surgery (ward, cabin, ICU, dengue admission per day with a days stepper; delivery, C-section and appendix packages) at government and private hospitals, ranked low to high with lowest and highest marked, the difference from the lowest, and an overall cheaper-or-dearer ranking |
+| 7s | `/insurance/` | Insurance Hub | Plans: demo health insurance plans (family, one person, senior, mother and baby, low-cost NGO card, expat's family, takaful) with premium, cover, members, room limit, co-pay, waiting period, claim speed, cashless network hospitals, covered and not covered, a premium estimate by age and people, and simple meanings of insurance words. Pick 2 or 3 to compare side by side with the best and worst in each row marked. My policy: a digital card (show at the hospital desk), cover used and left, renewal reminder, cashless hospitals, claim history; add it by hand or from a card photo (demo scan). Claims: cashless and reimbursement steps, papers checklist, start a claim and track it (demo) |
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 | 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
@@ -73,7 +74,7 @@ app/
   serial/ lab/ pharmacy/ ambulance/ pregnancy/ vault/ mental/ clinics/   7d to 7k. Service screens
   doctors/page.tsx    Redirects old Doctor links to Doctors and serial
   burn/page.tsx       7l. Emergency burn unit
-  blood/ vaccine/ ncd/ nurse/ probashi/ cost/   7m to 7r. Service screens
+  blood/ vaccine/ ncd/ nurse/ probashi/ cost/ insurance/   7m to 7s. Service screens
   radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
   login/page.tsx      10. Sign in / create account
@@ -101,6 +102,7 @@ lib/
   account.ts          Demo account kept in the browser (no server, no password stored)
   vault.ts            Health vault storage in the browser (IndexedDB) and photo compression
   demo2.ts            Demo blood donors, blood banks, organ hospitals, EPI and Td schedule, nurses, family profiles and prices (all made up)
+  insurance.ts        Demo insurers, plans, network hospitals, claim papers and insurance words (all made up)
   store.ts            Small helpers to keep screen data in the browser and work with dates
 ```
 

@@ -451,3 +451,9 @@ select { min-height: 48px; }
 .dir-row[role="button"] { cursor: pointer; transition: transform .1s; }
 .dir-row[role="button"]:active { transform: scale(.99); }
 .dir-row[role="button"]:focus-visible { outline: 2px solid var(--g); outline-offset: 2px; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+.cmp td { padding: 8px 0 8px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 700; vertical-align: middle; word-break: break-word; }
+.cmp td:first-child { padding-left: 0; text-align: left; font-weight: 500; color: var(--m); width: 34%; }
+.cmp thead td { vertical-align: bottom; font-size: 12px; line-height: 1.3; }
+.cmp thead button { color: var(--b); font-weight: 800; text-align: right; min-height: 44px; display: inline-flex; align-items: flex-end; justify-content: flex-end; white-space: normal; }
+.cmp tr:last-child td { border-bottom: none; }
