@@ -24,6 +24,7 @@ type Svc = { id: string; cat: Cat; icon: string; tone: string; bn: string; en: s
 /* Every service opens its own screen. Old ?s= links (and the retired Doctor screen) are sent to the right one. */
 const SERVICES: Svc[] = [
   { id: "hospital", cat: "find", icon: "hospital", tone: "green", bn: "ঠিক হাসপাতাল", en: "Thik Hospital", subBn: "দরকারি ব্যবস্থা আছে এমন", subEn: "Equipped for your problem", href: "/hospital/", keys: "hospital হাসপাতাল er emergency icu ct" },
+  { id: "basic", cat: "find", icon: "smartphone", tone: "teal", bn: "স্মার্টফোন ছাড়া", en: "No smartphone?", subBn: "USSD · SMS · কমিউনিটি", subEn: "USSD · SMS · community", href: "/no-smartphone/", keys: "ussd sms basic phone feature phone button phone বাটন ফোন স্মার্টফোন smartphone offline internet ইন্টারনেট community কমিউনিটি volunteer স্বেচ্ছাসেবী health worker স্বাস্থ্যকর্মী" },
   { id: "serial", cat: "find", icon: "steth", tone: "teal", bn: "ডাক্তার ও সিরিয়াল", en: "Doctors & serial", subBn: "ভিডিও · অডিও · চেম্বার", subEn: "Video · audio · chamber", href: "/serial/", keys: "doctor ডাক্তার video ভিডিও audio অডিও chamber চেম্বার serial সিরিয়াল telemed" },
   { id: "ambulance", cat: "emergency", icon: "ambulance", tone: "red", bn: "অ্যাম্বুলেন্স", en: "Ambulance", subBn: "৯৯৯ ফ্রি · প্রাইভেট", subEn: "999 free · private", href: "/ambulance/" },
   { id: "blood", cat: "emergency", icon: "droplet", tone: "red", bn: "রক্ত ও অঙ্গদাতা", en: "Blood & organ donors", subBn: "দাতা · ব্লাড ব্যাংক · অঙ্গ", subEn: "Donors · blood banks · organs", href: "/blood/", keys: "blood রক্ত donor দাতা organ অঙ্গ kidney কিডনি" },
@@ -46,7 +47,7 @@ const SERVICES: Svc[] = [
   { id: "clinic", cat: "find", icon: "landmark", tone: "green", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine", href: "/clinics/" },
 ];
 /** Display order inside each category heading. */
-const ORDER = ["ambulance", "burn", "blood", "firstaid", "radar", "hospital", "serial", "clinic", "homecare", "mental", "lab", "pharmacy", "alarms", "ncd", "vaccine", "vault", "maternal", "period", "insurance", "cost", "probashi"];
+const ORDER = ["ambulance", "burn", "blood", "firstaid", "radar", "hospital", "serial", "clinic", "homecare", "mental", "basic", "lab", "pharmacy", "alarms", "ncd", "vaccine", "vault", "maternal", "period", "insurance", "cost", "probashi"];
 const ALIAS: Record<string, string> = { doctor: "serial", telemed: "serial", nurse: "homecare" };
 
 function Grid({ items, k }: { items: Svc[]; k?: string }) {

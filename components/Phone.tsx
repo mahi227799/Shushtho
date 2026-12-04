@@ -30,6 +30,7 @@ export const SCREENS = [
   { href: "/insurance/", bn: "ইন্স্যুরেন্স হাব", en: "Insurance Hub", icon: "shieldok" },
   { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
   { href: "/radar/", bn: "রোগ রাডার", en: "Rog Radar", icon: "radar" },
+  { href: "/no-smartphone/", bn: "স্মার্টফোন ছাড়াই সেবা", en: "No smartphone? No problem", icon: "smartphone" },
   { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "monitor" },
   { href: "/profile/", bn: "প্রোফাইল", en: "Profile", icon: "user" },
   { href: "/login/", bn: "সাইন ইন", en: "Sign in", icon: "login" },

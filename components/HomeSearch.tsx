@@ -31,6 +31,7 @@ const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }
   { href: "/period/", l: ["মাসিক ট্র্যাকার", "Period tracker"], icon: "calheart", tone: "pink", keys: "period পিরিয়ড মাসিক menstrual ঋতুস্রাব cycle চক্র pcos পিসিওএস ovulation ডিম্বস্ফোটন fertile উর্বর tracker ট্র্যাকার" },
   { href: "/ncd/", l: ["সুগার ও প্রেশার রিডিং", "Sugar & BP readings"], icon: "activity", tone: "red", keys: "sugar সুগার diabetes ডায়াবেটিস bp প্রেশার pressure reading রিডিং glucose" },
   { href: "/nurse/", l: ["বাসায় নার্স", "Home nurse"], icon: "handheart", tone: "amber", keys: "nurse নার্স home বাসা physio ফিজিও elderly বয়স্ক caregiver" },
+  { href: "/no-smartphone/", l: ["স্মার্টফোন ছাড়াই সেবা (USSD, SMS)", "No smartphone? (USSD, SMS)"], icon: "smartphone", tone: "teal", keys: "ussd sms basic phone feature phone button phone বাটন ফোন স্মার্টফোন smartphone offline internet ইন্টারনেট community কমিউনিটি volunteer স্বেচ্ছাসেবী" },
   { href: "/probashi/", l: ["প্রবাসী কেয়ার", "Probashi care"], icon: "plane", tone: "blue", keys: "probashi প্রবাসী expat abroad বিদেশ family পরিবার connect" },
   { href: "/insurance/", l: ["ইন্স্যুরেন্স হাব", "Insurance Hub"], icon: "shieldok", tone: "green", keys: "insurance ইন্স্যুরেন্স বিমা bima takaful তাকাফুল claim ক্লেইম policy পলিসি premium প্রিমিয়াম cashless ক্যাশলেস" },
   { href: "/cost/", l: ["খরচ তুলনা", "Compare costs"], icon: "scale", tone: "amber", keys: "cost খরচ price দাম compare তুলনা admission ভর্তি bed বেড" },

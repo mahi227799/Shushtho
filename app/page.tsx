@@ -189,6 +189,18 @@ function HomeBody() {
         ))}
         <Link href="/reminders/" className="btn o sm" style={{ marginTop: 8 }}><I n="alarm" /> {t("অ্যালার্ম দেখুন ও বদলান", "View and edit alarms")}</Link>
       </div>
+      {/* No smartphone? Basic phone, SMS and community access */}
+      <Link href="/no-smartphone/" className="card" style={{ display: "block", padding: "11px 14px" }}>
+        <div className="row">
+          <span className="ic tone-teal" style={{ width: 34, height: 34, fontSize: 16 }}><I n="smartphone" /></span>
+          <div>
+            <div style={{ fontWeight: 700, fontSize: 14 }}>{t("স্মার্টফোন নেই? বাটন ফোনেও চলবে", "No smartphone? It works on a basic phone")}</div>
+            <div className="small muted">{t("USSD · SMS · কমিউনিটি সাপোর্ট (পরিকল্পিত, ডেমো)", "USSD · SMS · community support (planned, demo)")}</div>
+          </div>
+          <div className="sp" />
+          <span style={{ color: "var(--g)", fontSize: 20 }}>›</span>
+        </div>
+      </Link>
       <div className="row" style={{ justifyContent: "center", paddingBottom: 8 }}><span className="demo">{t("ডেমো ডেটা · স্ট্যাটিক প্রোটোটাইপ", "Demo data · Static prototype")}</span></div>
     </>
   );
