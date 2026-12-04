@@ -3,7 +3,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
-  title: "Shushtho (সুস্থ) · Static prototype",
+  title: "Sustho (সুস্থ) · Static prototype",
   description: "সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়। Round 1 static frontend mockup with demo data.",
 };
 

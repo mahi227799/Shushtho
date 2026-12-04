@@ -38,7 +38,7 @@ const SERVICES: Svc[] = [
   { id: "homecare", cat: "care", icon: "handheart", tone: "amber", bn: "বাসায় নার্স", en: "Home nurse", subBn: "নার্সের তালিকা ও বুকিং", subEn: "Nurse list & booking", href: "/nurse/", keys: "nurse নার্স physio ফিজিও" },
   { id: "mental", cat: "care", icon: "brain", tone: "purple", bn: "মানসিক স্বাস্থ্য", en: "Mental health", subBn: "সাইকোলজিস্ট ও সময়সূচি", subEn: "Psychologists & times", href: "/mental/" },
   { id: "vault", cat: "care", icon: "folder", tone: "slate", bn: "হেলথ ভল্ট", en: "Health vault", subBn: "রিপোর্ট সহজ ভাষায়", subEn: "Reports explained", href: "/vault/" },
-  { id: "probashi", cat: "care", icon: "plane", tone: "blue", bn: "প্রবাসী কেয়ার", en: "Probashi care", subBn: "Shushtho ID দিয়ে যুক্ত হন", subEn: "Connect by Shushtho ID", href: "/probashi/", keys: "probashi প্রবাসী expat abroad বিদেশ family পরিবার connect" },
+  { id: "probashi", cat: "care", icon: "plane", tone: "blue", bn: "প্রবাসী কেয়ার", en: "Probashi care", subBn: "Sustho ID দিয়ে যুক্ত হন", subEn: "Connect by Sustho ID", href: "/probashi/", keys: "probashi প্রবাসী expat abroad বিদেশ family পরিবার connect" },
   { id: "clinic", cat: "govt", icon: "landmark", tone: "green", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine", href: "/clinics/" },
 ];
 const ALIAS: Record<string, string> = { doctor: "serial", telemed: "serial", nurse: "homecare" };

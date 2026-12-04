@@ -1,6 +1,6 @@
 "use client";
 
-/* Probashi Care: connect with a family member by their Shushtho ID. Once they accept, their Shushtho details
+/* Probashi Care: connect with a family member by their Sustho ID. Once they accept, their Sustho details
    (medicines, readings, appointments, reports, SOS) show in your own account, for example a parent in
    Bangladesh and a child abroad. Each side chooses what to share and can stop any time. Demo data. */
 
@@ -71,7 +71,7 @@ function Body() {
     try { await navigator.clipboard.writeText(sid); toast(t("আইডি কপি হয়েছে", "ID copied")); } catch { toast(sid); }
   };
   const share = async () => {
-    const text = t(`সুস্থ অ্যাপে আমার সাথে যুক্ত হতে এই আইডি দিন: ${sid}`, `Connect with me on Shushtho using this ID: ${sid}`);
+    const text = t(`সুস্থ অ্যাপে আমার সাথে যুক্ত হতে এই আইডি দিন: ${sid}`, `Connect with me on Sustho using this ID: ${sid}`);
     try {
       if (navigator.share) { await navigator.share({ text }); return; }
     } catch { return; }
@@ -90,11 +90,11 @@ function Body() {
           <span className="ic tone-blue"><I n="plane" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>
             <b style={{ fontSize: 15 }}>{t("দূরে থেকেও পরিবারের যত্ন", "Care for family from anywhere")}</b>
-            <div className="muted">{t("পরিবারের কারও সুস্থ আইডি দিয়ে যুক্ত হন। তারা রাজি হলে তাদের ওষুধ, রিডিং, অ্যাপয়েন্টমেন্ট আর রিপোর্ট আপনার অ্যাকাউন্টে দেখবেন।", "Connect using a family member's Shushtho ID. Once they accept, their medicines, readings, appointments and reports show in your account.")}</div>
+            <div className="muted">{t("পরিবারের কারও সুস্থ আইডি দিয়ে যুক্ত হন। তারা রাজি হলে তাদের ওষুধ, রিডিং, অ্যাপয়েন্টমেন্ট আর রিপোর্ট আপনার অ্যাকাউন্টে দেখবেন।", "Connect using a family member's Sustho ID. Once they accept, their medicines, readings, appointments and reports show in your account.")}</div>
           </div>
         </div>
         <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 14, background: "var(--s2)", border: "1px dashed rgba(107,165,255,.5)" }}>
-          <div className="small muted">{t("আমার সুস্থ আইডি", "My Shushtho ID")}</div>
+          <div className="small muted">{t("আমার সুস্থ আইডি", "My Sustho ID")}</div>
           <div className="row" style={{ gap: 8 }}>
             <b style={{ fontSize: 22, letterSpacing: ".04em", flex: 1, fontFamily: "ui-monospace, monospace" }}>{sid || "SH-····-····"}</b>
             <button className="call-ic" style={{ background: "var(--s3)", color: "var(--t)" }} onClick={copy} aria-label={t("কপি", "Copy")}><I n="copy" size={17} /></button>
@@ -206,9 +206,9 @@ function ConnectSheet({ own, existing, onClose, onSend }: { own: string; existin
     onSend({ id, rel, dir, perms, status: "pending", since: isoDay() });
   };
   return (
-    <Sheet onClose={onClose} icon="link" tone="blue" title={t("পরিবারের সাথে যুক্ত হন", "Connect with family")} sub={t("তাদের সুস্থ আইডি লাগবে", "You need their Shushtho ID")}>
+    <Sheet onClose={onClose} icon="link" tone="blue" title={t("পরিবারের সাথে যুক্ত হন", "Connect with family")} sub={t("তাদের সুস্থ আইডি লাগবে", "You need their Sustho ID")}>
       <div className="field">
-        <label htmlFor="fid">{t("তাদের সুস্থ আইডি", "Their Shushtho ID")}</label>
+        <label htmlFor="fid">{t("তাদের সুস্থ আইডি", "Their Sustho ID")}</label>
         <input id="fid" value={id} onChange={(e) => setId(fmtId(e.target.value))} placeholder="SH-1234-5678" inputMode="numeric" style={{ fontFamily: "ui-monospace, monospace", fontSize: 20, letterSpacing: ".04em" }} />
         {tried && err && <div className="err">{err}</div>}
         <div className="small muted" style={{ marginTop: 4 }}>{t("তাদের অ্যাপের প্রবাসী কেয়ার পাতায় আইডি দেখা যায়।", "They can find it on the Probashi care page of their app.")}</div>

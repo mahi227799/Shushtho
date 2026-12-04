@@ -51,9 +51,9 @@ export default function Partner() {
     <div className="dash">
       <aside className="dash-side">
         <div className="row brandbox" style={{ marginBottom: 24 }}>
-          <div className="logo" style={{ width: 40, height: 40, fontSize: 18, borderRadius: 12 }}>স</div>
+          <div className="logo" style={{ width: 40, height: 40, borderRadius: 12 }}><img src="/logo-mark.png" alt="Sustho" /></div>
           <div>
-            <b>Shushtho Partner</b>
+            <b>Sustho Partner</b>
             <div className="muted" style={{ fontSize: 11 }}>{t("সেবা নিউরো হাসপাতাল", "Sheba Neuro Hospital")}</div>
           </div>
         </div>

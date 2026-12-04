@@ -6,7 +6,6 @@
 import { useEffect, useState } from "react";
 import { useLang, type Lang } from "@/lib/i18n";
 import { useAlarms } from "@/lib/alarms";
-import { Orb3D } from "./Fx";
 import { I } from "@/components/Icon";
 
 export const WHO = [
@@ -50,10 +49,8 @@ export function Onboarding() {
 
       {step === 0 && (
         <div className="ob-step" key="s0">
-          <Orb3D size={120} color="34,211,155">
-            <span style={{ fontSize: 30, fontWeight: 700, color: "#0B7A5A" }}>স</span>
-          </Orb3D>
-          <div style={{ fontSize: 30, fontWeight: 700, marginTop: 22 }}>সুস্থ · Shushtho</div>
+          <div className="logo-card"><img src="/logo-full.png" alt="Sustho: Heal, Connect, Thrive" /></div>
+          <div style={{ fontSize: 26, fontWeight: 700, marginTop: 18 }}>সুস্থ · Sustho</div>
           <div className="muted" style={{ marginTop: 4 }}>সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়</div>
           <div className="muted small">The right hospital, the right medicine</div>
           <div style={{ fontWeight: 700, margin: "30px 0 12px" }}>ভাষা বেছে নিন · Choose your language</div>

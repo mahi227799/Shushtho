@@ -52,7 +52,12 @@ function HomeBody() {
 
   return (
     <>
-      <div className="top" style={{ position: "relative" }}>
+      <div className="home-brand">
+        <div className="logo home-logo"><img src="/logo-mark.png" alt="Sustho" /></div>
+        <b>Sustho</b>
+        <span>Heal • Connect • Thrive</span>
+      </div>
+      <div className="top home-top" style={{ position: "relative" }}>
         <button className="who" onClick={() => setMenu(!menu)} aria-expanded={menu}>
           <div className="av" style={{ fontSize: init(who).length > 1 ? 11 : 16 }}>{init(who)}</div>
           <div>

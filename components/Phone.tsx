@@ -58,9 +58,9 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
         </div>
         <aside className="side">
           <div className="brand">
-            <div className="logo">স</div>
+            <div className="logo"><img src="/logo-mark.png" alt="Sustho" /></div>
             <div>
-              <h1>Shushtho</h1>
+              <h1>Sustho</h1>
               <div className="muted small">{t("সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়", "Right hospital, right medicine, simple Bangla")}</div>
             </div>
           </div>

@@ -110,7 +110,7 @@ function Body() {
     try {
       if ("Notification" in window) {
         const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
-        if (perm === "granted") { new Notification(t("টিকার রিমাইন্ডার", "Vaccine reminder"), { body, icon: "/icon.svg" }); return; }
+        if (perm === "granted") { new Notification(t("টিকার রিমাইন্ডার", "Vaccine reminder"), { body, icon: "/icon-192.png" }); return; }
       }
     } catch {}
     toast(t("রিমাইন্ডার: ", "Reminder: ") + body);

@@ -39,7 +39,15 @@ html { -webkit-tap-highlight-color: transparent; }
 
 .side { width: 290px; padding-top: 30px; position: relative; z-index: 1; }
 .side .brand { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
-.logo { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-weight: 700; font-size: 22px; color: #05261c; background: linear-gradient(135deg, #2be3a8, #0b7a5a); box-shadow: 0 8px 24px rgba(34,211,155,.35); }
+.logo { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; flex: none; overflow: hidden; padding: 3px; background: #FBF8F6; box-shadow: 0 8px 24px rgba(34,211,155,.25); }
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.home-brand { display: flex; align-items: center; gap: 8px; padding: 14px 18px 0; }
+.home-brand b { font-size: 17px; letter-spacing: .2px; }
+.home-brand span { color: var(--m); font-size: 11px; margin-left: auto; letter-spacing: .3px; }
+.home-logo { width: 30px; height: 30px; border-radius: 9px; padding: 1px; box-shadow: none; }
+.home-top { padding-top: 10px; }
+.logo-card { background: #FBF8F6; border-radius: 22px; padding: 14px 18px; width: min(300px, 86%); box-shadow: 0 12px 40px rgba(34,211,155,.18); }
+.logo-card img { width: 100%; height: auto; display: block; }
 .side h1 { font-size: 22px; line-height: 1.1; }
 .side p { color: var(--m); font-size: 13px; margin: 14px 0 12px; }
 .side .scr { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 14px; color: var(--m); font-size: 14px; border: 1px solid transparent; transition: background .15s, transform .15s; }

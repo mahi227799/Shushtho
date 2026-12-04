@@ -338,7 +338,7 @@ function OrganTab() {
           <span className="ic tone-blue"><I n="shieldok" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>
             <b style={{ fontSize: 15 }}>{t("অঙ্গ শুধু হাসপাতালের মাধ্যমে", "Organs only through hospitals")}</b>
-            <div className="muted" style={{ marginTop: 2 }}>{t("জীবিত দাতা সাধারণত নিকট আত্মীয় হতে হয়, আর হাসপাতালের মেডিকেল বোর্ড অনুমতি দেয়। অঙ্গ কেনাবেচা অপরাধ। তাই সুস্থ এখানে কোনো ব্যক্তি দাতা দেখায় না।", "A living donor usually has to be a close relative, approved by the hospital's medical board. Buying or selling organs is a crime, so Shushtho shows no individual organ donors.")}</div>
+            <div className="muted" style={{ marginTop: 2 }}>{t("জীবিত দাতা সাধারণত নিকট আত্মীয় হতে হয়, আর হাসপাতালের মেডিকেল বোর্ড অনুমতি দেয়। অঙ্গ কেনাবেচা অপরাধ। তাই সুস্থ এখানে কোনো ব্যক্তি দাতা দেখায় না।", "A living donor usually has to be a close relative, approved by the hospital's medical board. Buying or selling organs is a crime, so Sustho shows no individual organ donors.")}</div>
           </div>
         </div>
       </div>

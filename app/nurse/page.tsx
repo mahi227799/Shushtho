@@ -171,7 +171,7 @@ function BookSheet({ x, initial, onClose }: { x: Nurse; initial: Shift | "any"; 
           ]} />
           <PayPicker methods={PAY_ALL} value={pay} onChange={setPay} />
           <button className="btn g" onClick={book}><I n="calendar" /> {t("নার্স বুক করুন", "Book the nurse")}</button>
-          <div className="small muted" style={{ marginTop: 8, textAlign: "center" }}>{pay === "COD" ? t("প্রথম ভিজিটের পরে টাকা দেবেন", "Pay after the first visit") : t("টাকা সুস্থে জমা থাকবে, সেবা শেষে নার্স পাবেন (ডেমো)", "Payment is held by Shushtho and released after the care (demo)")}</div>
+          <div className="small muted" style={{ marginTop: 8, textAlign: "center" }}>{pay === "COD" ? t("প্রথম ভিজিটের পরে টাকা দেবেন", "Pay after the first visit") : t("টাকা সুস্থে জমা থাকবে, সেবা শেষে নার্স পাবেন (ডেমো)", "Payment is held by Sustho and released after the care (demo)")}</div>
         </>
       )}
     </Sheet>

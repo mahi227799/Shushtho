@@ -1,8 +1,8 @@
 {
-  "name": "shushtho-mockup",
+  "name": "sustho-mockup",
   "version": "0.1.0",
   "private": true,
-  "description": "Shushtho (সুস্থ) Round 1 static frontend mockup. Demo data only, no backend.",
+  "description": "Sustho (সুস্থ) Round 1 static frontend mockup. Demo data only, no backend.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

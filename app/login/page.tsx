@@ -72,8 +72,8 @@ function Body() {
     <>
       <TopBack title={mode === "signin" ? t("সাইন ইন", "Sign in") : t("অ্যাকাউন্ট খুলুন", "Create account")} />
       <div style={{ padding: "4px 18px 16px", textAlign: "center" }}>
-        <div className="logo" style={{ width: 60, height: 60, margin: "0 auto 10px", fontSize: 28, borderRadius: 18 }}>স</div>
-        <div style={{ fontSize: 20, fontWeight: 800 }}>{mode === "signin" ? t("আবার স্বাগতম", "Welcome back") : t("সুস্থ তে যোগ দিন", "Join Shushtho")}</div>
+        <div className="logo" style={{ width: 72, height: 72, margin: "0 auto 10px", borderRadius: 20 }}><img src="/logo-mark.png" alt="Sustho" /></div>
+        <div style={{ fontSize: 20, fontWeight: 800 }}>{mode === "signin" ? t("আবার স্বাগতম", "Welcome back") : t("সুস্থ তে যোগ দিন", "Join Sustho")}</div>
         <div className="small muted">{t("পরিবারের ওষুধ, রিপোর্ট ও ডাক্তার এক জায়গায়", "Your family's medicines, reports and doctors in one place")}</div>
       </div>
 

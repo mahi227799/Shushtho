@@ -160,7 +160,7 @@ function Body() {
 
       <div className="set-group">
         <h3>{t("সম্পর্কে", "ABOUT")}</h3>
-        <Row icon="info" tone="slate" title={t("সুস্থ, Round 1 প্রোটোটাইপ", "Shushtho, Round 1 prototype")} sub={t("ভার্সন ০.১ · শুধু ফ্রন্টএন্ড, কোনো সার্ভার নেই", "Version 0.1 · frontend only, no server")} right={<span />} />
+        <Row icon="info" tone="slate" title={t("সুস্থ, Round 1 প্রোটোটাইপ", "Sustho, Round 1 prototype")} sub={t("ভার্সন ০.১ · শুধু ফ্রন্টএন্ড, কোনো সার্ভার নেই", "Version 0.1 · frontend only, no server")} right={<span />} />
         <Row icon="scale" tone="slate" title={t("লাইসেন্স", "Licences")} sub="MIT · Lucide icons (ISC) · Hind Siliguri (OFL)" right={<span />} />
         {acc && (
           <button className="set-row" onClick={() => { save(null); toast(t("সাইন আউট হয়েছে", "Signed out")); }} style={{ color: "var(--r)" }}>

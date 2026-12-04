@@ -128,7 +128,7 @@ export function AlarmProvider({ children }: { children: React.ReactNode }) {
         try {
           new Notification(t("ওষুধ খাওয়ার সময়", "Time for your medicine"), {
             body: `${m.bn} · ${t(m.foodBn, m.foodEn)}`,
-            icon: "/icon.svg",
+            icon: "/icon-192.png",
             tag: m.id,
           });
         } catch {}

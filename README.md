@@ -1,4 +1,4 @@
-# Shushtho (সুস্থ): Round 1 static mockup
+# Sustho (সুস্থ): Round 1 static mockup
 
 **সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়**
 The right hospital, the right medicine, in simple Bangla.
@@ -33,7 +33,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7n | `/vaccine/` | Vaccine schedule | Add a child (birth date) or a woman (Td); every due date is worked out from a demo EPI schedule. Mark doses given by hand, or photograph the vaccine card and a demo scan fills the dates for you to check. Overdue warning, next vaccine, reminder 1, 3 or 7 days before with a test notification, danger signs after a vaccine with 999 / 16263 |
 | 7o | `/ncd/` | Sugar and BP | Enter sugar (mmol/L or mg/dL, fasting, after a meal or any time) or blood pressure with pulse; each reading is saved on the phone and marked good, a bit high or bad, with what to do and 999 / 16263 for urgent values. Stricter ranges in pregnancy. 7-day average, trend chart, history with delete, reference ranges |
 | 7p | `/nurse/` | Home nurse | Nurses and physiotherapists with phone numbers, services, areas, rates per visit, 12-hour shift or 24 hours; filter by service, shift, area or female nurse; book with start day, visits or days, total with service charge and payment (demo) |
-| 7q | `/probashi/` | Probashi care | My Shushtho ID (copy or share). Connect to a family member by their ID, choose "I look after them" or "they look after me" and what is shared; they must accept (demo button). A linked family dashboard shows their local time, medicines taken or missed today, sugar and BP, appointments, reports and SOS, with alerts. Change what you share or stop any time |
+| 7q | `/probashi/` | Probashi care | My Sustho ID (copy or share). Connect to a family member by their ID, choose "I look after them" or "they look after me" and what is shared; they must accept (demo button). A linked family dashboard shows their local time, medicines taken or missed today, sugar and BP, appointments, reports and SOS, with alerts. Change what you share or stop any time |
 | 7r | `/cost/` | Compare costs | Rough prices of 12 tests and of admission and surgery (ward, cabin, ICU, dengue admission per day with a days stepper; delivery, C-section and appendix packages) at government and private hospitals, ranked low to high with lowest and highest marked, the difference from the lowest, and an overall cheaper-or-dearer ranking |
 | 7s | `/insurance/` | Insurance Hub | Plans: demo health insurance plans (family, one person, senior, mother and baby, low-cost NGO card, expat's family, takaful) with premium, cover, members, room limit, co-pay, waiting period, claim speed, cashless network hospitals, covered and not covered, a premium estimate by age and people, and simple meanings of insurance words. Pick 2 or 3 to compare side by side with the best and worst in each row marked. My policy: a digital card (show at the hospital desk), cover used and left, renewal reminder, cashless hospitals, claim history; add it by hand or from a card photo (demo scan). Claims: cashless and reimbursement steps, papers checklist, start a claim and track it (demo) |
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
@@ -62,6 +62,8 @@ The "demo" behaviour (triage result, ETAs, scan result, service directories) com
 app/
   layout.tsx          Root layout, font, metadata
   globals.css         Design tokens and all styles
+  icon.png            Favicon (Sustho logo mark)
+  apple-icon.png      Home screen icon for iPhone
   page.tsx            1. Home
   care/page.tsx       1b. Problem category
   triage/page.tsx     2. Emergency voice triage
@@ -93,6 +95,10 @@ components/
   HomeSearch.tsx      Home search bar with problem categories
   LocationPicker.tsx  Manual location picker (burn unit)
   MicIcon.tsx
+public/
+  logo-mark.png       Sustho logo symbol (background removed)
+  logo-full.png       Full logo with the wordmark and "Heal • Connect • Thrive"
+  icon-192.png, icon-512.png, manifest.webmanifest   Installable app icon and manifest
 lib/
   i18n.tsx            বাংলা / English switch and number formatting
   alarms.tsx          Medicine schedule, alarm clock, sound, vibration, notifications
@@ -157,7 +163,7 @@ No outside APIs are called and no AI runs in this mockup. There are no AI-genera
 
 ## Medical disclaimer
 
-Shushtho gives information, not diagnosis. In an emergency call **999**. For health advice call **16263**. এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়।
+Sustho gives information, not diagnosis. In an emergency call **999**. For health advice call **16263**. এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়।
 
 ## License
 
