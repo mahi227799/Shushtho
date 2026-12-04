@@ -140,8 +140,15 @@ We list every AI tool, outside API and open-source tool used in this repo, and u
 | Google Fonts: Hind Siliguri | Open font (OFL) | Bangla and English text |
 | Vercel | Hosting | Public static deployment of the mockup |
 | Browser features (camera, notifications, vibration, Web Audio, local storage) | Built into the browser | Camera scan, medicine alarms and saving settings on the phone. No data is sent anywhere |
+| Microsoft Edge neural text-to-speech (voice "Andrew Multilingual"), called with the open-source edge-tts tool (LGPL) | AI tool | The English voiceover of the Round 1 video pitch. The video carries an "AI-generated voiceover" label on screen the whole time |
+| Claude (Anthropic) | AI tool | Helped write the Round 1 video script from our docs, and planned the video edit |
+| Playwright | Open source (Apache 2.0) | Screen recordings of this mockup and frame-by-frame rendering of the video motion graphics |
+| FFmpeg | Open source (LGPL/GPL) | Editing the video pitch: cuts, captions, audio levels |
+| NumPy, SciPy | Open source (BSD) | The background music and transition sounds in the video, synthesised in code (no AI music model, no stock tracks) |
+| Lucide icons (lucide-static) | Open source (ISC) | Icons in the video motion graphics |
+| Inter, Caveat (via Fontsource) | Open fonts (OFL) | Captions and title cards in the video; a made-up handwritten prescription used as the camera demo prop |
 
-No outside APIs are called and no AI runs in this mockup. There are no AI-generated images or videos; icons are Lucide line icons and hand-written SVG. If we add any AI-made image or video later, it will carry a clear "AI-generated" label.
+No outside APIs are called and no AI runs in this mockup. There are no AI-generated images in the mockup; icons are Lucide line icons and hand-written SVG. The Round 1 video pitch uses real screen recordings of this mockup and motion graphics built from our deck content, with an AI-generated voiceover that is labelled "AI-generated voiceover" on screen. Any other AI-made image or video will carry a clear "AI-generated" label.
 
 ## Rulebook checklist for this mockup
 
