@@ -6,6 +6,7 @@ import { Disclaimer, LangSwitch, Phone, useToast } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { I } from "@/components/Icon";
+import { HospSearch } from "@/components/HospSearch";
 
 type Traffic = "light" | "mid" | "heavy";
 const TRAFFIC: { id: Traffic; bn: string; en: string }[] = [
@@ -55,6 +56,14 @@ function HospitalBody() {
   const [is3d, setIs3d] = useState(true);
   const [sheet, setSheet] = useState<null | "alert" | "sent">(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const [q, setQ] = useState<string | null>(null);
+  const toSearch = () => { searchRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => searchRef.current?.querySelector("input")?.focus({ preventScroll: true }), 450); };
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("q");
+    setQ(v ?? "");
+    if (v !== null) setTimeout(toSearch, 350);
+  }, []);
   const [mw, setMw] = useState(0);
   useEffect(() => {
     const el = mapRef.current;
@@ -121,6 +130,7 @@ function HospitalBody() {
             <b style={{ fontSize: 16 }}>{t("ঠিক হাসপাতাল", "Thik Hospital")}</b>
             <div className="muted" style={{ fontSize: 11 }}>{t("স্ট্রোক · দরকার CT + নিউরোলজিস্ট", "Stroke · needs CT + neurologist")}</div>
           </div>
+          <button className="back glass" onClick={toSearch} aria-label={t("হাসপাতাল বা টেস্ট খুঁজুন", "Search a hospital or a test")}><I n="search" size={18} /></button>
           <LangSwitch compact />
         </div>
         <button className="pill glass" style={{ position: "absolute", left: 14, bottom: 12, color: "var(--t)" }} onClick={() => setIs3d(!is3d)}>
@@ -187,6 +197,8 @@ function HospitalBody() {
         <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯", "999")}</a>
         <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩", "16263")}</a>
       </div>
+      <div style={{ height: 12 }} />
+      {q !== null && <HospSearch ref={searchRef} key={q} initialQ={q} />}
       <Disclaimer />
 
       {sheet && <div className="scrim" onClick={() => setSheet(null)} />}

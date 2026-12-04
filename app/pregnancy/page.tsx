@@ -1,6 +1,7 @@
 "use client";
 
-/* Pregnancy Care: information for the mother (pregnancy and after birth) and the child (newborn to 5 years).
+/* Mother and child care: information for the mother (pregnancy and after birth), the child (newborn to 5 years)
+   and children with special needs, with a problem finder that leads to a doctor call or booking.
    Danger signs always come first (rules.md 2.2, 2.10). Content follows WHO and DGHS guidance; the week tracker is demo only. */
 
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { useEffect, useState } from "react";
 import { Disclaimer, EmergencyCalls, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { Pills, useT, type L } from "@/components/Dir";
+import { ProblemFinder, SpecialChild } from "@/components/MchFinder";
 
 const MOTHER_RED: L[] = [
   ["যোনিপথে রক্তপাত", "Bleeding from the vagina"],
@@ -110,11 +112,19 @@ function Block({ icon, tone, title, items }: { icon: string; tone: string; title
 
 function Body() {
   const { t, n, tt, lang } = useT();
-  const [tab, setTab] = useState<"mother" | "baby">("mother");
+  const [tab, setTab] = useState<"mother" | "baby" | "special">("mother");
+  const [q, setQ] = useState("");
   const [week, setWeek] = useState(20);
   const [stage, setStage] = useState<Stage>("newborn");
   const [due, setDue] = useState("");
 
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const tb = p.get("t");
+    if (tb === "child") setTab("baby");
+    if (tb === "special") setTab("special");
+    setQ(p.get("q") ?? "");
+  }, []);
   useEffect(() => {
     const w = Number(localStorage.getItem("sustho-preg-week"));
     if (w >= 4 && w <= 42) setWeek(w);
@@ -130,15 +140,17 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("মা ও শিশুর যত্ন", "Pregnancy care")} back="/services/" />
+      <TopBack title={t("মা ও শিশুর যত্ন", "Mother & child care")} back="/services/" />
       <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
         <button className={"btn sm " + (tab === "mother" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("mother")} aria-pressed={tab === "mother"}><I n="heart" size={16} /> {t("মা", "Mother")}</button>
         <button className={"btn sm " + (tab === "baby" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("baby")} aria-pressed={tab === "baby"}><I n="baby" size={16} /> {t("শিশু", "Child")}</button>
+        <button className={"btn sm " + (tab === "special" ? "g" : "o")} style={{ flex: 1.3 }} onClick={() => setTab("special")} aria-pressed={tab === "special"}><I n="handheart" size={16} /> {t("বিশেষ শিশু", "Special child")}</button>
       </div>
 
       {tab === "mother" ? (
         <div className="fade-in">
           <RedCard title={t("এসব হলে এখনই হাসপাতালে যান", "Go to hospital now if you have")} items={MOTHER_RED} />
+          <ProblemFinder key={"m" + q} who="mother" initialQ={q} />
 
           <div className="card tone-pink" style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
             <div className="row">
@@ -197,9 +209,12 @@ function Body() {
           ]} />
           <div style={{ padding: "0 14px 12px" }}><Link href="/mental/" className="btn o sm"><I n="brain" size={16} /> {t("মানসিক স্বাস্থ্য সেবা", "Mental health support")}</Link></div>
         </div>
+      ) : tab === "special" ? (
+        <div className="fade-in"><SpecialChild /></div>
       ) : (
         <div className="fade-in">
           <RedCard title={t("শিশুর এসব হলে এখনই হাসপাতালে নিন", "Take the baby to hospital now if")} items={BABY_RED} />
+          <ProblemFinder key={"c" + q} who="child" initialQ={q} />
           <Pills items={STAGES} value={stage} onChange={setStage} label={t("শিশুর বয়স", "Child's age")} />
           <div key={stage} className="stagger">
             {BABY[stage].map((b) => <Block key={b.title[1]} icon={b.icon} tone={b.tone} title={tt(b.title)} items={b.items.map(tt)} />)}

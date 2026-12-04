@@ -16,7 +16,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 1 | `/` | Home | Family member switcher, বাং / EN switch, Sustho logo, search bar with 12 problem categories (typed symptoms suggest a category, emergency words show a 999 prompt first), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms), "No smartphone?" link |
 | 1b | `/care/?c=` | Problem category | Heart, neuro (brain), gynae, medicine, child, burns, mental, bone and joint, skin, diabetes, ENT, eye. Each shows danger signs and 999 first where it applies, then only the matching specialists, hospitals equipped for it (cath lab, CT and neurologist, labour room, NICU / PICU, burn unit), usual tests with prices, and related services |
 | 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
-| 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
+| 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow. Search by hospital name, area or facility (NICU, ICU...), or by test name (CBC, MRI, ultrasound, X-ray, EEG, hearing test and more) to see every place that does it, nearest first, with distance, time, hours, government or private, price, lowest price and home sample; each place opens with its full test and price list. Home search sends test names here |
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
@@ -26,7 +26,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
 | 7f | `/pharmacy/` | Medicine delivery | Medicines from every pharmacy with each one's price and stock, cart across pharmacies, prescription photo required for prescription medicines, payment methods |
 | 7g | `/ambulance/` | Ambulance | 999 first, then nearby ambulances (AC, non-AC, ICU, freezer van) with distance, arrival time, fare estimate and phone number, send to my location (demo) |
-| 7h | `/pregnancy/` | Pregnancy care | Mother: danger signs first, week tracker with due date, ANC check-ups, food, rest, vaccines, birth plan, after-birth care. Child: danger signs first, then care by age from newborn to 5 years. Sourced to WHO, DGHS, EPI and UNICEF |
+| 7h | `/pregnancy/` | Mother & child care | Problem finder for mothers and children: search common worries (bleeding, vomiting, headache, fever, fast breathing, diarrhoea, jaundice and more); each opens danger signs and 999 first, when to see a doctor, what is often normal with home care, and a gynae, child or neuro doctor to call or book. Special child tab: danger signs, a development check by age that suggests booking a child specialist when something is not yet there, signs and care for late talking, autism, Down syndrome, cerebral palsy, ADHD, hearing or vision and epilepsy, help centres (demo) and rights and government support. Mother: danger signs first, week tracker with due date, ANC check-ups, food, rest, vaccines, birth plan, after-birth care. Child: danger signs first, then care by age from newborn to 5 years. Sourced to WHO, DGHS, EPI and UNICEF |
 | 7i | `/vault/` | Health vault | Photograph or upload reports, prescriptions, X-rays, bills and vaccine cards, sort by type and family member. A prescription or test report can be explained in simple words (demo explanation, labelled): what each medicine is for, when to take it (morning, afternoon, night, before or after food, how many days), when to see the doctor again with a follow-up booking, set alarms for the medicines; for a report, danger check first, then what each result means and when to see a doctor. Files are kept only in the browser (IndexedDB), nothing is uploaded |
 | 7j | `/mental/` | Mental health | Psychologists and psychiatrists with phone numbers, days and hours, fees per mode and focus areas, book a session (demo), 999 / 16263 first |
 | 7k | `/clinics/` | Community clinic | Nearby government community clinics by upazila: open now, vaccine day, provider (CHCP), services, free medicines, referral hospital |
@@ -104,6 +104,8 @@ components/
   DocExplain.tsx      Plain-language explanation of a prescription or report in the vault (demo)
   HomeSearch.tsx      Home search bar with problem categories
   LocationPicker.tsx  Manual location picker (burn unit)
+  MchFinder.tsx       Mother and child problem finder, problem sheet with doctor call or booking, Special child section
+  HospSearch.tsx      Thik Hospital search by hospital name or test, place sheet with tests and prices
   MicIcon.tsx
 public/
   logo-mark.png       Sustho logo symbol (background removed)
@@ -120,6 +122,8 @@ lib/
   demo2.ts            Demo blood donors, blood banks, organ hospitals, EPI and Td schedule, nurses, family profiles and prices (all made up)
   insurance.ts        Demo insurers, plans, network hospitals, claim papers and insurance words (all made up)
   period.ts           Period tracker maths: predictions, fertile window, cycle checks, demo cycles
+  mch.ts              Mother, child and special child problems (danger signs, when to see a doctor, home care), milestones, help centres
+  hospsearch.ts       Tests catalogue and places with hours and prices for the Thik Hospital search (all made up)
   store.ts            Small helpers to keep screen data in the browser and work with dates
 ```
 

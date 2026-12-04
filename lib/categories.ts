@@ -47,7 +47,7 @@ export const CATEGORIES: Category[] = [
       now: [["রোগীকে বাম কাত করে শুইয়ে রাখুন।", "Lay her on her left side."], ["প্রসব কক্ষ (লেবার রুম) আছে এমন হাসপাতালে যান।", "Go to a hospital with a labour room."]],
     },
     spec: "gynae", docsHref: "/serial/?spec=gynae", hosp: { tags: ["labour"] }, tests: ["cbc", "tsh", "fbs", "urine"],
-    links: [{ href: "/period/", l: ["মাসিক ট্র্যাকার", "Period tracker"], icon: "calheart", tone: "pink" }, { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Pregnancy care"], icon: "baby", tone: "pink" }, { href: "/serial/", l: ["গাইনি ডাক্তারের সিরিয়াল", "Gynae serial"], icon: "calendar", tone: "purple" }, { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue" }],
+    links: [{ href: "/period/", l: ["মাসিক ট্র্যাকার", "Period tracker"], icon: "calheart", tone: "pink" }, { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Mother & child care"], icon: "baby", tone: "pink" }, { href: "/serial/", l: ["গাইনি ডাক্তারের সিরিয়াল", "Gynae serial"], icon: "calendar", tone: "purple" }, { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue" }],
   },
   {
     id: "medicine", l: ["মেডিসিন (সাধারণ)", "Medicine (general)"], icon: "steth", tone: "teal", sub: ["জ্বর, সর্দি কাশি, ডায়রিয়া, ডেঙ্গু", "Fever, cold and cough, diarrhoea, dengue"],
@@ -69,7 +69,7 @@ export const CATEGORIES: Category[] = [
       now: [["শিশুকে উষ্ণ রাখুন, বুকের দুধ চালিয়ে যান।", "Keep the child warm and keep breastfeeding."]],
     },
     spec: "child", docsHref: "/serial/?spec=child", hosp: { tags: ["picu", "nicu"], any: true }, tests: ["cbc", "urine"],
-    links: [{ href: "/vaccine/", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue" }, { href: "/pregnancy/", l: ["শিশুর যত্ন (বয়স অনুযায়ী)", "Child care by age"], icon: "baby", tone: "pink" }],
+    links: [{ href: "/vaccine/", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue" }, { href: "/pregnancy/?t=child", l: ["শিশুর সমস্যা ও যত্ন", "Child problems and care"], icon: "baby", tone: "pink" }, { href: "/pregnancy/?t=special", l: ["বিশেষ শিশু", "Special child"], icon: "handheart", tone: "purple" }],
   },
   {
     id: "burn", l: ["পোড়া (বার্ন)", "Burns"], icon: "flame", tone: "amber", sub: ["আগুন, গরম পানি, বিদ্যুৎ, কেমিক্যাল", "Fire, hot water, electric, chemical"],

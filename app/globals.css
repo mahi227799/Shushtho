@@ -120,7 +120,7 @@ button.chip:active { transform: scale(.95); }
 .tile:hover { border-color: #3c5a50; }
 .tile:active { transform: scale(.96); }
 .tile .ic { margin: 0 auto 6px; }
-.fade-in { animation: fadeIn .35s ease both; }
+.fade-in { animation: fadeIn .35s ease backwards; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Bottom nav ---------- */
@@ -232,7 +232,7 @@ button.chip:active { transform: scale(.95); }
 .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
 .eq i { width: 3px; background: currentColor; border-radius: 2px; animation: wv .8s infinite ease-in-out; }
 .eq i:nth-child(2) { animation-delay: .2s; } .eq i:nth-child(3) { animation-delay: .4s; }
-.stagger > * { animation: fadeIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.stagger > * { animation: fadeIn .45s cubic-bezier(.2,.8,.2,1) backwards; }
 .stagger > *:nth-child(1){animation-delay:.02s}.stagger > *:nth-child(2){animation-delay:.06s}.stagger > *:nth-child(3){animation-delay:.1s}.stagger > *:nth-child(4){animation-delay:.14s}.stagger > *:nth-child(5){animation-delay:.18s}.stagger > *:nth-child(6){animation-delay:.22s}.stagger > *:nth-child(7){animation-delay:.26s}.stagger > *:nth-child(8){animation-delay:.3s}.stagger > *:nth-child(9){animation-delay:.34s}.stagger > *:nth-child(10){animation-delay:.38s}.stagger > *:nth-child(n+11){animation-delay:.42s}
 .glass { background: rgba(17,28,25,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .gradient-text { background: linear-gradient(90deg, #2be3a8, #5ab8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }

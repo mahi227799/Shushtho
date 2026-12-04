@@ -14,12 +14,12 @@ import { DOCTORS, SPECS } from "@/lib/demo";
 type L = [string, string];
 const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }[] = [
   { href: "/serial/", l: ["ডাক্তার ও সিরিয়াল (ভিডিও, অডিও, চেম্বার)", "Doctors & serial (video, audio, chamber)"], icon: "steth", tone: "teal", keys: "doctor ডাক্তার video ভিডিও audio অডিও call কল serial সিরিয়াল chamber চেম্বার appointment fee ফি" },
-  { href: "/hospital/", l: ["ঠিক হাসপাতাল", "Thik Hospital"], icon: "hospital", tone: "green", keys: "hospital হাসপাতাল er emergency icu" },
+  { href: "/hospital/", l: ["ঠিক হাসপাতাল", "Thik Hospital"], icon: "hospital", tone: "green", keys: "hospital হাসপাতাল er emergency icu ct mri test টেস্ট x-ray xray ultrasound আলট্রাসনো ecg diagnostic ডায়াগনস্টিক" },
   { href: "/ambulance/", l: ["অ্যাম্বুলেন্স", "Ambulance"], icon: "ambulance", tone: "red", keys: "ambulance অ্যাম্বুলেন্স" },
   { href: "/burn/", l: ["জরুরি বার্ন ইউনিট", "Emergency burn unit"], icon: "flame", tone: "amber", keys: "burn বার্ন পোড়া" },
   { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue", keys: "test টেস্ট lab ল্যাব blood রক্ত cbc report" },
   { href: "/pharmacy/", l: ["ওষুধ বাসায়", "Medicine delivery"], icon: "bike", tone: "green", keys: "medicine ওষুধ pharmacy ফার্মেসি delivery" },
-  { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Pregnancy care"], icon: "baby", tone: "pink", keys: "pregnancy গর্ভ মা baby শিশু anc" },
+  { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Mother & child care"], icon: "baby", tone: "pink", keys: "special child বিশেষ শিশু autism অটিজম development বিকাশ pregnancy গর্ভ মা baby শিশু anc" },
   { href: "/mental/", l: ["মানসিক স্বাস্থ্য", "Mental health"], icon: "brain", tone: "purple", keys: "mental মানসিক psychologist সাইকোলজিস্ট" },
   { href: "/clinics/", l: ["কমিউনিটি ক্লিনিক", "Community clinic"], icon: "landmark", tone: "green", keys: "clinic ক্লিনিক free ফ্রি" },
   { href: "/vault/", l: ["হেলথ ভল্ট", "Health vault"], icon: "folder", tone: "slate", keys: "vault ভল্ট report রিপোর্ট document" },
@@ -97,7 +97,7 @@ export function HomeSearch() {
           })}
           {svcs.length > 0 && <div className="hs-h">{t("সেবা", "Services")}</div>}
           {svcs.map((s) => (
-            <Link key={s.href} href={s.href} className="hs-row">
+            <Link key={s.href} href={s.href === "/hospital/" ? `/hospital/?q=${encodeURIComponent(k)}` : s.href} className="hs-row">
               <span className={"ic tone-" + s.tone} style={{ width: 36, height: 36 }}><I n={s.icon} size={18} /></span>
               <span style={{ flex: 1 }}><b>{tt(s.l)}</b></span>
               <I n="chevron" size={16} style={{ color: "var(--m)" }} />
