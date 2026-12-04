@@ -25,7 +25,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7f | `/pharmacy/` | Medicine delivery | Medicines from every pharmacy with each one's price and stock, cart across pharmacies, prescription photo required for prescription medicines, payment methods |
 | 7g | `/ambulance/` | Ambulance | 999 first, then nearby ambulances (AC, non-AC, ICU, freezer van) with distance, arrival time, fare estimate and phone number, send to my location (demo) |
 | 7h | `/pregnancy/` | Pregnancy care | Mother: danger signs first, week tracker with due date, ANC check-ups, food, rest, vaccines, birth plan, after-birth care. Child: danger signs first, then care by age from newborn to 5 years. Sourced to WHO, DGHS, EPI and UNICEF |
-| 7i | `/vault/` | Health vault | Photograph or upload reports, prescriptions, X-rays, bills and vaccine cards, sort by type and family member. Files are kept only in the browser (IndexedDB), nothing is uploaded |
+| 7i | `/vault/` | Health vault | Photograph or upload reports, prescriptions, X-rays, bills and vaccine cards, sort by type and family member. A prescription or test report can be explained in simple words (demo explanation, labelled): what each medicine is for, when to take it (morning, afternoon, night, before or after food, how many days), when to see the doctor again with a follow-up booking, set alarms for the medicines; for a report, danger check first, then what each result means and when to see a doctor. Files are kept only in the browser (IndexedDB), nothing is uploaded |
 | 7j | `/mental/` | Mental health | Psychologists and psychiatrists with phone numbers, days and hours, fees per mode and focus areas, book a session (demo), 999 / 16263 first |
 | 7k | `/clinics/` | Community clinic | Nearby government community clinics by upazila: open now, vaccine day, provider (CHCP), services, free medicines, referral hospital |
 | 7l | `/burn/` | Emergency burn unit | A pop-up bar at the top steps through on-the-spot burn first aid (links to the full guide). Red flags first, 999 / 16263 and the ambulance line, a manual location picker (division, district, area, search, recent places or the phone's location) that filters burn units and specialists and shows rough distances, burn units with live-style ward / ICU / HDU bed counts (simulated in the browser), burn and plastic surgeons with numbers, alert the unit (demo) |
@@ -88,6 +88,7 @@ components/
   RxScanner.tsx       Prescription photo flow: read, confirm, add medicines and alarms
   Dir.tsx             Shared pieces for the service directories (search, filters, sheet, demo call button, payment picker)
   BurnLogo.tsx        Logo for the burn unit section
+  DocExplain.tsx      Plain-language explanation of a prescription or report in the vault (demo)
   HomeSearch.tsx      Home search bar with problem categories
   LocationPicker.tsx  Manual location picker (burn unit)
   MicIcon.tsx

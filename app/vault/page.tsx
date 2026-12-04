@@ -9,6 +9,8 @@ import { I } from "@/components/Icon";
 import { CameraCapture } from "@/components/CameraCapture";
 import { Pills, SearchBox, Sheet, useT, type L } from "@/components/Dir";
 import { compressImage, delDoc, demoReportImage, listDocs, putDoc, type VaultCat, type VaultDoc } from "@/lib/vault";
+import { DocExplain } from "@/components/DocExplain";
+import { isoDay } from "@/lib/store";
 
 const CATS: { id: VaultCat; l: L; icon: string; tone: string }[] = [
   { id: "report", l: ["টেস্ট রিপোর্ট", "Test report"], icon: "flask", tone: "blue" },
@@ -18,11 +20,13 @@ const CATS: { id: VaultCat; l: L; icon: string; tone: string }[] = [
   { id: "vaccine", l: ["টিকা কার্ড", "Vaccine card"], icon: "syringe", tone: "teal" },
   { id: "other", l: ["অন্যান্য", "Other"], icon: "folder", tone: "slate" },
 ];
+/** Prescriptions and test reports get a plain-language explanation (demo). */
+const EXPLAINS = (c: VaultCat) => c === "rx" || c === "report";
 const PEOPLE: L[] = [["আমি", "Me"], ["মা", "Mother"], ["বাবা", "Father"], ["সন্তান", "Child"], ["স্বামী / স্ত্রী", "Spouse"]];
 const today = () => new Date().toISOString().slice(0, 10);
 const DEMO: (VaultDoc & { tl: L; pl: L })[] = [
-  { id: "demo1", title: "", tl: ["CBC রিপোর্ট", "CBC report"], cat: "report", person: "", pl: PEOPLE[0], date: "2026-11-20", demo: true, added: 3 },
-  { id: "demo2", title: "", tl: ["ডা. ফারহানা ইসলামের প্রেসক্রিপশন", "Dr. Farhana Islam prescription"], cat: "rx", person: "", pl: PEOPLE[0], date: "2026-11-21", demo: true, added: 2 },
+  { id: "demo1", title: "", tl: ["CBC রিপোর্ট", "CBC report"], cat: "report", person: "", pl: PEOPLE[0], date: isoDay(-4), demo: true, added: 3 },
+  { id: "demo2", title: "", tl: ["ডা. ফারহানা ইসলামের প্রেসক্রিপশন", "Dr. Farhana Islam prescription"], cat: "rx", person: "", pl: PEOPLE[0], date: isoDay(-3), demo: true, added: 2 },
   { id: "demo3", title: "", tl: ["EPI টিকা কার্ড", "EPI vaccine card"], cat: "vaccine", person: "", pl: PEOPLE[3], date: "2025-06-02", demo: true, added: 1 },
 ];
 
@@ -42,6 +46,8 @@ function Body() {
   const [cam, setCam] = useState(false);
   const [draft, setDraft] = useState<VaultDoc | null>(null);
   const [view, setView] = useState<VaultDoc | null>(null);
+  const [explainNow, setExplainNow] = useState(false);
+  const [explainAfter, setExplainAfter] = useState(true);
   const [cat, setCat] = useState<VaultCat | "all">("all");
   const [q, setQ] = useState("");
   const file = useRef<HTMLInputElement>(null);
@@ -91,6 +97,7 @@ function Body() {
       toast(t("সেভ হয়েছে, শুধু এই ফোনে", "Saved, on this phone only"));
       setDraft(null);
       reload();
+      if (explainAfter && EXPLAINS(d.cat)) { setExplainNow(true); setView(d); }
     } catch {
       toast(t("জায়গা নেই, কিছু ফাইল মুছে আবার চেষ্টা করুন", "Out of space, delete some files and try again"));
     }
@@ -117,6 +124,7 @@ function Body() {
           <div style={{ flex: 1, fontSize: 13.5 }}>
             <b style={{ fontSize: 15 }}>{t("সব রিপোর্ট এক জায়গায়", "All your reports in one place")}</b>
             <div className="muted" style={{ marginTop: 2 }}>{t("ফাইল শুধু এই ফোনের ব্রাউজারে থাকে, কোথাও আপলোড হয় না।", "Files stay only in this phone's browser and are not uploaded anywhere.")}</div>
+            <div style={{ marginTop: 6, color: "var(--g)" }}><I n="sparkles" size={14} /> {t("প্রেসক্রিপশন বা রিপোর্টের ছবি দিলে সহজ ভাষায় বুঝিয়ে দেবে: কোন ওষুধ কীসের জন্য, কখন খাবেন, আবার কবে ডাক্তার।", "Add a prescription or report and it is explained in simple words: what each medicine is for, when to take it, and when to see the doctor again.")}</div>
           </div>
         </div>
         <div className="row" style={{ gap: 8, marginTop: 12 }}>
@@ -162,23 +170,35 @@ function Body() {
           <div className="slots">{PEOPLE.map((p) => <button key={p[1]} className={"pill" + (draft.person === tt(p) ? " on" : "")} onClick={() => setDraft({ ...draft, person: tt(p) })}>{tt(p)}</button>)}</div>
           <div className="small muted" style={{ marginBottom: 4 }}>{t("তারিখ", "Date")}</div>
           <input type="date" value={draft.date} max={today()} onChange={(e) => setDraft({ ...draft, date: e.target.value || today() })} style={{ marginBottom: 12 }} />
-          <button className="btn g" onClick={save}><I n="check" /> {t("সেভ করুন", "Save")}</button>
+          {EXPLAINS(draft.cat) && (
+            <button className="check-row" onClick={() => setExplainAfter(!explainAfter)} aria-pressed={explainAfter} style={{ marginBottom: 8 }}>
+              <span className={"box" + (explainAfter ? " on" : "")}>{explainAfter && <I n="check" size={14} />}</span>
+              <span><b style={{ display: "block" }}>{t("সেভের পর সহজ ভাষায় বুঝিয়ে দাও", "Explain it in simple words after saving")}</b><span className="small muted">{draft.cat === "rx" ? t("কোন ওষুধ কীসের জন্য, কখন খাবেন, আবার কবে ডাক্তার", "What each medicine is for, when to take it, when to see the doctor again") : t("প্রতিটা ফলের মানে, কোনটা স্বাভাবিকের বাইরে, কবে ডাক্তার", "What each result means, which are outside normal, when to see a doctor")}</span></span>
+            </button>
+          )}
+          <button className="btn g" onClick={save}><I n={EXPLAINS(draft.cat) && explainAfter ? "sparkles" : "check"} /> {EXPLAINS(draft.cat) && explainAfter ? t("সেভ করে বুঝিয়ে দিন", "Save and explain") : t("সেভ করুন", "Save")}</button>
         </Sheet>
       )}
 
-      {view && <ViewSheet d={view} fmtDate={fmtDate} onClose={() => setView(null)} onDeleted={() => { setView(null); reload(); toast(t("মুছে ফেলা হয়েছে", "Deleted")); }} />}
+      {view && <ViewSheet d={view} auto={explainNow} fmtDate={fmtDate} onClose={() => { setView(null); setExplainNow(false); }} onDeleted={() => { setView(null); setExplainNow(false); reload(); toast(t("মুছে ফেলা হয়েছে", "Deleted")); }} />}
     </>
   );
 }
 
-function ViewSheet({ d, fmtDate, onClose, onDeleted }: { d: VaultDoc; fmtDate: (s: string) => string; onClose: () => void; onDeleted: () => void }) {
+function ViewSheet({ d, auto, fmtDate, onClose, onDeleted }: { d: VaultDoc; auto: boolean; fmtDate: (s: string) => string; onClose: () => void; onDeleted: () => void }) {
   const { t, tt } = useT();
   const toast = useToast();
   const [confirm, setConfirm] = useState(false);
+  const [explain, setExplain] = useState(auto && EXPLAINS(d.cat));
   const c = CATS.find((x) => x.id === d.cat)!;
+  const child = d.person === PEOPLE[3][0] || d.person === PEOPLE[3][1];
   return (
     <Sheet onClose={onClose} icon={c.icon} tone={c.tone} title={d.title} sub={`${tt(c.l)} · ${d.person} · ${fmtDate(d.date)}`}>
-      {d.data && d.mime?.startsWith("image/") ? <img src={d.data} alt={d.title} style={{ width: "100%", borderRadius: 14, background: "var(--s2)", marginBottom: 12 }} />
+      {EXPLAINS(d.cat) && !explain && (
+        <button className="btn g" style={{ marginBottom: 12 }} onClick={() => setExplain(true)}><I n="sparkles" /> {t("সহজ ভাষায় বুঝিয়ে দিন", "Explain in simple words")}</button>
+      )}
+      {explain && <DocExplain kind={d.cat === "rx" ? "rx" : "report"} date={d.date} child={child} mine={!d.demo} />}
+      {d.data && d.mime?.startsWith("image/") ? <img src={d.data} alt={d.title} style={{ width: "100%", maxHeight: explain ? 160 : undefined, objectFit: "cover", borderRadius: 14, background: "var(--s2)", margin: explain ? "12px 0" : "0 0 12px" }} />
         : d.data ? <a className="btn o" href={d.data} download={d.title + ".pdf"} style={{ marginBottom: 12 }}><I n="file" /> {t("PDF খুলুন", "Open PDF")}</a>
         : <div className="vault-thumb" style={{ borderRadius: 14, marginBottom: 12 }}><I n={c.icon} size={56} /></div>}
       {d.demo && <div className="small muted" style={{ marginBottom: 10, textAlign: "center" }}>{t("এটি ডেমো আইটেম। নিজের ছবি তুলে যোগ করুন।", "This is a demo item. Add your own by taking a photo.")}</div>}
