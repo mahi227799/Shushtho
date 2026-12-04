@@ -117,7 +117,7 @@ We list every AI tool, outside API and open-source tool used in this repo, and u
 | Google Fonts: Hind Siliguri | Open font (OFL) | Bangla and English text |
 | Vercel | Hosting | Public static deployment of the mockup |
 | Browser features (camera, notifications, vibration, Web Audio, local storage) | Built into the browser | Camera scan, medicine alarms and saving settings on the phone. No data is sent anywhere |
-| Microsoft Edge neural text-to-speech (voice "Andrew Multilingual"), called with the open-source edge-tts tool (LGPL) | AI tool | The English voiceover of the Round 1 video pitch. The video carries an "AI-generated voiceover" label on screen the whole time |
+| Microsoft Edge neural text-to-speech (voice "Prabhat", en-IN), called with the open-source edge-tts tool (LGPL) | AI tool | The English voiceover of the Round 1 video pitch. The video carries an "AI-generated voiceover" label on screen the whole time |
 | Claude (Anthropic) | AI tool | Helped write the Round 1 video script from our docs, and planned the video edit |
 | Playwright | Open source (Apache 2.0) | Screen recordings of this mockup and frame-by-frame rendering of the video motion graphics |
 | FFmpeg | Open source (LGPL/GPL) | Editing the video pitch: cuts, captions, audio levels |
