@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LangSwitch, Phone, useToast } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
-import { Orb3D, Tilt } from "@/components/Fx";
+import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { I, SlotIcon } from "@/components/Icon";
@@ -89,47 +89,61 @@ function HomeBody() {
       {/* Search with problem categories */}
       <HomeSearch />
 
-      {/* SOS hero with 3D orb */}
-      <Link href="/triage/" style={{ display: "block", margin: "4px 14px 12px" }}>
-        <Tilt max={12} className="card on-dark" style={{ margin: 0, background: "radial-gradient(120% 140% at 85% 20%,#FF5A6C 0%,#B5172D 55%,#5A0A16 100%)", border: "none", padding: 18, overflow: "hidden", boxShadow: "0 18px 40px rgba(181,23,45,.35)" }}>
-          <div className="row">
-            <div className="z1">
-              <div style={{ fontSize: 12, opacity: 0.85, fontWeight: 600 }}>{t("জরুরি সাহায্য · ২৪/৭", "Emergency help · 24/7")}</div>
-              <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.15 }}>{t("কি হয়েছে বলুন", "Tell us what happened")}</div>
-              <div style={{ fontSize: 13, opacity: 0.9 }}>{t("আমরা সঠিক হাসপাতাল খুঁজে দেব", "We find the right hospital")}</div>
+      {/* Emergency block: voice triage hero, burn unit and Rog Radar side by side, medicine reminders */}
+      <Link href="/triage/" className="hx-hero-link">
+        <Tilt max={10} className="card on-dark hx-hero" style={{ margin: 0 }}>
+          <svg className="hx-ecg" viewBox="0 0 260 60" preserveAspectRatio="none" aria-hidden>
+            <path d="M0 32 H96 L104 32 L112 8 L121 54 L129 20 L135 32 H260" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          </svg>
+          <div className="row" style={{ position: "relative", zIndex: 1, alignItems: "center" }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <span className="hx-tag">{t("জরুরি সাহায্য · ২৪/৭", "Emergency help · 24/7")}</span>
+              <div className="hx-title">{t("কি হয়েছে বলুন", "Tell us what happened")}</div>
+              <div className="hx-sub">{t("আমরা সঠিক হাসপাতাল খুঁজে দেব!", "We find the right hospital!")}</div>
             </div>
-            <div className="sp" />
-            <div className="z2">
-              <Orb3D size={96}>
-                <MicIcon color="#E0263D" size={28} />
-              </Orb3D>
-            </div>
+            <span className="hx-mic" aria-hidden><MicIcon color="#D61F3A" size={32} /></span>
           </div>
         </Tilt>
       </Link>
 
-      {/* Emergency burn unit: its own section with its own logo */}
-      <Link href="/burn/" className="home-burn">
-        <BurnLogo size={54} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="row small" style={{ gap: 6, color: "var(--warm-t)", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
-          <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.2 }}>{t("জরুরি বার্ন ইউনিট", "Emergency burn unit")}</div>
-          <div className="small" style={{ color: "var(--warm-t)" }}>{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
-        </div>
-        <span style={{ color: "var(--warm-t)", fontSize: 22 }}>›</span>
-      </Link>
-
-      {/* Rog Radar */}
-      <Link href="/radar/" className="card" style={{ display: "block", background: "var(--warn-bg)", borderColor: "var(--warn-line)", padding: "11px 14px" }}>
-        <div className="row">
-          <span className="ic tone-amber" style={{ width: 34, height: 34, fontSize: 16 }}><I n="radar" /></span>
-          <div>
-            <div style={{ fontWeight: 700, color: "var(--a)", fontSize: 14 }}>{t("রোগ রাডার: ঢাকায় ফ্লু ও নিউমোনিয়া বাড়ছে", "Rog Radar: flu and pneumonia rising in Dhaka")}</div>
-            <div className="small muted">{t("ডেমো ডেটা · নিজের লক্ষণ মিলিয়ে দেখুন", "Demo data · compare your symptoms")}</div>
+      <div className="hx-pair">
+        <Link href="/burn/" className="hx-card hx-burn">
+          <div className="row" style={{ alignItems: "flex-start" }}>
+            <BurnLogo size={44} />
+            <div className="sp" />
+            <I n="chevron" size={18} className="hx-chev" />
           </div>
-          <div className="sp" />
-          <span style={{ color: "var(--a)", fontSize: 20 }}>›</span>
+          <div className="hx-label"><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
+          <b className="hx-name">{t("জরুরি বার্ন ইউনিট", "Emergency burn unit")}</b>
+          <div className="hx-desc">{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
+        </Link>
+        <Link href="/radar/" className="hx-card hx-radar">
+          <div className="row" style={{ alignItems: "flex-start" }}>
+            <span className="hx-virus" aria-hidden>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8" />
+                <circle cx="10.5" cy="11" r=".9" fill="currentColor" stroke="none" /><circle cx="13.6" cy="13.2" r=".9" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <div className="sp" />
+            <I n="chevron" size={18} className="hx-chev" />
+          </div>
+          <div className="hx-label"><span className="hx-dot" /> {t("রোগ রাডার", "Rog Radar")}</div>
+          <b className="hx-name">{t("ঢাকায় ফ্লু ও নিউমোনিয়া বাড়ছে", "Flu and pneumonia rising in Dhaka")}</b>
+          <div className="hx-desc">{t("ডেমো ডেটা · নিজের লক্ষণ মিলিয়ে দেখুন", "Demo data · compare your symptoms")}</div>
+        </Link>
+      </div>
+
+      <Link href="/reminders/" className="hx-card hx-meds">
+        <span className="hx-pill" aria-hidden>
+          <svg width="30" height="30" viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="currentColor" opacity=".55" /><path d="M7 8h5v8H7a4 4 0 0 1 0-8z" fill="currentColor" /></g></svg>
+        </span>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <b className="hx-name" style={{ marginTop: 0 }}>{t("ওষুধের রিমাইন্ডার", "Medicine reminders")}</b>
+          <div className="hx-desc">{t("ওষুধ আর ভুলবেন না", "Never miss your medicine again")}</div>
         </div>
+        <span className="hx-set"><I n="bell" size={15} /> {t("রিমাইন্ডার দিন", "Set reminder")}</span>
       </Link>
 
       <div className="row" style={{ padding: "2px 18px 8px" }}>
