@@ -72,7 +72,7 @@ const LV_TONE: Record<Lv, string> = { good: "green", warn: "amber", bad: "red" }
 
 export default function Ncd() {
   return (
-    <Phone tab="services">
+    <Phone tab="home">
       <Body />
     </Phone>
   );
@@ -140,7 +140,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("সুগার ও প্রেশার", "Sugar & BP")} back="/services/" />
+      <TopBack title={t("সুগার ও প্রেশার", "Sugar & BP")} back="/" />
       {hasDemo && <DemoNote what={["কিছু ডেমো রিডিং আগে থেকে দেওয়া আছে। আপনার রিডিং শুধু এই ফোনে থাকে।", "Some demo readings are filled in. Your readings stay on this phone only."]} />}
       <Tabs items={[{ id: "sugar", l: ["সুগার", "Sugar"], icon: "droplet" }, { id: "bp", l: ["প্রেশার", "Blood pressure"], icon: "heart" }]} value={kind} onChange={(k) => { setKind(k); setLast(null); }} />
 

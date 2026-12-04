@@ -37,7 +37,7 @@ const initFree = () => Object.fromEntries(BURN_UNITS.map((u) => [u.id, { ward: u
 
 export default function BurnPage() {
   return (
-    <Phone tab="services">
+    <Phone tab="home">
       <Body />
     </Phone>
   );

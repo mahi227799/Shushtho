@@ -10,7 +10,7 @@ import { AREAS, LABS, TESTS, type Lab } from "@/lib/demo";
 
 export default function LabPage() {
   return (
-    <Phone tab="services">
+    <Phone tab="home">
       <Body />
     </Phone>
   );
@@ -29,7 +29,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("বাসায় টেস্ট", "Home lab test")} back="/services/" />
+      <TopBack title={t("বাসায় টেস্ট", "Home lab test")} back="/" />
       <DemoNote />
       <div className="card tinted tone-blue" style={{ background: "linear-gradient(135deg, rgba(90,184,255,.14), rgba(17,28,25,.9))", borderColor: "rgba(90,184,255,.3)" }}>
         <div className="row">

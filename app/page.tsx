@@ -12,13 +12,9 @@ import { BurnLogo } from "@/components/BurnLogo";
 import { HomeSearch } from "@/components/HomeSearch";
 import { initials, saveAccount, useAccount } from "@/lib/account";
 import { AiTag } from "@/components/AiTag";
+import { FAMILY, setCaringFor } from "@/lib/family";
+import { GROUPS } from "@/lib/nav";
 
-const FAMILY = [
-  { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
-  { id: "abba", init: "আব্বা", initEn: "F", bn: "আব্বা", en: "Father", age: 68 },
-  { id: "me", init: "ত", initEn: "T", bn: "নিজে (তানভীর)", en: "Me (Tanvir)", age: 29 },
-  { id: "child", init: "শি", initEn: "C", bn: "সন্তান (রিয়া)", en: "Child (Ria)", age: 6 },
-];
 
 export default function Home() {
   return (
@@ -28,11 +24,53 @@ export default function Home() {
   );
 }
 
+function TodayMeds() {
+  const { t, n } = useLang();
+  const { meds, taken, toggleTaken } = useAlarms();
+  const fmt = useFmtTime();
+  const active = meds.filter((m) => m.on);
+  const done = active.filter((m) => taken[m.id]).length;
+  const dash = active.length ? (done / active.length) * 94 : 0;
+  return (
+    <>
+      {/* Today's medicines, linked to the alarms */}
+      <div className="card">
+        <div className="row" style={{ marginBottom: 6 }}>
+          <div>
+            <b style={{ fontSize: 15 }}>{t("আজকের ওষুধ", "Today's medicines")}</b>
+            <div className="small muted">{done === active.length ? t("সব খাওয়া হয়েছে, দারুণ! ", "All taken, great! ") : t("খেলে টিক দিন · অ্যালার্ম চালু", "Tick when taken · alarms on")}</div>
+          </div>
+          <div className="sp" />
+          <svg width="48" height="48" viewBox="0 0 36 36" aria-label={`${done} / ${active.length}`}>
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#22362F" strokeWidth="4" />
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#22D39B" strokeWidth="4" strokeDasharray={`${dash} 94`} strokeLinecap="round" transform="rotate(-90 18 18)" style={{ transition: "stroke-dasharray .5s", filter: "drop-shadow(0 0 3px #22D39B)" }} />
+            <text x="18" y="22" textAnchor="middle" fontSize="10" fill="#ECF4F1" fontWeight="700">{n(done)}/{n(active.length)}</text>
+          </svg>
+        </div>
+        {active.slice(0, 4).map((m) => (
+          <div key={m.id} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--line)" }}>
+            <SlotIcon time={m.time} />
+            <div>
+              <b style={{ fontSize: 14 }}>{m.bn}</b>{" "}
+              {m.abx && <span className="chip a" style={{ fontSize: 10, padding: "1px 7px" }}>{t("অ্যান্টিবায়োটিক", "Antibiotic")}</span>}
+              <div style={{ fontSize: 11.5 }} className="muted">{fmt(m.time)} · {t(m.foodBn, m.foodEn)}</div>
+            </div>
+            <div className="sp" />
+            <button className={"chip" + (taken[m.id] ? "" : " n")} onClick={() => toggleTaken(m.id)} aria-pressed={!!taken[m.id]}>
+              {taken[m.id] ? t("✓ খেয়েছি", "✓ Taken") : t("বাকি", "Due")}
+            </button>
+          </div>
+        ))}
+        <Link href="/reminders/" className="btn o sm" style={{ marginTop: 8 }}><I n="alarm" /> {t("অ্যালার্ম দেখুন ও বদলান", "View and edit alarms")}</Link>
+      </div>
+    </>
+  );
+}
+
 function HomeBody() {
   const toast = useToast();
   const { t, n, lang } = useLang();
-  const { meds, taken, toggleTaken } = useAlarms();
-  const fmt = useFmtTime();
+  const { meds, taken } = useAlarms();
   const [who, setWho] = useState(FAMILY[0]);
   const [menu, setMenu] = useState(false);
   const [more, setMore] = useState(false);
@@ -44,9 +82,7 @@ function HomeBody() {
     window.addEventListener("sustho-for", read);
     return () => window.removeEventListener("sustho-for", read);
   }, []);
-  const active = meds.filter((m) => m.on);
-  const done = active.filter((m) => taken[m.id]).length;
-  const dash = active.length ? (done / active.length) * 94 : 0;
+  const left = meds.filter((m) => m.on && !taken[m.id]).length;
   const hour = new Date().getHours();
   const greet = hour < 12 ? t("শুভ সকাল", "Good morning") : hour < 17 ? t("শুভ দুপুর", "Good afternoon") : t("শুভ সন্ধ্যা", "Good evening");
   const init = (f: (typeof FAMILY)[number]) => (lang === "bn" ? f.init : f.initEn);
@@ -57,7 +93,6 @@ function HomeBody() {
         <div className="logo home-logo"><img src="/logo-mark.png" alt="Sustho" /></div>
         <b>Sustho</b>
         <AiTag />
-        <span>Heal • Connect • Thrive</span>
       </div>
       <div className="top home-top" style={{ position: "relative" }}>
         <button className="who" onClick={() => setMenu(!menu)} aria-expanded={menu}>
@@ -106,7 +141,7 @@ function HomeBody() {
           <div className="menu">
             <div className="small muted" style={{ padding: "4px 8px" }}>{t("কার জন্য দেখছেন?", "Who are you caring for?")}</div>
             {FAMILY.map((f) => (
-              <button key={f.id} className={f.id === who.id ? "on" : ""} onClick={() => { setWho(f); setMenu(false); }}>
+              <button key={f.id} className={f.id === who.id ? "on" : ""} onClick={() => { setWho(f); setMenu(false); setCaringFor(f.id); }}>
                 <div className="av" style={{ width: 30, height: 30, fontSize: init(f).length > 1 ? 9 : 13 }}>{init(f)}</div>
                 <div>
                   <b style={{ fontSize: 14 }}>{t(f.bn, f.en)}</b>
@@ -120,6 +155,15 @@ function HomeBody() {
           </div>
         )}
       </div>
+
+      {/* Emergency bar: 999 and the urgent services, always first */}
+      <div className="em-bar">
+        <a href="tel:999" className="em-btn em-999"><I n="phone" size={20} /><b>{t("৯৯৯", "999")}</b><small>{t("জরুরি কল", "Emergency")}</small></a>
+        <Link href="/ambulance/" className="em-btn"><I n="ambulance" size={20} /><b>{t("অ্যাম্বুলেন্স", "Ambulance")}</b></Link>
+        <Link href="/burn/" className="em-btn"><I n="flame" size={20} /><b>{t("বার্ন ইউনিট", "Burn unit")}</b></Link>
+        <Link href="/blood/" className="em-btn"><I n="droplet" size={20} /><b>{t("রক্ত", "Blood")}</b></Link>
+      </div>
+      <a href="tel:16263" className="em-line"><I n="phone" size={14} /> {t("স্বাস্থ্য পরামর্শ: ১৬২৬৩ (স্বাস্থ্য বাতায়ন, ২৪ ঘণ্টা)", "Health advice: 16263 (Shastho Batayon, 24 hours)")}</a>
 
       {/* Search with problem categories */}
       <HomeSearch />
@@ -142,22 +186,6 @@ function HomeBody() {
           </div>
         </Tilt>
       </Link>
-      <div className="row" style={{ margin: "-2px 14px 12px", gap: 8 }}>
-        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
-        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
-      </div>
-
-      {/* Emergency burn unit: its own section with its own logo */}
-      <Link href="/burn/" className="home-burn">
-        <BurnLogo size={54} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="row small" style={{ gap: 6, color: "#ffcfb3", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
-          <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.2 }}>{t("জরুরি বার্ন ইউনিট", "Emergency burn unit")}</div>
-          <div className="small" style={{ color: "#ffd9c4" }}>{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
-        </div>
-        <span style={{ color: "#ffb08a", fontSize: 22 }}>›</span>
-      </Link>
-
       {/* Rog Radar */}
       <Link href="/radar/" className="card" style={{ display: "block", background: "linear-gradient(90deg,#3A2A10,#1C1A10)", borderColor: "#5A4318", padding: "11px 14px" }}>
         <div className="row">
@@ -171,59 +199,41 @@ function HomeBody() {
         </div>
       </Link>
 
-      <div className="row" style={{ padding: "2px 18px 8px" }}>
-        <b style={{ fontSize: 16 }}>{t("কী করতে চান?", "What do you need?")}</b>
+      <div className="row" style={{ padding: "6px 18px 2px" }}>
+        <b style={{ fontSize: 17 }}>{t("সব সেবা", "Services")}</b>
         <div className="sp" />
-        <Link href="/services/" className="small" style={{ color: "var(--g)", fontWeight: 600 }}>{t("সব সেবা ›", "All services ›")}</Link>
+        <Link href="/services/" className="small" style={{ color: "var(--g)", fontWeight: 600, padding: "8px 0" }}>{t("সব দেখুন ›", "See all ›")}</Link>
       </div>
-      <div className="grid3 stagger">
-        {[
-          { href: "/prescription/", icon: "file", tone: "green", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription" },
-          { href: "/scan/", icon: "camera", tone: "blue", bn: "ওষুধ স্ক্যান", en: "Scan medicine" },
-          { href: "/reminders/", icon: "alarm", tone: "purple", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms" },
-          { href: "/radar/", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar" },
-          { href: "/serial/", icon: "steth", tone: "teal", bn: "ডাক্তার", en: "Doctor" },
-          { href: "/blood/", icon: "droplet", tone: "red", bn: "রক্ত দরকার", en: "Need blood" },
-        ].map((q) => (
-          <Link key={q.href} href={q.href} style={{ display: "block" }}>
-            <Tilt max={14} className={"tile tinted tone-" + q.tone}>
-              <div className={"ic z1 tone-" + q.tone}><I n={q.icon} size={20} /></div>
-              <div className="z1">{t(q.bn, q.en)}</div>
-            </Tilt>
-          </Link>
-        ))}
-      </div>
-
-      {/* Today's medicines, linked to the alarms */}
-      <div className="card">
-        <div className="row" style={{ marginBottom: 6 }}>
-          <div>
-            <b style={{ fontSize: 15 }}>{t("আজকের ওষুধ", "Today's medicines")}</b>
-            <div className="small muted">{done === active.length ? t("সব খাওয়া হয়েছে, দারুণ! ", "All taken, great! ") : t("খেলে টিক দিন · অ্যালার্ম চালু", "Tick when taken · alarms on")}</div>
-          </div>
-          <div className="sp" />
-          <svg width="48" height="48" viewBox="0 0 36 36" aria-label={`${done} / ${active.length}`}>
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#22362F" strokeWidth="4" />
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#22D39B" strokeWidth="4" strokeDasharray={`${dash} 94`} strokeLinecap="round" transform="rotate(-90 18 18)" style={{ transition: "stroke-dasharray .5s", filter: "drop-shadow(0 0 3px #22D39B)" }} />
-            <text x="18" y="22" textAnchor="middle" fontSize="10" fill="#ECF4F1" fontWeight="700">{n(done)}/{n(active.length)}</text>
-          </svg>
+      {GROUPS.map((g) => (
+        <section key={g.id} className="home-group" aria-label={t(g.l[0], g.l[1])}>
+          <h2 className="home-gh">{t(g.l[0], g.l[1])}</h2>
+          {g.id === "emergency" && (
+      <Link href="/burn/" className="home-burn">
+        <BurnLogo size={54} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="row small" style={{ gap: 6, color: "#ffcfb3", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
+          <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.2 }}>{t("জরুরি বার্ন ইউনিট", "Emergency burn unit")}</div>
+          <div className="small" style={{ color: "#ffd9c4" }}>{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
         </div>
-        {active.slice(0, 4).map((m) => (
-          <div key={m.id} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--line)" }}>
-            <SlotIcon time={m.time} />
-            <div>
-              <b style={{ fontSize: 14 }}>{m.bn}</b>{" "}
-              {m.abx && <span className="chip a" style={{ fontSize: 10, padding: "1px 7px" }}>{t("অ্যান্টিবায়োটিক", "Antibiotic")}</span>}
-              <div style={{ fontSize: 11.5 }} className="muted">{fmt(m.time)} · {t(m.foodBn, m.foodEn)}</div>
-            </div>
-            <div className="sp" />
-            <button className={"chip" + (taken[m.id] ? "" : " n")} onClick={() => toggleTaken(m.id)} aria-pressed={!!taken[m.id]}>
-              {taken[m.id] ? t("✓ খেয়েছি", "✓ Taken") : t("বাকি", "Due")}
-            </button>
+        <span style={{ color: "#ffb08a", fontSize: 22 }}>›</span>
+      </Link>
+          )}
+
+          <div className="grid3 stagger">
+            {g.items.filter((q) => !(g.id === "emergency" && q.href === "/burn/")).map((q) => (
+              <Link key={q.href + q.l[1]} href={q.href} style={{ display: "block" }}>
+                <Tilt max={14} className={"tile tinted tone-" + q.tone}>
+                  <div className={"ic z1 tone-" + q.tone}><I n={q.icon} size={20} /></div>
+                  <div className="z1">{t(q.l[0], q.l[1])}</div>
+                  {q.href === "/reminders/" && left > 0 && <span className="badge" style={{ top: 6, right: 8 }}>{n(left)}</span>}
+                </Tilt>
+              </Link>
+            ))}
           </div>
-        ))}
-        <Link href="/reminders/" className="btn o sm" style={{ marginTop: 8 }}><I n="alarm" /> {t("অ্যালার্ম দেখুন ও বদলান", "View and edit alarms")}</Link>
-      </div>
+          {g.id === "track" && <TodayMeds />}
+        </section>
+      ))}
+
       <div className="row" style={{ justifyContent: "center", paddingBottom: 8 }}><span className="demo">{t("ডেমো ডেটা · স্ট্যাটিক প্রোটোটাইপ", "Demo data · Static prototype")}</span></div>
     </>
   );

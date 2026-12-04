@@ -14,7 +14,7 @@ const SERVICE_FEE = 100;
 
 export default function NursePage() {
   return (
-    <Phone tab="services">
+    <Phone tab="home">
       <Body />
     </Phone>
   );
@@ -39,7 +39,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("বাসায় নার্স", "Home nurse")} back="/services/" />
+      <TopBack title={t("বাসায় নার্স", "Home nurse")} back="/" />
       <DemoNote />
       <SearchBox value={q} onChange={setQ} placeholder={t("নার্সের নাম খুঁজুন", "Search a nurse by name")} />
       <Pills items={NURSE_SVCS} value={svc} onChange={setSvc} label={t("সেবা", "Service")} />

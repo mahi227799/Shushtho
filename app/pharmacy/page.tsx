@@ -12,7 +12,7 @@ type Item = { med: string; ph: string; qty: number };
 
 export default function PharmacyPage() {
   return (
-    <Phone tab="services">
+    <Phone tab="home">
       <Body />
     </Phone>
   );
@@ -45,7 +45,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("ওষুধ বাসায়", "Medicine delivery")} back="/services/" />
+      <TopBack title={t("ওষুধ বাসায়", "Medicine delivery")} back="/" />
       <DemoNote />
       <SearchBox value={q} onChange={setQ} placeholder={t("ওষুধের নাম বা রোগ লিখুন", "Search medicine or condition")} />
       <Pills items={MED_CATS} value={cat} onChange={setCat} label={t("ধরন", "Category")} />

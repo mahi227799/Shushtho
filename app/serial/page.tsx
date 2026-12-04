@@ -19,7 +19,7 @@ const fee = (d: Doctor, m: Mode) => (m === "chamber" ? d.chamber : d[m]);
 
 export default function Serial() {
   return (
-    <Phone tab="services">
+    <Phone tab="doctors">
       <Body />
     </Phone>
   );
@@ -57,7 +57,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("ডাক্তার ও সিরিয়াল", "Doctors & serial")} back="/services/" />
+      <TopBack title={t("ডাক্তার ও সিরিয়াল", "Doctors & serial")} back="/" />
       <DemoNote />
 
       <div style={{ padding: "0 18px 8px", fontWeight: 700 }}>{t("কীভাবে ডাক্তার দেখাতে চান?", "How do you want to see the doctor?")}</div>

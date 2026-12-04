@@ -13,14 +13,16 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 
 | # | Route | Screen | What you can tap |
 |---|---|---|---|
-| 1 | `/` | Home | Family member switcher, বাং / EN switch, three-dot menu (sign in, settings, privacy, help, report a bug or issue), search bar with 12 problem categories (typed symptoms suggest a category, emergency words show a 999 prompt first), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
+| 1 | `/` | Home | Family member switcher, বাং / EN switch, three-dot menu (sign in, settings, privacy, help, report a bug or issue). A red emergency bar first (999, ambulance, burn unit, blood, plus the 16263 health line), then the search bar with 12 problem categories (typed symptoms suggest a category, emergency words show a 999 prompt first), the 3D "Tell us what happened" voice triage card and the Rog Radar banner. Below that, services in groups: Emergency (with the burn unit section and its own logo), Find care, Tests & medicine, Track my health (with today's medicines, linked to the alarms), Women & child, Money |
+| 1a | `/records/` | Records tab | Health vault (with the number of saved documents), prescription scanner, test reports, vaccine card, bills and receipts, health logs (sugar and BP, period tracker, medicine reminders), download or delete my data |
+| 1b | `/family/` | Family tab | Choose who the app is for (mother, father, me, child; older people and children get stricter checks), add a member (build phase), Probashi care with linked family members and their status, child vaccines, pregnancy care, emergency contact |
 | 1b | `/care/?c=` | Problem category | Heart, neuro (brain), gynae, medicine, child, burns, mental, bone and joint, skin, diabetes, ENT, eye. Each shows danger signs and 999 first where it applies, then only the matching specialists, hospitals equipped for it (cath lab, CT and neurologist, labour room, NICU / PICU, burn unit), usual tests with prices, and related services |
 | 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
 | 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 18 Bangladesh services with search and category filters, each opening its own screen: doctors and serial, ambulance, blood and organ donors, emergency burn unit, first aid, Rog Radar, home lab test, medicine delivery, cost comparison, Insurance Hub, pregnancy care, vaccine schedule, sugar and BP, home nurse, mental health, health vault, Probashi care, community clinic |
+| 7 | `/services/` | All services | 22 Bangladesh services with search and the same groups as Home (Emergency, Find care, Tests & medicine, Track my health, Women & child, Money, Records & family), each opening its own screen: doctors and serial, ambulance, blood and organ donors, emergency burn unit, first aid, Rog Radar, home lab test, medicine delivery, cost comparison, Insurance Hub, pregnancy care, vaccine schedule, sugar and BP, home nurse, mental health, health vault, Probashi care, community clinic |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
 | 7d | `/serial/` | Doctors and serial | The one doctor option (old `/doctors/` links redirect here, keeping their filters). Full doctor list with specialty, area, "sits today" and female filters; pick video call, audio call or chamber and see the fee for each; chamber days (week strip), hours, new and follow-up fees; book a call slot with payment, or take a chamber serial number (demo) |
 | 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
@@ -48,7 +50,7 @@ The first time the app opens, a **welcome screen** asks for the language, who th
 
 Every screen works in **বাংলা and English**. The choice is saved in the browser.
 
-On a laptop the patient screens show inside a phone frame, with a screen list on the left. On a phone they fill the screen like an app, with a fixed bottom bar and safe-area support for notched phones. The hospital dashboard is a full-width page that also stacks on small screens.
+On a laptop the patient screens show inside a phone frame, with a grouped screen list on the left (main screens, then the same service groups as Home). On a phone they fill the screen like an app, with safe-area support for notched phones. The fixed bottom bar has five tabs, Home, Doctors, Records, Family and Profile, with a raised SOS button in the middle, so emergency help stays one tap away on every screen. The hospital dashboard is a full-width page that also stacks on small screens.
 
 The 3D effects (tilting cards that follow the mouse or phone tilt, the 3D map, the spinning orb and capsule) are pure CSS, so they run on low-end Android phones without WebGL, and they switch off when the phone asks for reduced motion.
 
@@ -81,12 +83,14 @@ app/
   burn/page.tsx       7l. Emergency burn unit
   blood/ vaccine/ ncd/ nurse/ probashi/ cost/ insurance/   7m to 7s. Service screens
   period/page.tsx     7t. Period tracker (Gynae)
+  records/page.tsx    1a. Records tab
+  family/page.tsx     1b. Family tab
   radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
   login/page.tsx      10. Sign in / create account
   settings/page.tsx   11. Settings
 components/
-  Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
+  Phone.tsx           Phone frame, bottom tabs with SOS, grouped screen list, language switch, toast, alarm overlay
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
   Icon.tsx            Lucide line icons and the morning/noon/night icon
   Providers.tsx       Language + alarm providers
@@ -109,6 +113,8 @@ lib/
   i18n.tsx            বাংলা / English switch and number formatting
   alarms.tsx          Medicine schedule, alarm clock, sound, vibration, notifications
   demo.ts             Demo doctors, psychologists, labs, pharmacies, medicines, ambulances and clinics (all made up)
+  nav.ts              Bottom tabs and service groups, shared by Home, the side panel and All services
+  family.ts           Demo family for the "who are you caring for" switcher
   categories.ts       Problem categories, search words, emergency words, demo hospitals and what they can do
   location.ts         Divisions, districts and areas for the location picker
   account.ts          Demo account kept in the browser (no server, no password stored)

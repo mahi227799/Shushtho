@@ -17,7 +17,7 @@ type MyDonor = { id: string; name: string; phone: string; group: Group; area: nu
 
 export default function Blood() {
   return (
-    <Phone tab="services">
+    <Phone tab="home">
       <Body />
     </Phone>
   );
@@ -28,7 +28,7 @@ function Body() {
   const [tab, setTab] = useState<"blood" | "organ">("blood");
   return (
     <>
-      <TopBack title={t("রক্ত ও অঙ্গদাতা", "Blood & organ donors")} back="/services/" />
+      <TopBack title={t("রক্ত ও অঙ্গদাতা", "Blood & organ donors")} back="/" />
       <DemoNote />
       <Tabs items={[{ id: "blood", l: ["রক্ত", "Blood"], icon: "droplet" }, { id: "organ", l: ["অঙ্গ", "Organs"], icon: "bean" }]} value={tab} onChange={setTab} />
       {tab === "blood" ? <BloodTab /> : <OrganTab />}

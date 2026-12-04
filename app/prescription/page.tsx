@@ -60,7 +60,7 @@ const SLOTS = [
 
 export default function Prescription() {
   return (
-    <Phone tab="scan">
+    <Phone tab="records">
       <Body />
     </Phone>
   );
