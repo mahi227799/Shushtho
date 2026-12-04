@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { useT } from "@/components/Dir";
+import { AiTag } from "@/components/AiTag";
 import { initials, readAccount, saveAccount, useAccount, validBdPhone, validEmail, type Account } from "@/lib/account";
 
 const DEMO_CODE = "123456";
@@ -73,6 +74,7 @@ function Body() {
       <TopBack title={mode === "signin" ? t("সাইন ইন", "Sign in") : t("অ্যাকাউন্ট খুলুন", "Create account")} />
       <div style={{ padding: "4px 18px 16px", textAlign: "center" }}>
         <div className="logo" style={{ width: 72, height: 72, margin: "0 auto 10px", borderRadius: 20 }}><img src="/logo-mark.png" alt="Sustho" /></div>
+        <AiTag style={{ marginBottom: 8 }} />
         <div style={{ fontSize: 20, fontWeight: 800 }}>{mode === "signin" ? t("আবার স্বাগতম", "Welcome back") : t("সুস্থ তে যোগ দিন", "Join Sustho")}</div>
         <div className="small muted">{t("পরিবারের ওষুধ, রিপোর্ট ও ডাক্তার এক জায়গায়", "Your family's medicines, reports and doctors in one place")}</div>
       </div>

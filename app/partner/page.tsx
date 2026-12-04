@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { LangSwitch } from "@/components/Phone";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
+import { AiTag } from "@/components/AiTag";
 
 type T2 = [string, string];
 type Alert = { id: number; tone: "r" | "a"; tag: T2; who: T2; detail: T2; secs: number; status: "new" | "accepted" | "redirected" };
@@ -55,6 +56,7 @@ export default function Partner() {
           <div>
             <b>Sustho Partner</b>
             <div className="muted" style={{ fontSize: 11 }}>{t("সেবা নিউরো হাসপাতাল", "Sheba Neuro Hospital")}</div>
+            <AiTag style={{ marginTop: 4 }} />
           </div>
         </div>
         {NAV.map((x, i) => (

@@ -11,6 +11,7 @@ import { I, SlotIcon } from "@/components/Icon";
 import { BurnLogo } from "@/components/BurnLogo";
 import { HomeSearch } from "@/components/HomeSearch";
 import { initials, saveAccount, useAccount } from "@/lib/account";
+import { AiTag } from "@/components/AiTag";
 
 const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
@@ -55,6 +56,7 @@ function HomeBody() {
       <div className="home-brand">
         <div className="logo home-logo"><img src="/logo-mark.png" alt="Sustho" /></div>
         <b>Sustho</b>
+        <AiTag />
         <span>Heal • Connect • Thrive</span>
       </div>
       <div className="top home-top" style={{ position: "relative" }}>

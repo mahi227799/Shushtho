@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
+import { AiTag } from "@/components/AiTag";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { Pill3D } from "./Fx";
 import { ONBOARD_EVENT, Onboarding } from "./Onboarding";
@@ -62,6 +63,7 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
             <div>
               <h1>Sustho</h1>
               <div className="muted small">{t("সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়", "Right hospital, right medicine, simple Bangla")}</div>
+              <AiTag style={{ marginTop: 6 }} />
             </div>
           </div>
           <LangSwitch />

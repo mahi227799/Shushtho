@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { useLang, type Lang } from "@/lib/i18n";
+import { AiTag } from "@/components/AiTag";
 import { useAlarms } from "@/lib/alarms";
 import { I } from "@/components/Icon";
 
@@ -50,6 +51,7 @@ export function Onboarding() {
       {step === 0 && (
         <div className="ob-step" key="s0">
           <div className="logo-card"><img src="/logo-full.png" alt="Sustho: Heal, Connect, Thrive" /></div>
+          <AiTag both style={{ marginTop: 10 }} />
           <div style={{ fontSize: 26, fontWeight: 700, marginTop: 18 }}>সুস্থ · Sustho</div>
           <div className="muted" style={{ marginTop: 4 }}>সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়</div>
           <div className="muted small">The right hospital, the right medicine</div>
