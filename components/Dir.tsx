@@ -134,7 +134,7 @@ export function PayChips({ methods }: { methods: readonly Pay[] }) {
 
 export function Stars({ v }: { v: number }) {
   const { n } = useT();
-  return <span className="row" style={{ gap: 3, color: "#ffc76b", fontSize: 12, fontWeight: 700 }}><I n="star" size={13} />{n(v.toFixed(1))}</span>;
+  return <span className="row" style={{ gap: 3, color: "var(--star)", fontSize: 12, fontWeight: 700 }}><I n="star" size={13} />{n(v.toFixed(1))}</span>;
 }
 
 export function Empty() {

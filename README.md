@@ -43,8 +43,8 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 | 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
-| 11 | `/settings/` | Settings | Profile (name, phone, email, gender, birth date, blood group, district, emergency contact), language, notifications, privacy toggles, download or delete my data, short privacy policy, helplines and FAQ, report a bug, report an issue, my reports, about and sign out |
-| 12 | `/profile/` | Profile (bottom bar) | Account card with edit, or sign in / create account; links to settings, privacy, help and helplines, report a bug, report an issue; sign out |
+| 11 | `/settings/` | Settings | Profile (name, phone, email, gender, birth date, blood group, district, emergency contact), language, theme (dark or light green), notifications, privacy toggles, download or delete my data, short privacy policy, helplines and FAQ, report a bug, report an issue, my reports, about and sign out |
+| 12 | `/profile/` | Profile (bottom bar) | Account card with edit, or sign in / create account; Dark / Light theme switch (light mode is light green, dark is the default, the choice stays on the phone); links to settings, privacy, help and helplines, report a bug, report an issue; sign out |
 
 The first time the app opens, a **welcome screen** asks for the language, who the app is for (myself, mother, father, child) and offers to turn on alarm notifications. It shows once; "Replay welcome screen" in the laptop side panel shows it again.
 
@@ -128,6 +128,7 @@ lib/
   vax.ts              EPI schedule and dose status shared by the vaccine card and the Child tab
   hospsearch.ts       Tests catalogue and places with hours and prices for the Thik Hospital search (all made up)
   store.ts            Small helpers to keep screen data in the browser and work with dates
+  theme.ts            Dark or light green theme: saved choice, applied before the page paints
 ```
 
 ## Run locally

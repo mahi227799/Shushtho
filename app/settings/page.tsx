@@ -5,7 +5,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LangSwitch, Phone, TopBack, useToast } from "@/components/Phone";
+import { LangSwitch, Phone, ThemeSwitch, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { Sheet, useT, type L } from "@/components/Dir";
 import { initials, useAccount, validBdPhone, validEmail, type Account } from "@/lib/account";
@@ -95,7 +95,7 @@ function Body() {
       <TopBack title={t("সেটিংস", "Settings")} back="/profile/" />
 
       {/* profile header */}
-      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(17,28,25,.9))", borderColor: "rgba(34,211,155,.3)" }}>
+      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(34,211,155,.3)" }}>
         {ready && acc ? (
           <div className="row">
             <div className="av" style={{ width: 56, height: 56, fontSize: 22 }}>{initials(acc.name)}</div>
@@ -132,6 +132,7 @@ function Body() {
       <div className="set-group">
         <h3>{t("অ্যাপ", "APP")}</h3>
         <Row icon="globe" tone="teal" title={t("ভাষা", "Language")} right={<LangSwitch compact />} />
+        <Row icon="sun" tone="amber" title={t("থিম", "Theme")} sub={t("ডার্ক বা হালকা সবুজ", "Dark or light green")} right={<ThemeSwitch />} />
         <Row icon="bell" tone="purple" title={t("নোটিফিকেশন", "Notifications")} sub={t("ওষুধের সময়, সিরিয়াল, রিপোর্ট", "Medicine times, serials, reports")} right={<Toggle on={prefs.notif} onChange={(v) => setPref("notif", v)} label={t("নোটিফিকেশন", "Notifications")} />} />
         <Row icon="alarm" tone="amber" title={t("ওষুধের অ্যালার্ম", "Medicine alarms")} href="/reminders/" />
       </div>
@@ -360,7 +361,7 @@ function ReportsSheet({ reports, onClose }: { reports: Report[]; onClose: () => 
       {reports.map((r) => (
         <div key={r.id} className="card" style={{ margin: "0 0 8px", background: "var(--s2)", padding: 12 }}>
           <div className="row" style={{ gap: 8 }}>
-            <I n={r.kind === "bug" ? "bug" : "flag"} size={16} style={{ color: r.kind === "bug" ? "var(--a)" : "#c4a5ff" }} />
+            <I n={r.kind === "bug" ? "bug" : "flag"} size={16} style={{ color: r.kind === "bug" ? "var(--a)" : "var(--purple-t)" }} />
             <b style={{ flex: 1, fontSize: 13.5 }}>{r.topic}</b>
             <span className="chip n" style={{ fontSize: 10.5 }}>{t("অপেক্ষায়", "Waiting")}</span>
           </div>

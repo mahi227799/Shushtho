@@ -119,7 +119,7 @@ function Body() {
     <>
       <TopBack title={t("হেলথ ভল্ট", "Health vault")} back="/services/" />
       <SearchBox value={q} onChange={setQ} placeholder={t("ডকুমেন্ট খুঁজুন", "Search documents")} />
-      <div className="card" style={{ background: "linear-gradient(135deg, rgba(185,200,195,.1), rgba(17,28,25,.9))" }}>
+      <div className="card" style={{ background: "linear-gradient(135deg, rgba(185,200,195,.1), rgba(var(--fade-rgb),.9))" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-slate"><I n="lock" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>

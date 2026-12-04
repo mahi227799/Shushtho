@@ -90,7 +90,7 @@ export default function Triage() {
 
   return (
     <Phone tab="sos" nav={false}>
-      <div style={{ minHeight: "100%", background: "radial-gradient(90% 40% at 50% 22%,#3A0D16 0%,#08110F 70%)" }}>
+      <div style={{ minHeight: "100%", background: "var(--triage-bg)" }}>
         <div className="top">
           <Link href="/" className="back" aria-label={t("ফিরে যান", "Go back")}>‹</Link>
           <span className="chip r">● {t("জরুরি মোড", "Emergency mode")}</span>
@@ -128,7 +128,7 @@ export default function Triage() {
 
         {res && (
           <div style={{ margin: "0 14px 12px" }}>
-            <Tilt key={res.title[0]} max={8} className="card fade-in" style={{ margin: 0, background: res.tone === "r" ? "linear-gradient(135deg,#3A1219,#1A0D10)" : "linear-gradient(135deg,#3A2A10,#1C170E)", borderColor: res.tone === "r" ? "#6A1E2A" : "#6A4E1C" }}>
+            <Tilt key={res.title[0]} max={8} className="card fade-in" style={{ margin: 0, background: res.tone === "r" ? "var(--danger-bg)" : "var(--warn-bg)", borderColor: res.tone === "r" ? "var(--danger-line)" : "var(--warn-line)" }}>
               <div className="row z1">
                 <span className={"chip " + (res.tone === "r" ? "solid-r" : "a")}>{t(...res.level)}</span>
                 <div className="sp" />

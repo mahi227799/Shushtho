@@ -91,7 +91,7 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
 
   if (phase === "review")
     return (
-      <div className="card fade-in" style={{ borderColor: "#1e6b52" }}>
+      <div className="card fade-in" style={{ borderColor: "var(--ok-line)" }}>
         <div className="row" style={{ marginBottom: 8 }}>
           <span className="ic tone-green"><I n="file" /></span>
           <div style={{ flex: 1 }}>
@@ -112,7 +112,7 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
           </label>
         ))}
 
-        <div style={{ marginTop: 6, background: "linear-gradient(135deg,#3A2A10,#1C170E)", border: "1px solid #6A4E1C", borderRadius: 14, padding: 10 }}>
+        <div style={{ marginTop: 6, background: "var(--warn-bg)", border: "1px solid var(--warn-line)", borderRadius: 14, padding: 10 }}>
           <div className="row">
             <span style={{ fontSize: 18 }}><I n="warn" /></span>
             <div style={{ flex: 1 }}>
@@ -139,7 +139,7 @@ export function RxScanner({ onAdd }: { onAdd: (meds: RxMed[]) => void }) {
   return (
     <div style={{ margin: "0 14px 12px" }}>
       {phase === "done" && (
-        <div className="card fade-in" style={{ margin: "0 0 10px", background: "var(--gd)", borderColor: "#1e6b52" }}>
+        <div className="card fade-in" style={{ margin: "0 0 10px", background: "var(--gd)", borderColor: "var(--ok-line)" }}>
           <div className="row">
             <span className="ic tone-green">✓</span>
             <div style={{ flex: 1 }}>

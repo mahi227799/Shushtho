@@ -68,7 +68,7 @@ function CategoryView({ cat }: { cat: Category }) {
 
   return (
     <div className="fade-in">
-      <div className={"card tone-" + cat.tone} style={{ background: "linear-gradient(135deg, var(--tb), rgba(17,28,25,.9) 80%)", borderColor: "var(--tl)" }}>
+      <div className={"card tone-" + cat.tone} style={{ background: "linear-gradient(135deg, var(--tb), rgba(var(--fade-rgb),.9) 80%)", borderColor: "var(--tl)" }}>
         <div className="row">
           <span className="ic" style={{ width: 54, height: 54 }}><I n={cat.icon} size={28} /></span>
           <div style={{ flex: 1 }}>
@@ -83,7 +83,7 @@ function CategoryView({ cat }: { cat: Category }) {
           <div className="card redcard">
             <div className="row" style={{ marginBottom: 8 }}><span className="ic tone-red"><I n="warn" size={20} /></span><b style={{ flex: 1 }}>{tt(cat.red.title)}</b></div>
             <ul className="info-list">{cat.red.signs.map((s) => <li key={s[1]}>{tt(s)}</li>)}</ul>
-            <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "#ffd2b8" }}>{t("সাহায্য আসা পর্যন্ত", "Until help arrives")}</div>
+            <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "var(--warm-t)" }}>{t("সাহায্য আসা পর্যন্ত", "Until help arrives")}</div>
             <ol className="info-list">{cat.red.now.map((s) => <li key={s[1]}>{tt(s)}</li>)}</ol>
           </div>
           <EmergencyCalls />

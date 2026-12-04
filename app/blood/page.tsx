@@ -333,7 +333,7 @@ function OrganTab() {
   const list = ORGAN_HOSPS.filter((h) => organ === "all" || h.organs.includes(organ));
   return (
     <>
-      <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(107,165,255,.14), rgba(17,28,25,.9))", borderColor: "rgba(107,165,255,.35)" }}>
+      <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(107,165,255,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(107,165,255,.35)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-blue"><I n="shieldok" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>

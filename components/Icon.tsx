@@ -30,6 +30,6 @@ export function I({ n, size = 18, stroke = 1.9, className, style }: { n: string;
 export function SlotIcon({ time, size = 18 }: { time: string; size?: number }) {
   const h = Number(time.split(":")[0]);
   const n = h < 11 ? "sun" : h < 17 ? "cloudsun" : "moon";
-  const color = h < 11 ? "var(--a)" : h < 17 ? "#FFD27A" : "var(--p)";
+  const color = h < 11 ? "var(--a)" : h < 17 ? "var(--star)" : "var(--p)";
   return <I n={n} size={size} style={{ color }} />;
 }

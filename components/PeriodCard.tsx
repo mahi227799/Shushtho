@@ -27,7 +27,7 @@ export function PeriodCard() {
       <span className="ic" style={{ width: 50, height: 50 }}><I n="calheart" size={26} /></span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <b style={{ fontSize: 16 }}>{t("মাসিক ট্র্যাকার", "Period tracker")}</b>
-        <div className="small" style={{ color: "#ffc2de" }}>{info ? info.line : t("ক্যালেন্ডার, রিমাইন্ডার ও চক্রের হিসাব", "Calendar, reminders and cycle check")}</div>
+        <div className="small" style={{ color: "var(--pink-t)" }}>{info ? info.line : t("ক্যালেন্ডার, রিমাইন্ডার ও চক্রের হিসাব", "Calendar, reminders and cycle check")}</div>
         {info && (info.demo || info.flag) && (
           <div className="row" style={{ gap: 6, marginTop: 4 }}>
             {info.flag && <span className="chip a" style={{ fontSize: 10.5, padding: "2px 7px" }}>{t("ডাক্তারকে দেখানোর মতো বিষয় আছে", "Something to show a doctor")}</span>}

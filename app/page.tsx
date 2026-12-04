@@ -91,7 +91,7 @@ function HomeBody() {
 
       {/* SOS hero with 3D orb */}
       <Link href="/triage/" style={{ display: "block", margin: "4px 14px 12px" }}>
-        <Tilt max={12} className="card" style={{ margin: 0, background: "radial-gradient(120% 140% at 85% 20%,#FF5A6C 0%,#B5172D 55%,#5A0A16 100%)", border: "none", padding: 18, overflow: "hidden", boxShadow: "0 18px 40px rgba(181,23,45,.35)" }}>
+        <Tilt max={12} className="card on-dark" style={{ margin: 0, background: "radial-gradient(120% 140% at 85% 20%,#FF5A6C 0%,#B5172D 55%,#5A0A16 100%)", border: "none", padding: 18, overflow: "hidden", boxShadow: "0 18px 40px rgba(181,23,45,.35)" }}>
           <div className="row">
             <div className="z1">
               <div style={{ fontSize: 12, opacity: 0.85, fontWeight: 600 }}>{t("জরুরি সাহায্য · ২৪/৭", "Emergency help · 24/7")}</div>
@@ -116,15 +116,15 @@ function HomeBody() {
       <Link href="/burn/" className="home-burn">
         <BurnLogo size={54} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="row small" style={{ gap: 6, color: "#ffcfb3", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
+          <div className="row small" style={{ gap: 6, color: "var(--warm-t)", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ বেড (ডেমো)", "Live beds (demo)")}</div>
           <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.2 }}>{t("জরুরি বার্ন ইউনিট", "Emergency burn unit")}</div>
-          <div className="small" style={{ color: "#ffd9c4" }}>{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
+          <div className="small" style={{ color: "var(--warm-t)" }}>{t("খালি বেড, বিশেষজ্ঞ, পোড়ার প্রাথমিক চিকিৎসা", "Free beds, specialists, burn first aid")}</div>
         </div>
-        <span style={{ color: "#ffb08a", fontSize: 22 }}>›</span>
+        <span style={{ color: "var(--warm-t)", fontSize: 22 }}>›</span>
       </Link>
 
       {/* Rog Radar */}
-      <Link href="/radar/" className="card" style={{ display: "block", background: "linear-gradient(90deg,#3A2A10,#1C1A10)", borderColor: "#5A4318", padding: "11px 14px" }}>
+      <Link href="/radar/" className="card" style={{ display: "block", background: "var(--warn-bg)", borderColor: "var(--warn-line)", padding: "11px 14px" }}>
         <div className="row">
           <span className="ic tone-amber" style={{ width: 34, height: 34, fontSize: 16 }}><I n="radar" /></span>
           <div>
@@ -168,9 +168,9 @@ function HomeBody() {
           </div>
           <div className="sp" />
           <svg width="48" height="48" viewBox="0 0 36 36" aria-label={`${done} / ${active.length}`}>
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#22362F" strokeWidth="4" />
-            <circle cx="18" cy="18" r="15" fill="none" stroke="#22D39B" strokeWidth="4" strokeDasharray={`${dash} 94`} strokeLinecap="round" transform="rotate(-90 18 18)" style={{ transition: "stroke-dasharray .5s", filter: "drop-shadow(0 0 3px #22D39B)" }} />
-            <text x="18" y="22" textAnchor="middle" fontSize="10" fill="#ECF4F1" fontWeight="700">{n(done)}/{n(active.length)}</text>
+            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--ring-track)" strokeWidth="4" />
+            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--g)" strokeWidth="4" strokeDasharray={`${dash} 94`} strokeLinecap="round" transform="rotate(-90 18 18)" style={{ transition: "stroke-dasharray .5s", filter: "drop-shadow(0 0 3px #22D39B)" }} />
+            <text x="18" y="22" textAnchor="middle" fontSize="10" fill="var(--t)" fontWeight="700">{n(done)}/{n(active.length)}</text>
           </svg>
         </div>
         {active.slice(0, 4).map((m) => (

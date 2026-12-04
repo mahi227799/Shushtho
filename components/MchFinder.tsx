@@ -22,7 +22,7 @@ const GROUP: Record<Who, { icon: string; tone: string; l: L; warn: L }> = {
 export function SeeDoctorNote({ who }: { who: Who }) {
   const { tt } = useT();
   return (
-    <div className="demo-note" style={{ fontSize: 13, color: "#ffd591" }}>
+    <div className="demo-note" style={{ fontSize: 13, color: "var(--note-t)" }}>
       <I n="warn" size={16} />
       <span>{tt(GROUP[who].warn)}</span>
     </div>

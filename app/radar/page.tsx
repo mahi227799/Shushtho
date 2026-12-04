@@ -160,7 +160,7 @@ function Body() {
           <i style={{ left: "62%", top: "30%" }} /><i style={{ left: "35%", top: "58%", animationDelay: ".8s" }} /><i style={{ left: "70%", top: "66%", animationDelay: "1.6s" }} />
         </div>
         <div style={{ flex: 1 }}>
-          <div className="small" style={{ color: "#9ff0d3", fontWeight: 600 }}>{t("এই সপ্তাহে", "This week")} · {tt(DIVS[div])}</div>
+          <div className="small" style={{ color: "var(--mint-t)", fontWeight: 600 }}>{t("এই সপ্তাহে", "This week")} · {tt(DIVS[div])}</div>
           <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>{t(`${n(rising)}টি রোগ বাড়ছে`, `${rising} diseases rising`)}</div>
           <div className="small muted">{t("নিচে দেখুন, বা নিজের লক্ষণ মিলিয়ে দেখুন", "See below, or compare your own symptoms")}</div>
         </div>
@@ -214,7 +214,7 @@ function Body() {
         <div className="fade-in">
           {checked && urgent && (
             <>
-              <div className="card fade-in" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
+              <div className="card fade-in on-dark" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
                 <div className="row" style={{ fontWeight: 700 }}><I n="siren" size={18} />{t("এখনই হাসপাতালে যান বা ৯৯৯ এ কল করুন", "Go to hospital now or call 999")}</div>
                 <ul style={{ margin: "8px 0 0 20px", fontSize: 14, lineHeight: 1.5 }}>
                   {redHits.map((s) => <li key={s.id}>{tt(s.l)}</li>)}
@@ -229,7 +229,7 @@ function Body() {
           {checked && (
             <div className="fade-in">
               {seeToday && (
-                <div className="card" style={{ background: "linear-gradient(135deg,#3A2A10,#1C170E)", borderColor: "#6A4E1C" }}>
+                <div className="card" style={{ background: "var(--warn-bg)", borderColor: "var(--warn-line)" }}>
                   <div className="row" style={{ color: "var(--a)", fontWeight: 700 }}><I n="warn" size={18} />{t("আজই ডাক্তার দেখান", "See a doctor today")}</div>
                   <div className="small muted" style={{ marginTop: 4 }}>{vulnerable ? t("শিশু, গর্ভবতী, বয়স্ক বা দীর্ঘ রোগ থাকলে দেরি করবেন না", "Do not wait for children, pregnancy, older people or long-term illness") : t("৩ দিনের বেশি জ্বর", "Fever for more than 3 days")}</div>
                 </div>

@@ -227,7 +227,7 @@ function Body() {
         </div>
 
         {/* Red flags first (rules.md 2.2) */}
-        <div className="card" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
+        <div className="card on-dark" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
           <div className="row" style={{ fontWeight: 700, fontSize: 15 }}><I n="siren" size={18} />{t("এখনই ৯৯৯ এ কল করুন যদি:", "Call 999 now if:")}</div>
           <ul style={{ margin: "8px 0 0 20px", fontSize: 14, lineHeight: 1.5 }}>
             {open.red.map((r, i) => <li key={i}>{tt(r)}</li>)}
@@ -239,13 +239,13 @@ function Body() {
         <div className="card" style={{ padding: "6px 14px" }}>
           {open.steps.map((s, i) => (
             <div key={i} className="row" style={{ alignItems: "flex-start", padding: "10px 0", borderBottom: i < open.steps.length - 1 ? "1px solid var(--line)" : "none" }}>
-              <span style={{ width: 30, height: 30, borderRadius: 10, flexShrink: 0, display: "grid", placeItems: "center", fontWeight: 700, background: "var(--gd)", color: "var(--g)", border: "1px solid #1e6b52" }}>{n(i + 1)}</span>
+              <span style={{ width: 30, height: 30, borderRadius: 10, flexShrink: 0, display: "grid", placeItems: "center", fontWeight: 700, background: "var(--gd)", color: "var(--g)", border: "1px solid var(--ok-line)" }}>{n(i + 1)}</span>
               <div style={{ fontSize: 14.5, lineHeight: 1.5 }}>{tt(s)}</div>
             </div>
           ))}
         </div>
 
-        <div className="card" style={{ background: "linear-gradient(135deg,#3A2A10,#1C170E)", borderColor: "#6A4E1C" }}>
+        <div className="card" style={{ background: "var(--warn-bg)", borderColor: "var(--warn-line)" }}>
           <div className="row" style={{ color: "var(--a)", fontWeight: 700, fontSize: 15 }}><I n="ban" size={18} />{t("যা করবেন না", "Do not")}</div>
           <ul style={{ margin: "8px 0 0 20px", fontSize: 14, lineHeight: 1.5 }}>
             {open.dont.map((d, i) => <li key={i}>{tt(d)}</li>)}
@@ -264,7 +264,7 @@ function Body() {
       </div>
       <div className="muted small" style={{ padding: "0 18px 10px" }}>{t("ডাক্তার আসার আগে বা হাসপাতালে যাওয়ার পথে কী করবেন, ধাপে ধাপে।", "What to do before medical help arrives, step by step.")}</div>
 
-      <div className="card" style={{ background: "linear-gradient(135deg,#3A1219,#1A0D10)", borderColor: "#6A1E2A", padding: "12px 14px" }}>
+      <div className="card" style={{ background: "var(--danger-bg)", borderColor: "var(--danger-line)", padding: "12px 14px" }}>
         <div className="row">
           <span className="ic tone-red"><I n="siren" size={20} /></span>
           <div style={{ flex: 1 }}>

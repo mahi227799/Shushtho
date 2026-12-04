@@ -79,7 +79,7 @@ function PlansTab({ onUse }: { onUse: (p: Plan) => void }) {
 
   return (
     <>
-      <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(17,28,25,.92))", borderColor: "rgba(34,211,155,.35)" }}>
+      <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.92))", borderColor: "rgba(34,211,155,.35)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-green"><I n="shieldok" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>
@@ -320,7 +320,7 @@ function MineTab({ policy, setPolicy, goClaims }: { policy: Policy | null; setPo
 
   return (
     <>
-      <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, #0f5a46, #0b2c3d 70%)", borderColor: "rgba(34,211,155,.45)", boxShadow: "0 14px 34px rgba(0,0,0,.35)" }}>
+      <div className="card on-dark" style={{ marginTop: 0, background: "linear-gradient(135deg, #0f5a46, #0b2c3d 70%)", borderColor: "rgba(34,211,155,.45)", boxShadow: "0 14px 34px rgba(0,0,0,.35)" }}>
         <div className="row">
           <span style={{ flex: 1 }}><span className="small" style={{ opacity: 0.8 }}>{insurer}</span><b style={{ display: "block", fontSize: 18 }}>{name}</b></span>
           {plan && <span className="chip" style={{ background: "rgba(255,255,255,.14)", color: "#fff" }}><I n="shieldok" size={12} /> {t("ক্যাশলেস", "Cashless")}</span>}

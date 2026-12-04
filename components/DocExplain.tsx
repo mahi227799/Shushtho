@@ -137,7 +137,7 @@ function RxExplain({ date, child }: { date: string; child: boolean }) {
 
       <div style={{ fontWeight: 700, margin: "4px 0 6px" }}>{t("কোন ওষুধ কীসের জন্য", "Which medicine is for what")}</div>
       {RX.meds.map((m) => (
-        <div key={m.brand} className={"card tone-" + (m.abx ? "amber" : "green")} style={{ margin: "0 0 8px", background: "linear-gradient(90deg, var(--tb), rgba(17,28,25,.6))", borderColor: "var(--tl)" }}>
+        <div key={m.brand} className={"card tone-" + (m.abx ? "amber" : "green")} style={{ margin: "0 0 8px", background: "linear-gradient(90deg, var(--tb), rgba(var(--fade-rgb),.6))", borderColor: "var(--tl)" }}>
           <div className="row" style={{ alignItems: "flex-start" }}>
             <span className="ic"><I n="pill" size={18} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -227,7 +227,7 @@ function ReportExplain({ date, child }: { date: string; child: boolean }) {
 
       <div style={{ fontWeight: 700, margin: "4px 0 6px" }}>{tt(REPORT.test)}</div>
       {[...REPORT.results].sort((a, b) => Number(a.lv === "ok") - Number(b.lv === "ok")).map((r) => (
-        <div key={r.name[1]} className={"card tone-" + LV[r.lv].tone} style={{ margin: "0 0 8px", background: "linear-gradient(90deg, var(--tb), rgba(17,28,25,.6))", borderColor: "var(--tl)" }}>
+        <div key={r.name[1]} className={"card tone-" + LV[r.lv].tone} style={{ margin: "0 0 8px", background: "linear-gradient(90deg, var(--tb), rgba(var(--fade-rgb),.6))", borderColor: "var(--tl)" }}>
           <div className="row" style={{ gap: 6, alignItems: "flex-start" }}>
             <div style={{ flex: 1 }}>
               <b>{tt(r.name)}</b>

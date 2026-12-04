@@ -124,9 +124,9 @@ function Body() {
         <div className="row">
           <BurnLogo size={58} />
           <div style={{ flex: 1 }}>
-            <div className="row small" style={{ gap: 6, color: "#ffcfb3", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ (ডেমো)", "Live (demo)")} · {ago < 3 ? t("এইমাত্র আপডেট", "updated just now") : t(`${n(ago)} সেকেন্ড আগে`, `${ago}s ago`)}</div>
+            <div className="row small" style={{ gap: 6, color: "var(--warm-t)", fontWeight: 700 }}><span className="live-dot" /> {t("লাইভ (ডেমো)", "Live (demo)")} · {ago < 3 ? t("এইমাত্র আপডেট", "updated just now") : t(`${n(ago)} সেকেন্ড আগে`, `${ago}s ago`)}</div>
             <div style={{ fontSize: 21, fontWeight: 800, lineHeight: 1.2 }}>{t(`সারা দেশে ${n(totWard)}টি বার্ন বেড খালি`, `${totWard} burn beds free nationwide`)}</div>
-            <div className="small" style={{ color: "#ffd9c4" }}>{t(`বার্ন আইসিইউ খালি: ${n(totIcu)}টি`, `Burn ICU beds free: ${totIcu}`)} · <I n="pin" size={12} /> {tt(here.short)}</div>
+            <div className="small" style={{ color: "var(--warm-t)" }}>{t(`বার্ন আইসিইউ খালি: ${n(totIcu)}টি`, `Burn ICU beds free: ${totIcu}`)} · <I n="pin" size={12} /> {tt(here.short)}</div>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@ function Body() {
         <ul className="info-list">{RED.map((r) => <li key={r[1]}>{tt(r)}</li>)}</ul>
       </div>
       <EmergencyCalls />
-      <div className="card" style={{ background: "linear-gradient(135deg, rgba(255,77,97,.12), rgba(17,28,25,.9))", borderColor: "rgba(255,77,97,.3)" }}>
+      <div className="card" style={{ background: "linear-gradient(135deg, rgba(255,77,97,.12), rgba(var(--fade-rgb),.9))", borderColor: "rgba(255,77,97,.3)" }}>
         <div className="row" style={{ marginBottom: 10 }}>
           <span className="ic tone-red"><I n="ambulance" size={20} /></span>
           <div style={{ flex: 1 }}><b>{t("অ্যাম্বুলেন্স লাইন", "Ambulance line")}</b><div className="small muted">{t("৯৯৯ এ ফ্রি সরকারি অ্যাম্বুলেন্স, বা বার্ন রোগীর জন্য অক্সিজেনসহ অ্যাম্বুলেন্স", "Free government ambulance on 999, or an ambulance with oxygen for burn patients")}</div></div>
@@ -163,7 +163,7 @@ function Body() {
             <button className={"pill" + (icuOnly ? " on" : "")} onClick={() => setIcuOnly(!icuOnly)} aria-pressed={icuOnly}>{t("আইসিইউ খালি", "ICU free")}</button>
             <button className={"pill" + (kids ? " on" : "")} onClick={() => setKids(!kids)} aria-pressed={kids}>{t("শিশু", "Children")}</button>
           </div>
-          {far && <div className="demo-note" style={{ borderColor: "rgba(255,77,97,.45)", color: "#ffb3bd", background: "rgba(255,77,97,.08)" }}><I n="warn" size={15} /><span>{t("কাছের বার্ন ইউনিট অনেক দূরে। আগে কাছের হাসপাতালে প্রাথমিক চিকিৎসা নিন, বড় পোড়ায় ৯৯৯ এ অ্যাম্বুলেন্স ডাকুন।", "The nearest burn unit is far. Get first care at the nearest hospital, and call 999 for an ambulance for big burns.")}</span></div>}
+          {far && <div className="demo-note" style={{ borderColor: "rgba(255,77,97,.45)", color: "var(--rose-t)", background: "rgba(255,77,97,.08)" }}><I n="warn" size={15} /><span>{t("কাছের বার্ন ইউনিট অনেক দূরে। আগে কাছের হাসপাতালে প্রাথমিক চিকিৎসা নিন, বড় পোড়ায় ৯৯৯ এ অ্যাম্বুলেন্স ডাকুন।", "The nearest burn unit is far. Get first care at the nearest hospital, and call 999 for an ambulance for big burns.")}</span></div>}
           <div className="dir-list">
             {units.map((u) => {
               const f = free[u.id];
@@ -269,7 +269,7 @@ function UnitSheet({ u, f, km, from, onClose }: { u: BurnUnit; f: Free; km: numb
   return (
     <Sheet onClose={onClose} icon="bed" tone="amber" title={tt(u.name)} sub={`${u.govt ? t("সরকারি", "Government") : t("বেসরকারি", "Private")} · ${tt(u.place)}`}>
       <div className="card" style={{ margin: "0 0 12px", background: "var(--s2)", padding: 12 }}>
-        <div className="row small" style={{ gap: 6, marginBottom: 8, color: "#ffcfb3", fontWeight: 700 }}><span className="live-dot" /> {t("বেড অবস্থা (ডেমো, লাইভ ধাঁচে)", "Bed status (demo, live style)")}</div>
+        <div className="row small" style={{ gap: 6, marginBottom: 8, color: "var(--warm-t)", fontWeight: 700 }}><span className="live-dot" /> {t("বেড অবস্থা (ডেমো, লাইভ ধাঁচে)", "Bed status (demo, live style)")}</div>
         <Bar label={t("বার্ন ওয়ার্ড", "Burn ward")} v={f.ward} tot={u.ward[1]} />
         <Bar label={t("বার্ন আইসিইউ", "Burn ICU")} v={f.icu} tot={u.icu[1]} />
         <Bar label={t("হাই ডিপেন্ডেন্সি (HDU)", "High dependency (HDU)")} v={f.hdu} tot={u.hdu[1]} />

@@ -187,7 +187,7 @@ function Body() {
 
       {phase === "result" && (
         <div className="fade-in">
-          <div className="card" style={{ borderColor: "#1e6b52" }}>
+          <div className="card" style={{ borderColor: "var(--ok-line)" }}>
             <div className="row">
               <Pill3D a={r.color[0]} b={r.color[1]} size={0.7} />
               <div style={{ flex: 1 }}>
@@ -197,7 +197,7 @@ function Body() {
               </div>
             </div>
             <div className="row" style={{ gap: 8, marginTop: 12 }}>
-              <div style={{ flex: 1, background: "var(--gd)", border: "1px solid #1e6b52", borderRadius: 14, padding: 10 }}>
+              <div style={{ flex: 1, background: "var(--gd)", border: "1px solid var(--ok-line)", borderRadius: 14, padding: 10 }}>
                 <div className="small" style={{ color: "var(--g)", fontWeight: 700 }}>✓ {t("ঠিক আছে মনে হচ্ছে", "Looks OK")}</div>
                 <div className="muted" style={{ fontSize: 11 }}>{t("রেজিস্ট্রেশন নম্বর মিলেছে, মেয়াদ আছে। নিশ্চিত হতে ফার্মাসিস্টকে দেখান।", "Registration matches, not expired. Show a pharmacist to be sure.")}</div>
               </div>
@@ -211,7 +211,7 @@ function Body() {
               <div className="small" style={{ color: "var(--a)", marginTop: 4 }}><I n="warn" /> {t(r.warnBn, r.warnEn)}</div>
             </div>
             {r.alt && (
-              <div style={{ marginTop: 10, background: "linear-gradient(90deg,#0B3B2E,#112A23)", border: "1px solid #1E6B52", borderRadius: 14, padding: 10 }} className="row">
+              <div style={{ marginTop: 10, background: "var(--ok-bg)", border: "1px solid var(--ok-line)", borderRadius: 14, padding: 10 }} className="row">
                 <span style={{ fontSize: 18 }}><I n="wallet" /></span>
                 <div style={{ flex: 1 }}>
                   <b style={{ color: "var(--g)", fontSize: 14 }}>{t("সস্তা বিকল্প: ", "Cheaper option: ")}{r.alt.brand}</b>

@@ -47,7 +47,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("কমিউনিটি ক্লিনিক", "Community clinic")} back="/services/" />
-      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(17,28,25,.9))", borderColor: "rgba(34,211,155,.3)" }}>
+      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(34,211,155,.3)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-green"><I n="landmark" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>

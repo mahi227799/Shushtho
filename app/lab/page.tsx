@@ -31,7 +31,7 @@ function Body() {
     <>
       <TopBack title={t("বাসায় টেস্ট", "Home lab test")} back="/services/" />
       <DemoNote />
-      <div className="card tinted tone-blue" style={{ background: "linear-gradient(135deg, rgba(90,184,255,.14), rgba(17,28,25,.9))", borderColor: "rgba(90,184,255,.3)" }}>
+      <div className="card tinted tone-blue" style={{ background: "linear-gradient(135deg, rgba(90,184,255,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(90,184,255,.3)" }}>
         <div className="row">
           <span className="ic tone-blue"><I n="flask" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>{t("টেকনোলজিস্ট বাসায় এসে রক্ত বা প্রস্রাবের স্যাম্পল নেবেন। রিপোর্ট অ্যাপে আসবে।", "A technologist comes home to take the blood or urine sample. The report comes to the app.")}</div>

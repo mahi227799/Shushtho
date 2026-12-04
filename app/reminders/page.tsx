@@ -43,7 +43,7 @@ function Body() {
 
       {/* Next dose hero */}
       <div style={{ margin: "0 14px 12px" }}>
-        <Tilt max={10} className="card" style={{ margin: 0, background: "radial-gradient(120% 140% at 90% 10%, #1d8a68 0%, #0b3b2e 55%, #08201a 100%)", borderColor: "#1e6b52", overflow: "hidden" }}>
+        <Tilt max={10} className="card on-dark" style={{ margin: 0, background: "radial-gradient(120% 140% at 90% 10%, #1d8a68 0%, #0b3b2e 55%, #08201a 100%)", borderColor: "var(--ok-line)", overflow: "hidden" }}>
           <div className="row">
             <div className="z1" style={{ flex: 1 }}>
               <div className="small" style={{ color: "#9ff0d3", fontWeight: 600 }}>{t("পরের ডোজ", "Next dose")}</div>
@@ -120,7 +120,7 @@ function Body() {
 
       <div className="stagger">
         {meds.map((m) => (
-          <div key={m.id} className="card" style={{ padding: "12px 14px", opacity: m.on ? 1 : 0.55, borderColor: next?.id === m.id ? "#1e6b52" : undefined }}>
+          <div key={m.id} className="card" style={{ padding: "12px 14px", opacity: m.on ? 1 : 0.55, borderColor: next?.id === m.id ? "var(--ok-line)" : undefined }}>
             <div className="row">
               <div style={{ textAlign: "center", minWidth: 62 }}>
                 <div><SlotIcon time={m.time} size={22} /></div>

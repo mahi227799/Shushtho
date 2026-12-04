@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 import { AiTag } from "@/components/AiTag";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { Pill3D } from "./Fx";
@@ -108,6 +109,19 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
       <span className="lang-thumb" style={{ transform: lang === "bn" ? "translateX(0)" : "translateX(100%)" }} />
       <button className={lang === "bn" ? "on" : ""} onClick={() => setLang("bn")} aria-pressed={lang === "bn"}>বাং</button>
       <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")} aria-pressed={lang === "en"}>EN</button>
+    </div>
+  );
+}
+
+/** Dark or light green look, saved on this phone. */
+export function ThemeSwitch() {
+  const { t } = useLang();
+  const [theme, setTheme] = useTheme();
+  return (
+    <div className="lang theme-sw" role="group" aria-label={t("থিম", "Theme")}>
+      <span className="lang-thumb" style={{ transform: theme === "dark" ? "translateX(0)" : "translateX(100%)" }} />
+      <button className={theme === "dark" ? "on" : ""} onClick={() => setTheme("dark")} aria-pressed={theme === "dark"}><I n="moon" size={14} /> {t("ডার্ক", "Dark")}</button>
+      <button className={theme === "light" ? "on" : ""} onClick={() => setTheme("light")} aria-pressed={theme === "light"}><I n="sun" size={14} /> {t("লাইট", "Light")}</button>
     </div>
   );
 }

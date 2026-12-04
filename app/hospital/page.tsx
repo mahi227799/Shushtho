@@ -86,24 +86,24 @@ function HospitalBody() {
         <div className="map-plane">
           <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ position: "absolute", inset: 0 }}>
             <defs>
-              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#12201c" strokeWidth="1" /></pattern>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--map-grid)" strokeWidth="1" /></pattern>
             </defs>
             <rect width={W} height={H} fill="url(#grid)" />
-            <path d="M0 210 Q120 150 200 190 T400 160 L400 200 Q300 230 200 230 T0 250Z" fill="#0d2a33" opacity=".8" />
-            <g stroke="#1B2C27" strokeWidth="16" fill="none" strokeLinecap="round">
+            <path d="M0 210 Q120 150 200 190 T400 160 L400 200 Q300 230 200 230 T0 250Z" fill="var(--map-water)" opacity=".8" />
+            <g stroke="var(--map-road)" strokeWidth="16" fill="none" strokeLinecap="round">
               <path d="M-10 300 L410 230" /><path d="M70 -10 L190 370" /><path d="M260 -10 L340 370" /><path d="M-10 110 L410 80" />
             </g>
-            <g stroke="#15241F" strokeWidth="7" fill="none">
+            <g stroke="var(--map-road2)" strokeWidth="7" fill="none">
               <path d="M-10 170 L410 150" /><path d="M210 -10 L190 370" /><path d="M-10 345 L410 320" /><path d="M120 -10 L60 370" />
             </g>
             {[[40, 30, 26, 18], [300, 30, 34, 22], [20, 200, 30, 20], [350, 260, 30, 26], [230, 290, 22, 18], [100, 120, 20, 16]].map(([x, y, w, h], i) => (
-              <rect key={i} x={x} y={y} width={w} height={h} rx="3" fill="#13231f" stroke="#1c312b" />
+              <rect key={i} x={x} y={y} width={w} height={h} rx="3" fill="var(--map-block)" stroke="var(--map-block-line)" />
             ))}
             <path d={d} stroke={trafficColor} strokeOpacity=".35" strokeWidth="14" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "stroke .4s" }} />
-            <path d={d} stroke="#22D39B" strokeOpacity=".25" strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path className="route" d={d} stroke="#22D39B" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={d} stroke="var(--g)" strokeOpacity=".25" strokeWidth="11" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="route" d={d} stroke="var(--g)" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             <circle className="pulse-dot" cx="130" cy="290" r="12" fill="#5AB8FF" />
-            <circle cx="130" cy="290" r="8" fill="#5AB8FF" stroke="#08110F" strokeWidth="3" />
+            <circle cx="130" cy="290" r="8" fill="#5AB8FF" stroke="var(--bg)" strokeWidth="3" />
           </svg>
         </div>
         <div className="map-pins">

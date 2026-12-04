@@ -79,7 +79,7 @@ export default function PregnancyPage() {
 
 function Block({ icon, tone, title, items }: { icon: string; tone: string; title: string; items: string[] }) {
   return (
-    <div className={"card tone-" + tone} style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
+    <div className={"card tone-" + tone} style={{ background: "linear-gradient(160deg, var(--tb), rgba(var(--fade-rgb),.9) 75%)", borderColor: "var(--tl)" }}>
       <div className="row" style={{ marginBottom: 6 }}><span className="ic"><I n={icon} size={20} /></span><b style={{ flex: 1 }}>{title}</b></div>
       <ul className="info-list">{items.map((x) => <li key={x}>{x}</li>)}</ul>
     </div>

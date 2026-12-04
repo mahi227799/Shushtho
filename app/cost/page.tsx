@@ -97,7 +97,7 @@ function Body() {
       )}
 
       {low && high && rows.length > 1 && (
-        <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(34,211,155,.12), rgba(17,28,25,.92))", borderColor: "rgba(34,211,155,.35)" }}>
+        <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(34,211,155,.12), rgba(var(--fade-rgb),.92))", borderColor: "rgba(34,211,155,.35)" }}>
           <div className="small muted">{tt(item.l)}{perDay ? t(`, ${n(days)} দিন`, `, ${days} days`) : ""}</div>
           <div className="row" style={{ gap: 10, marginTop: 6, alignItems: "stretch" }}>
             <div style={{ flex: 1, padding: 10, borderRadius: 14, background: "var(--gd)" }}>

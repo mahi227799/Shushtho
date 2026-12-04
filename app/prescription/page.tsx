@@ -159,7 +159,7 @@ function Body() {
                   </div>
                 )}
                 {m.cheaper && (
-                  <div style={{ marginTop: 10, background: "linear-gradient(90deg,#0B3B2E,#112A23)", border: "1px solid #1E6B52", borderRadius: 14, padding: 10 }}>
+                  <div style={{ marginTop: 10, background: "var(--ok-bg)", border: "1px solid var(--ok-line)", borderRadius: 14, padding: 10 }}>
                     <div className="row">
                       <span style={{ fontSize: 18 }}><I n="wallet" /></span>
                       <div>
@@ -182,7 +182,7 @@ function Body() {
       })}
 
       {/* Low-confidence confirmation */}
-      <div className="card" style={{ background: confirm === "yes" ? "var(--s1)" : "linear-gradient(135deg,#3A2A10,#1C170E)", borderColor: confirm === "yes" ? "var(--line)" : "#6A4E1C" }}>
+      <div className="card" style={{ background: confirm === "yes" ? "var(--s1)" : "var(--warn-bg)", borderColor: confirm === "yes" ? "var(--line)" : "var(--warn-line)" }}>
         {confirm === null ? (
           <>
             <div className="row">
@@ -193,7 +193,7 @@ function Body() {
               </div>
             </div>
             <div className="row" style={{ gap: 8, marginTop: 10 }}>
-              <button className="btn sm" style={{ flex: 1, background: "var(--a)", color: "#2A1C04" }} onClick={() => setConfirm("yes")}>{t("হ্যাঁ", "Yes")}</button>
+              <button className="btn sm" style={{ flex: 1, background: "var(--a)", color: "var(--on-a)" }} onClick={() => setConfirm("yes")}>{t("হ্যাঁ", "Yes")}</button>
               <button className="btn o sm" style={{ flex: 1 }} onClick={() => setConfirm("no")}>{t("না", "No")}</button>
               <button className="btn o sm" style={{ flex: 1 }} onClick={() => setConfirm("other")}>{t("অন্যটা", "Other")}</button>
             </div>

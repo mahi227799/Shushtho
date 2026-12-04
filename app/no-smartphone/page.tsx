@@ -328,7 +328,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("স্মার্টফোন ছাড়াই সেবা", "No smartphone? No problem")} back="/services/" />
-      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(17,28,25,.9))", borderColor: "rgba(34,211,155,.3)" }}>
+      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(34,211,155,.3)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-green"><I n="smartphone" size={20} /></span>
           <div style={{ flex: 1, fontSize: 13.5 }}>
@@ -342,7 +342,7 @@ function Body() {
         </div>
       </div>
       <DemoNote what={["ডেমো: আসল USSD কোড ও SMS চালু করতে মোবাইল অপারেটরের সাথে চুক্তি লাগবে (Round 1 এর পরে)। এখানে কিছু ডায়াল বা পাঠানো হয় না।", "Demo: a real USSD code and SMS need an agreement with a mobile operator (after Round 1). Nothing here is dialled or sent."]} />
-      <div className="small" style={{ padding: "0 18px 6px", color: "#ffb3bd", fontWeight: 600 }}>{t("জরুরি হলে যেকোনো ফোন থেকে ৯৯৯ ফ্রি", "In an emergency, 999 is free from any phone")}</div>
+      <div className="small" style={{ padding: "0 18px 6px", color: "var(--rose-t)", fontWeight: 600 }}>{t("জরুরি হলে যেকোনো ফোন থেকে ৯৯৯ ফ্রি", "In an emergency, 999 is free from any phone")}</div>
       <EmergencyCalls />
 
       <div className="np-pick" role="tablist" aria-label={t("কীভাবে ব্যবহার করবেন", "Ways to use Sustho")}>

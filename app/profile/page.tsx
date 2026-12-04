@@ -4,14 +4,15 @@
    (settings, privacy, help and helplines, bug and issue reports, sign in or sign out). Stored only in this browser. */
 
 import Link from "next/link";
-import { Phone, TopBack, useToast } from "@/components/Phone";
+import { Phone, ThemeSwitch, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { AiTag } from "@/components/AiTag";
 import { useLang } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 import { initials, saveAccount, useAccount } from "@/lib/account";
 
 const ITEMS = [
-  { href: "/settings/", icon: "settings", tone: "teal", bn: "সেটিংস", en: "Settings", subBn: "ভাষা, নোটিফিকেশন, অ্যালার্ম", subEn: "Language, notifications, alarms" },
+  { href: "/settings/", icon: "settings", tone: "teal", bn: "সেটিংস", en: "Settings", subBn: "ভাষা, থিম, নোটিফিকেশন, অ্যালার্ম", subEn: "Language, theme, notifications, alarms" },
   { href: "/settings/?s=privacy", icon: "lock", tone: "purple", bn: "গোপনীয়তা", en: "Privacy", subBn: "আপনার ডেটা, ডাউনলোড বা মুছে ফেলুন", subEn: "Your data, download or delete it" },
   { href: "/settings/?s=help", icon: "phonecall", tone: "green", bn: "সাহায্য ও হেল্পলাইন", en: "Help and helplines", subBn: "৯৯৯, ১৬২৬৩ ও অন্য নম্বর", subEn: "999, 16263 and other numbers" },
   { href: "/settings/?s=bug", icon: "bug", tone: "amber", bn: "বাগ রিপোর্ট", en: "Report a bug", subBn: "অ্যাপে কিছু কাজ না করলে", subEn: "When something in the app does not work" },
@@ -30,12 +31,13 @@ function Body() {
   const { t, n } = useLang();
   const toast = useToast();
   const { acc, ready } = useAccount();
+  const [theme] = useTheme();
 
   return (
     <>
       <TopBack title={t("প্রোফাইল", "Profile")} />
 
-      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(17,28,25,.9))", borderColor: "rgba(34,211,155,.3)" }}>
+      <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(34,211,155,.3)" }}>
         {ready && acc ? (
           <div className="row">
             <div className="av" style={{ width: 56, height: 56, fontSize: 22 }}>{initials(acc.name)}</div>
@@ -63,6 +65,14 @@ function Body() {
             )}
           </>
         )}
+      </div>
+
+      <div className="set-group">
+        <div className="set-row">
+          <span className={"ic tone-" + (theme === "light" ? "amber" : "blue")}><I n={theme === "light" ? "sun" : "moon"} size={18} /></span>
+          <span style={{ flex: 1, minWidth: 0 }}>{t("থিম", "Theme")}<small>{t("ডার্ক বা হালকা সবুজ", "Dark or light green")}</small></span>
+          <ThemeSwitch />
+        </div>
       </div>
 
       <div className="set-group">

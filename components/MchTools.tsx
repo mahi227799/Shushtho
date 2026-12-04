@@ -70,7 +70,7 @@ export function MotherTools() {
     <>
       <Anchor id="m-track">
         <Section>{t("গর্ভাবস্থা ট্র্যাকার", "Pregnancy tracker")}</Section>
-        <div className="card tone-pink" style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
+        <div className="card tone-pink" style={{ background: "linear-gradient(160deg, var(--tb), rgba(var(--fade-rgb),.9) 75%)", borderColor: "var(--tl)" }}>
           <div className="row" style={{ alignItems: "flex-start" }}>
             <span className="ic"><I n="baby" size={22} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -327,17 +327,17 @@ function GrowthCard({ p }: { p: Person }) {
           <button role="tab" aria-selected={kind === "wt"} className={kind === "wt" ? "on" : ""} onClick={() => setKind("wt")}>{t("ওজন", "Weight")}</button>
         </div>
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={t("বৃদ্ধির চার্ট", "Growth chart")} style={{ display: "block" }}>
-          {yTicks.map((v) => <g key={v}><line x1={pl} x2={W - pr} y1={Y(v)} y2={Y(v)} stroke="#1c2d28" /><text x={pl - 4} y={Y(v) + 3} fontSize="9" fill="#8aa39b" textAnchor="end">{n(v)}</text></g>)}
-          {xTicks.map((m) => <text key={m} x={X(m)} y={H - 6} fontSize="9" fill="#8aa39b" textAnchor="middle">{n(m)}</text>)}
+          {yTicks.map((v) => <g key={v}><line x1={pl} x2={W - pr} y1={Y(v)} y2={Y(v)} stroke="var(--chart-grid)" /><text x={pl - 4} y={Y(v) + 3} fontSize="9" fill="var(--chart-t)" textAnchor="end">{n(v)}</text></g>)}
+          {xTicks.map((m) => <text key={m} x={X(m)} y={H - 6} fontSize="9" fill="var(--chart-t)" textAnchor="middle">{n(m)}</text>)}
           <path d={band} fill="rgba(34,211,155,.12)" />
-          <path d={path(med)} stroke="#22D39B" strokeWidth="1.5" strokeDasharray="4 3" fill="none" />
-          <path d={path(low)} stroke="#FF4D61" strokeWidth="1.5" strokeDasharray="4 3" fill="none" />
-          {pts.length > 1 && <path d={path(pts.map((e) => [X(e.m), Y(e.v)]))} stroke="#5AB8FF" strokeWidth="2.5" fill="none" strokeLinejoin="round" />}
-          {pts.map((e, i) => <circle key={i} cx={X(e.m)} cy={Y(e.v)} r={i === pts.length - 1 ? 5 : 3.5} fill="#5AB8FF" stroke="#08110F" strokeWidth="2" />)}
+          <path d={path(med)} stroke="var(--g)" strokeWidth="1.5" strokeDasharray="4 3" fill="none" />
+          <path d={path(low)} stroke="var(--r)" strokeWidth="1.5" strokeDasharray="4 3" fill="none" />
+          {pts.length > 1 && <path d={path(pts.map((e) => [X(e.m), Y(e.v)]))} stroke="var(--b)" strokeWidth="2.5" fill="none" strokeLinejoin="round" />}
+          {pts.map((e, i) => <circle key={i} cx={X(e.m)} cy={Y(e.v)} r={i === pts.length - 1 ? 5 : 3.5} fill="var(--b)" stroke="var(--s1)" strokeWidth="2" />)}
         </svg>
         <div className="row small muted" style={{ gap: 12, flexWrap: "wrap", margin: "4px 0 8px" }}>
           <span><span style={{ display: "inline-block", width: 10, height: 10, borderRadius: 3, background: "rgba(34,211,155,.35)", marginRight: 4 }} />{t("সুস্থ সীমা", "Healthy range")}</span>
-          <span style={{ color: "#FF8090" }}>- - {t("নিচের সীমা", "Low line")}</span>
+          <span style={{ color: "var(--low-t)" }}>- - {t("নিচের সীমা", "Low line")}</span>
           <span style={{ color: "var(--b)" }}>● {p.demo ? t("আয়ান", "Ayaan") : p.name}</span>
           <span>{kind === "wt" ? t("নিচে বয়স (মাস), পাশে ওজন (কেজি)", "Age in months along the bottom, kg up the side") : t("নিচে বয়স (মাস), পাশে উচ্চতা (সেমি)", "Age in months along the bottom, cm up the side")}</span>
         </div>

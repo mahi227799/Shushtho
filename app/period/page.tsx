@@ -112,7 +112,7 @@ function Tracker({ data, setData, prefs, setPrefs, remind, setRemind }: {
         </div>
         {danger && (
           <div className="fade-in">
-            <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "#ffd2b8" }}>{t("এসব হলে এখনই হাসপাতালে যান বা ৯৯৯ এ কল করুন", "Go to hospital now or call 999 if")}</div>
+            <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "var(--warm-t)" }}>{t("এসব হলে এখনই হাসপাতালে যান বা ৯৯৯ এ কল করুন", "Go to hospital now or call 999 if")}</div>
             <ul className="info-list">
               <li>{t("২ ঘণ্টার বেশি ধরে প্রতি ঘণ্টায় প্যাড বা কাপড় ভিজে যাচ্ছে", "A pad or cloth is soaked every hour for more than 2 hours")}</li>
               <li>{t("রক্তপাতের সাথে অজ্ঞান ভাব, খুব মাথা ঘোরা বা বুক ধড়ফড়", "Fainting, feeling very dizzy or a racing heart with bleeding")}</li>
