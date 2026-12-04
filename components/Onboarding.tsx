@@ -100,7 +100,7 @@ export function Onboarding() {
             {notifPerm === "granted" ? t("✓ নোটিফিকেশন চালু", "✓ Notifications on") : notifPerm === "unsupported" ? t("এই ব্রাউজারে নোটিফিকেশন নেই", "No notifications in this browser") : t("নোটিফিকেশন চালু করুন", "Allow notifications")}
           </button>
           <button className="btn g big" style={{ marginTop: 10 }} onClick={finish}>{t("শুরু করুন", "Get started")}</button>
-          <div className="disclaimer" style={{ marginTop: 10 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়। জরুরি হলে ৯৯৯।", "For information, not a substitute for a doctor. Emergency: 999.")}</div>
+          <div className="disclaimer" style={{ marginTop: 10 }}>{t("এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়।", "For information, not a substitute for a doctor.")}</div>
         </div>
       )}
 

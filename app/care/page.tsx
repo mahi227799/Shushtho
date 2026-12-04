@@ -1,12 +1,12 @@
 "use client";
 
 /* Category screen: one problem category (heart, brain, gynae, medicine, child, burns, mental, bone, skin, diabetes,
-   ENT, eye) and only what matters for it: danger signs and 999 first, then the right doctors, hospitals, tests and services.
+   ENT, eye) and only what matters for it: danger signs (when to go to hospital) first, then the right doctors, hospitals, tests and services.
    Demo data. Never a diagnosis. */
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Disclaimer, EmergencyCalls, Phone, TopBack } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, Section, Stars, useT } from "@/components/Dir";
 import { CATEGORIES, HOSPITALS, TAG_L, type CatId, type Category } from "@/lib/categories";
@@ -86,7 +86,6 @@ function CategoryView({ cat }: { cat: Category }) {
             <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "var(--warm-t)" }}>{t("সাহায্য আসা পর্যন্ত", "Until help arrives")}</div>
             <ol className="info-list">{cat.red.now.map((s) => <li key={s[1]}>{tt(s)}</li>)}</ol>
           </div>
-          <EmergencyCalls />
           {cat.red.cta && <div style={{ padding: "0 14px 12px" }}><Link href={cat.red.cta.href} className="btn r"><I n={cat.red.cta.icon} /> {tt(cat.red.cta.l)}</Link></div>}
         </>
       )}

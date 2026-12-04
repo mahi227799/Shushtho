@@ -1,10 +1,10 @@
 "use client";
 
-/* Ambulance: nearby ambulances that can be sent to the user, with phone numbers. 999 stays first. Demo data. */
+/* Ambulance: nearby ambulances that can be sent to the user, with phone numbers. Demo data. */
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Disclaimer, EmergencyCalls, Phone, TopBack } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, Pills, Sheet, useT, type L } from "@/components/Dir";
 import { AMBS, AMB_TYPES, type Amb, type AmbType } from "@/lib/demo";
@@ -35,16 +35,6 @@ function Body() {
   return (
     <>
       <TopBack title={t("অ্যাম্বুলেন্স", "Ambulance")} back="/services/" />
-      <div className="card redcard">
-        <div className="row">
-          <span className="ic tone-red"><I n="siren" size={20} /></span>
-          <div style={{ flex: 1 }}>
-            <b>{t("জীবন ঝুঁকিতে? আগে ৯৯৯", "Life at risk? Call 999 first")}</b>
-            <div className="small muted">{t("৯৯৯ এ ফ্রি সরকারি অ্যাম্বুলেন্স ও ফায়ার সার্ভিস", "Free government ambulance and fire service on 999")}</div>
-          </div>
-        </div>
-      </div>
-      <EmergencyCalls />
       <DemoNote />
 
       <div className="row" style={{ padding: "0 18px 10px", fontSize: 13.5 }}>

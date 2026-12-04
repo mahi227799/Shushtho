@@ -38,9 +38,9 @@ const DEMO: Reading[] = [
 ];
 
 function sugarVerdict(v: number, when: When, preg: boolean): Verdict {
-  if (v < 3.0) return { lv: "bad", urgent: true, l: ["খুব কম", "Very low"], tip: ["এখনই চিনি, গ্লুকোজ বা মিষ্টি পানীয় খান। ১৫ মিনিট পরে আবার মাপুন। অজ্ঞান বা বিভ্রান্ত হলে ৯৯৯ এ কল করুন।", "Take sugar, glucose or a sweet drink now. Check again in 15 minutes. If fainting or confused, call 999."] };
+  if (v < 3.0) return { lv: "bad", urgent: true, l: ["খুব কম", "Very low"], tip: ["এখনই চিনি, গ্লুকোজ বা মিষ্টি পানীয় খান। ১৫ মিনিট পরে আবার মাপুন। অজ্ঞান বা বিভ্রান্ত হলে এখনই হাসপাতালে নিন।", "Take sugar, glucose or a sweet drink now. Check again in 15 minutes. If fainting or confused, get to hospital now."] };
   if (v < 3.9) return { lv: "bad", l: ["কম", "Low"], tip: ["কিছু মিষ্টি খান, ১৫ মিনিট পরে আবার মাপুন। বারবার কম হলে ডাক্তারকে জানান।", "Eat something sweet and check again in 15 minutes. Tell your doctor if it keeps happening."] };
-  if (v >= 16.7) return { lv: "bad", urgent: true, l: ["খুব বেশি", "Very high"], tip: ["আজই ডাক্তার দেখান। বমি, দ্রুত শ্বাস বা ঘুম ঘুম ভাব থাকলে এখনই ৯৯৯ এ কল করুন।", "See a doctor today. If vomiting, breathing fast or very drowsy, call 999 now."] };
+  if (v >= 16.7) return { lv: "bad", urgent: true, l: ["খুব বেশি", "Very high"], tip: ["আজই ডাক্তার দেখান। বমি, দ্রুত শ্বাস বা ঘুম ঘুম ভাব থাকলে এখনই হাসপাতালে যান।", "See a doctor today. If vomiting, breathing fast or very drowsy, go to hospital now."] };
   if (preg) {
     const lim = when === "fasting" ? 5.3 : when === "after" ? 6.7 : 7.8;
     return v <= lim
@@ -55,7 +55,7 @@ function sugarVerdict(v: number, when: When, preg: boolean): Verdict {
 
 function bpVerdict(s: number, d: number, preg: boolean): Verdict {
   if (s >= 180 || d >= 120 || (preg && (s >= 160 || d >= 110)))
-    return { lv: "bad", urgent: true, l: ["খুব বেশি", "Very high"], tip: ["৫ মিনিট বসে আবার মাপুন। বুকে ব্যথা, শ্বাসকষ্ট, এক পাশ দুর্বল, কথা জড়ানো বা তীব্র মাথাব্যথা থাকলে এখনই ৯৯৯ এ কল করুন।", "Sit 5 minutes and measure again. With chest pain, breathlessness, one-sided weakness, slurred speech or a severe headache, call 999 now."] };
+    return { lv: "bad", urgent: true, l: ["খুব বেশি", "Very high"], tip: ["৫ মিনিট বসে আবার মাপুন। বুকে ব্যথা, শ্বাসকষ্ট, এক পাশ দুর্বল, কথা জড়ানো বা তীব্র মাথাব্যথা থাকলে এখনই হাসপাতালে যান।", "Sit 5 minutes and measure again. With chest pain, breathlessness, one-sided weakness, slurred speech or a severe headache, go to hospital now."] };
   if (preg && (s >= 140 || d >= 90))
     return { lv: "bad", l: ["গর্ভাবস্থায় বেশি", "High for pregnancy"], tip: ["গর্ভাবস্থায় উচ্চ রক্তচাপ বিপজ্জনক হতে পারে। আজই ডাক্তার দেখান, বিশেষ করে মাথাব্যথা, চোখে ঝাপসা বা পা-মুখ ফোলা থাকলে।", "High BP in pregnancy can be dangerous. See a doctor today, especially with headache, blurred vision or swelling."] };
   if (s < 90 || d < 60) return { lv: "warn", l: ["কম", "Low"], tip: ["মাথা ঘুরলে শুয়ে পা উঁচু করুন, পানি খান। অজ্ঞান হলে ডাক্তার দেখান।", "If dizzy, lie down with legs up and drink water. See a doctor if you faint."] };
@@ -193,12 +193,6 @@ function Body() {
               <div className="small" style={{ marginTop: 4 }}>{tt(lv.tip)}</div>
             </div>
           </div>
-          {lv.urgent && (
-            <div className="row" style={{ gap: 8, marginTop: 10 }}>
-              <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("৯৯৯", "999")}</a>
-              <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("১৬২৬৩", "16263")}</a>
-            </div>
-          )}
         </div>
       )}
 

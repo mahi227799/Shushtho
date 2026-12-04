@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Disclaimer, EmergencyCalls, Phone, TopBack, useToast } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Section, useT, type L } from "@/components/Dir";
 
@@ -28,17 +28,16 @@ const BACK = { "0": "menu" };
 const U: Record<string, UNode> = {
   menu: { l: ["সুস্থ (ডেমো)\n১ লক্ষণ\n২ কাছের হাসপাতাল\n৩ অ্যাম্বুলেন্স\n৪ স্বাস্থ্য টিপস\n০ বের হন", "Sustho (DEMO)\n1 Symptoms\n2 Nearest hospital\n3 Ambulance\n4 Health tips\n0 Exit"], go: { "1": "sym", "2": "hosp", "3": "amb", "4": "tips", "0": "exit" } },
   sym: { l: ["প্রধান সমস্যা?\n১ জ্বর\n২ বুকে ব্যথা\n৩ পাতলা পায়খানা\n৪ শ্বাসকষ্ট\n৫ গর্ভাবস্থার সমস্যা\n০ পেছনে", "Main problem?\n1 Fever\n2 Chest pain\n3 Loose motion\n4 Breathing trouble\n5 Pregnancy problem\n0 Back"], go: { "1": "s1", "2": "s2", "3": "s3", "4": "s4", "5": "s5", "0": "menu" } },
-  s1: { l: ["বিপদ: খিঁচুনি, ঘাড় শক্ত, রক্তপাত, খুব ঝিমানো বা ৩ মাসের কম শিশু হলে ৯৯৯ কল করুন।\nনইলে বিশ্রাম, পানি, লেবেল মেনে প্যারাসিটামল। ৩ দিনের বেশি জ্বর থাকলে ডাক্তার দেখান।\n০ মেনু", "DANGER: fits, stiff neck, bleeding, very drowsy, or a baby under 3 months: call 999.\nElse rest, water, paracetamol as the label says. Fever over 3 days: see a doctor.\n0 Menu"], go: BACK },
-  s2: { l: ["বিপদ: ঘাম বা শ্বাসকষ্টসহ বুকে ব্যথা হার্ট অ্যাটাক হতে পারে। এখনই ৯৯৯ কল করুন। হাঁটবেন না, নিজে গাড়ি চালাবেন না।\n০ মেনু", "DANGER: chest pain with sweating or breathlessness may be a heart attack. Call 999 now. Do not walk or drive yourself.\n0 Menu"], go: BACK },
+  s1: { l: ["বিপদ: খিঁচুনি, ঘাড় শক্ত, রক্তপাত, খুব ঝিমানো বা ৩ মাসের কম শিশু হলে এখনই হাসপাতালে যান।\nনইলে বিশ্রাম, পানি, লেবেল মেনে প্যারাসিটামল। ৩ দিনের বেশি জ্বর থাকলে ডাক্তার দেখান।\n০ মেনু", "DANGER: fits, stiff neck, bleeding, very drowsy, or a baby under 3 months: go to hospital now.\nElse rest, water, paracetamol as the label says. Fever over 3 days: see a doctor.\n0 Menu"], go: BACK },
+  s2: { l: ["বিপদ: ঘাম বা শ্বাসকষ্টসহ বুকে ব্যথা হার্ট অ্যাটাক হতে পারে। এখনই অ্যাম্বুলেন্স ডাকুন বা কাউকে দিয়ে হাসপাতালে যান। হাঁটবেন না, নিজে গাড়ি চালাবেন না।\n০ মেনু", "DANGER: chest pain with sweating or breathlessness may be a heart attack. Get an ambulance or have someone take you to hospital now. Do not walk or drive yourself.\n0 Menu"], go: BACK },
   s3: { l: ["বিপদ: ৬ ঘণ্টা প্রস্রাব নেই, খুব দুর্বল বা পায়খানায় রক্ত হলে হাসপাতালে যান।\nনইলে প্রতিবার পাতলা পায়খানার পর খাবার স্যালাইন, খাওয়া চালু রাখুন।\n০ মেনু", "DANGER: no urine for 6 hours, very weak, or blood in stool: go to hospital.\nElse ORS after every loose stool and keep eating.\n0 Menu"], go: BACK },
-  s4: { l: ["বিপদ: ঠোঁট নীল, পুরো বাক্য বলতে পারছেন না বা শিশুর বুক দেবে যাচ্ছে: এখনই ৯৯৯ কল করুন। সোজা হয়ে বসুন।\n০ মেনু", "DANGER: blue lips, cannot speak in full sentences, or a child's chest pulls in: call 999 now. Sit upright.\n0 Menu"], go: BACK },
-  s5: { l: ["বিপদ: রক্তপাত, তীব্র মাথাব্যথা, খিঁচুনি, বেশি জ্বর বা বাচ্চা নড়ছে না: এখনই হাসপাতালে যান, ৯৯৯ কল করুন।\nপরামর্শ: ১৬২৬৩\n০ মেনু", "DANGER: bleeding, bad headache, fits, high fever, or the baby is not moving: go to hospital now, call 999.\nAdvice: 16263\n0 Menu"], go: BACK },
+  s4: { l: ["বিপদ: ঠোঁট নীল, পুরো বাক্য বলতে পারছেন না বা শিশুর বুক দেবে যাচ্ছে: এখনই হাসপাতালে যান। সোজা হয়ে বসুন।\n০ মেনু", "DANGER: blue lips, cannot speak in full sentences, or a child's chest pulls in: go to hospital now. Sit upright.\n0 Menu"], go: BACK },
+  s5: { l: ["বিপদ: রক্তপাত, তীব্র মাথাব্যথা, খিঁচুনি, বেশি জ্বর বা বাচ্চা নড়ছে না: এখনই হাসপাতালে যান।\n০ মেনু", "DANGER: bleeding, bad headache, fits, high fever, or the baby is not moving: go to hospital now.\n0 Menu"], go: BACK },
   hosp: { l: ["আপনার কাছে (ডেমো, টাওয়ার দিয়ে):\n১ উপজেলা স্বাস্থ্য কমপ্লেক্স, ৬ কিমি, ২৪ ঘণ্টা জরুরি\n২ জেলা সদর হাসপাতাল, ২১ কিমি, ICU\n৩ তালিকা SMS করুন\n০ মেনু", "Near you (demo, by cell tower):\n1 Upazila Health Complex, 6 km, 24h emergency\n2 District Hospital, 21 km, ICU\n3 SMS me the list\n0 Menu"], go: { "1": "h1", "2": "h2", "3": "h3", "0": "menu" } },
   h1: { l: ["উপজেলা স্বাস্থ্য কমপ্লেক্স (ডেমো)\n২৪ ঘণ্টা জরুরি বিভাগ, ডাক্তার, প্রসব কক্ষ, সাধারণ টেস্ট।\nডেমো ফোন ০১০০০১১১২২২\n০ মেনু", "Upazila Health Complex (demo)\n24h emergency, doctor, labour room, basic tests.\nDemo phone 01000111222\n0 Menu"], go: BACK },
   h2: { l: ["জেলা সদর হাসপাতাল (ডেমো)\nICU, CT স্ক্যান, বিশেষজ্ঞ ডাক্তার, ব্লাড ব্যাংক।\nডেমো ফোন ০১০০০৩৩৩৪৪৪\n০ মেনু", "District Hospital (demo)\nICU, CT scan, specialist doctors, blood bank.\nDemo phone 01000333444\n0 Menu"], go: BACK },
   h3: { l: ["পাঠানো হয়েছে! পথের বিবরণসহ তালিকা SMS এ আসবে। (ডেমো, আসল SMS যাবে না)\n০ মেনু", "Sent! The list with directions will come by SMS. (Demo, no real SMS)\n0 Menu"], go: BACK },
-  amb: { l: ["অ্যাম্বুলেন্স\n১ ৯৯৯ কল করুন (ফ্রি)\n২ কাছের প্রাইভেট অ্যাম্বুলেন্স (ডেমো)\n০ মেনু", "Ambulance\n1 Call 999 (free)\n2 Nearest private ambulance (demo)\n0 Menu"], go: { "1": "a1", "2": "a2", "0": "menu" } },
-  a1: { l: ["৯৯৯ এ কল হচ্ছে...\nএই ডেমোতে আসল কল হয় না। আসল কলের জন্য উপরের লাল ৯৯৯ বোতাম চাপুন।\n০ মেনু", "Calling 999...\nThis demo makes no real call. For a real call, tap the red 999 button above.\n0 Menu"], go: BACK },
+  amb: { l: ["অ্যাম্বুলেন্স\n১ কাছের প্রাইভেট অ্যাম্বুলেন্স (ডেমো)\n০ মেনু", "Ambulance\n1 Nearest private ambulance (demo)\n0 Menu"], go: { "1": "a2", "0": "menu" } },
   a2: { l: ["প্রাইভেট অ্যাম্বুলেন্স (ডেমো)\nপ্রায় ২৫ মিনিট দূরে। ডেমো ফোন ০১০০০৫৫৫৬৬৬। যাওয়ার আগে ভাড়া জেনে নিন।\n০ মেনু", "Private ambulance (demo)\nAbout 25 min away. Demo phone 01000555666. Ask the fare before you go.\n0 Menu"], go: BACK },
   tips: { l: ["স্বাস্থ্য টিপস\n১ ডেঙ্গু\n২ ডায়াবেটিস\n৩ গর্ভাবস্থা\n৪ শিশুর টিকা\n০ মেনু", "Health tips\n1 Dengue\n2 Diabetes\n3 Pregnancy\n4 Child vaccines\n0 Menu"], go: { "1": "t1", "2": "t2", "3": "t3", "4": "t4", "0": "menu" } },
   t1: { l: ["ডেঙ্গু: ৩ দিন পরপর জমা পানি ফেলুন, দিনেও মশারি। জ্বরে শুধু প্যারাসিটামল, ব্যথার অন্য ওষুধ নয়। দ্রুত টেস্ট করান।\n০ মেনু", "Dengue: empty standing water every 3 days, use a net in the day too. For fever take paracetamol only, no other painkillers. Test early.\n0 Menu"], go: BACK },
@@ -85,9 +84,7 @@ function BasicPhone() {
     if (mode !== "idle" || !typed) return;
     if (typed === CODE) return connect();
     setMode("msg");
-    setMsg(typed === "999"
-      ? ["৯৯৯ এ কল হচ্ছে...\n(ডেমো, আসল কল হবে না। আসল কলের জন্য উপরের লাল বোতাম চাপুন।)", "Calling 999...\n(Demo, no real call. For a real call, tap the red button above.)"]
-      : [`অজানা কোড।\nএই ডেমো শুধু ${CODE} চেনে।`, `Unknown code.\nThis demo only knows ${CODE}.`]);
+    setMsg([`অজানা কোড।\nএই ডেমো শুধু ${CODE} চেনে।`, `Unknown code.\nThis demo only knows ${CODE}.`]);
   };
   const clear = () => {
     if (mode === "on") setReply((s) => s.slice(0, -1));
@@ -138,14 +135,14 @@ function BasicPhone() {
 /* ---------- SMS ---------- */
 const DIS: L = ["এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়।", "For information only, not a doctor's advice."];
 const KW: { k: string; alts: string[]; l: L; reply: L }[] = [
-  { k: "JOR", alts: ["জ্বর", "FEVER"], l: ["জ্বর", "fever"], reply: ["জ্বর: আগে বিপদের লক্ষণ দেখুন। খিঁচুনি, ঘাড় শক্ত, রক্তপাত, খুব ঝিমানো বা ৩ মাসের কম শিশু হলে এখনই ৯৯৯।\nনইলে বিশ্রাম, বেশি পানি, লেবেল মেনে প্যারাসিটামল। ডেঙ্গুর মৌসুমে দ্রুত টেস্ট করান। ৩ দিনের বেশি জ্বর থাকলে ডাক্তার দেখান।", "Fever: check danger signs first. Fits, stiff neck, bleeding, very drowsy, or a baby under 3 months: call 999 now.\nElse rest, plenty of water, paracetamol as the label says. In dengue season, test early. Fever over 3 days: see a doctor."] },
-  { k: "BUK", alts: ["বুক", "CHEST"], l: ["বুকে ব্যথা", "chest pain"], reply: ["বুকে ব্যথা: ঘাম, শ্বাসকষ্ট বা হাত-চোয়ালে ব্যথা ছড়ালে হার্ট অ্যাটাক হতে পারে। এখনই ৯৯৯ কল করুন। হাঁটবেন না, নিজে গাড়ি চালাবেন না।", "Chest pain: with sweating, breathlessness or pain spreading to the arm or jaw, it may be a heart attack. Call 999 now. Do not walk or drive yourself."] },
+  { k: "JOR", alts: ["জ্বর", "FEVER"], l: ["জ্বর", "fever"], reply: ["জ্বর: আগে বিপদের লক্ষণ দেখুন। খিঁচুনি, ঘাড় শক্ত, রক্তপাত, খুব ঝিমানো বা ৩ মাসের কম শিশু হলে এখনই হাসপাতালে যান।\nনইলে বিশ্রাম, বেশি পানি, লেবেল মেনে প্যারাসিটামল। ডেঙ্গুর মৌসুমে দ্রুত টেস্ট করান। ৩ দিনের বেশি জ্বর থাকলে ডাক্তার দেখান।", "Fever: check danger signs first. Fits, stiff neck, bleeding, very drowsy, or a baby under 3 months: go to hospital now.\nElse rest, plenty of water, paracetamol as the label says. In dengue season, test early. Fever over 3 days: see a doctor."] },
+  { k: "BUK", alts: ["বুক", "CHEST"], l: ["বুকে ব্যথা", "chest pain"], reply: ["বুকে ব্যথা: ঘাম, শ্বাসকষ্ট বা হাত-চোয়ালে ব্যথা ছড়ালে হার্ট অ্যাটাক হতে পারে। এখনই অ্যাম্বুলেন্স ডাকুন বা কাউকে দিয়ে হাসপাতালে যান। হাঁটবেন না, নিজে গাড়ি চালাবেন না।", "Chest pain: with sweating, breathlessness or pain spreading to the arm or jaw, it may be a heart attack. Get an ambulance or have someone take you to hospital now. Do not walk or drive yourself."] },
   { k: "PET", alts: ["পেট", "DIARRHOEA"], l: ["পাতলা পায়খানা", "loose motion"], reply: ["পাতলা পায়খানা: ৬ ঘণ্টা প্রস্রাব নেই, খুব দুর্বল বা পায়খানায় রক্ত হলে হাসপাতালে যান।\nনইলে প্রতিবার পাতলা পায়খানার পর খাবার স্যালাইন, খাওয়া চালু রাখুন। শিশুর জন্য কমিউনিটি ক্লিনিকে জিংকের কথা জিজ্ঞেস করুন।", "Loose motion: no urine for 6 hours, very weak, or blood in stool: go to hospital.\nElse ORS after every loose stool and keep eating. For a child, ask about zinc at the community clinic."] },
-  { k: "MA", alts: ["মা", "PREG"], l: ["গর্ভাবস্থা", "pregnancy"], reply: ["গর্ভাবস্থা: রক্তপাত, তীব্র মাথাব্যথা, খিঁচুনি, বেশি জ্বর বা বাচ্চা নড়ছে না হলে এখনই হাসপাতালে যান, ৯৯৯ কল করুন।\nঅন্তত ৪ বার চেকআপ, কমিউনিটি ক্লিনিকে ফ্রি। পরামর্শ: ১৬২৬৩।", "Pregnancy: bleeding, bad headache, fits, high fever, or the baby is not moving: go to hospital now and call 999.\nAt least 4 check-ups, free at community clinics. Advice: 16263."] },
+  { k: "MA", alts: ["মা", "PREG"], l: ["গর্ভাবস্থা", "pregnancy"], reply: ["গর্ভাবস্থা: রক্তপাত, তীব্র মাথাব্যথা, খিঁচুনি, বেশি জ্বর বা বাচ্চা নড়ছে না হলে এখনই হাসপাতালে যান।\nঅন্তত ৪ বার চেকআপ, কমিউনিটি ক্লিনিকে ফ্রি।", "Pregnancy: bleeding, bad headache, fits, high fever, or the baby is not moving: go to hospital now.\nAt least 4 check-ups, free at community clinics."] },
   { k: "HOSP", alts: ["হাসপাতাল", "HOSPITAL"], l: ["হাসপাতাল", "hospital"], reply: ["আপনার কাছে (ডেমো):\n১. উপজেলা স্বাস্থ্য কমপ্লেক্স, ৬ কিমি, ২৪ ঘণ্টা জরুরি। ডেমো ফোন ০১০০০১১১২২২\n২. জেলা সদর হাসপাতাল, ২১ কিমি, ICU ও CT। ডেমো ফোন ০১০০০৩৩৩৪৪৪", "Near you (demo):\n1. Upazila Health Complex, 6 km, 24h emergency. Demo phone 01000111222\n2. District Hospital, 21 km, ICU and CT. Demo phone 01000333444"] },
   { k: "TIKA", alts: ["টিকা", "VACCINE"], l: ["টিকা", "vaccine"], reply: ["পরের টিকার দিন (ডেমো): মঙ্গলবার সকাল ৯টা, কমিউনিটি ক্লিনিক। টিকা কার্ড সাথে আনুন। ডোজ বাদ গেলেও যান।", "Next vaccine day (demo): Tuesday 9 am at the community clinic. Bring the vaccine card. Missed a dose? Go anyway."] },
 ];
-const HELP: L = ["একটি শব্দ পাঠান:\nJOR জ্বর · BUK বুকে ব্যথা · PET পাতলা পায়খানা · MA গর্ভাবস্থা · HOSP হাসপাতাল · TIKA টিকা\nজরুরি হলে ৯৯৯।", "Text one word:\nJOR fever · BUK chest pain · PET loose motion · MA pregnancy · HOSP hospital · TIKA vaccine\nEmergency? Call 999."];
+const HELP: L = ["একটি শব্দ পাঠান:\nJOR জ্বর · BUK বুকে ব্যথা · PET পাতলা পায়খানা · MA গর্ভাবস্থা · HOSP হাসপাতাল · TIKA টিকা\nজরুরি হলে এখনই হাসপাতালে যান।", "Text one word:\nJOR fever · BUK chest pain · PET loose motion · MA pregnancy · HOSP hospital · TIKA vaccine\nEmergency? Go to hospital now."];
 
 type Msg = { me: boolean; l?: L; text?: string; dis?: boolean };
 
@@ -172,7 +169,7 @@ function SmsDemo() {
       setTyping(false);
       setMsgs((m) => [...m, hit
         ? { me: false, l: hit.reply, dis: hit.k !== "HOSP" && hit.k !== "TIKA" }
-        : { me: false, l: isHelp ? HELP : ["দুঃখিত, বুঝতে পারিনি। শব্দের তালিকার জন্য HELP লিখুন। জরুরি হলে ৯৯৯।", "Sorry, we did not understand. Text HELP for the list. Emergency? Call 999."] }]);
+        : { me: false, l: isHelp ? HELP : ["দুঃখিত, বুঝতে পারিনি। শব্দের তালিকার জন্য HELP লিখুন। জরুরি হলে এখনই হাসপাতালে যান।", "Sorry, we did not understand. Text HELP for the list. Emergency? Go to hospital now."] }]);
     }, 800);
   };
 
@@ -282,7 +279,7 @@ function Community() {
         <ol className="info-list" style={{ marginTop: 6 }}>
           <li>{t("স্বাস্থ্যকর্মী বা স্বেচ্ছাসেবী বাড়িতে আসেন, অথবা আপনি ক্লিনিকে যান", "A health worker or volunteer visits you, or you go to the clinic")}</li>
           <li>{t("তাঁরা নিজের ফোন বা ট্যাবলেটে সুস্থ দিয়ে লক্ষণ মিলিয়ে দেখেন", "They check your symptoms with Sustho on their phone or tablet")}</li>
-          <li>{t("দরকার হলে ৯৯৯ কল, ঠিক হাসপাতাল খোঁজা বা ডাক্তারের সিরিয়ালে সাহায্য করেন", "If needed, they help you call 999, find the right hospital or book a doctor")}</li>
+          <li>{t("দরকার হলে অ্যাম্বুলেন্স ডাকা, ঠিক হাসপাতাল খোঁজা বা ডাক্তারের সিরিয়ালে সাহায্য করেন", "If needed, they help you call an ambulance, find the right hospital or book a doctor")}</li>
         </ol>
       </div>
       <Section>{t("আপনার এলাকার স্বাস্থ্যকর্মী", "Health workers in your area")}</Section>
@@ -342,8 +339,6 @@ function Body() {
         </div>
       </div>
       <DemoNote what={["ডেমো: আসল USSD কোড ও SMS চালু করতে মোবাইল অপারেটরের সাথে চুক্তি লাগবে (Round 1 এর পরে)। এখানে কিছু ডায়াল বা পাঠানো হয় না।", "Demo: a real USSD code and SMS need an agreement with a mobile operator (after Round 1). Nothing here is dialled or sent."]} />
-      <div className="small" style={{ padding: "0 18px 6px", color: "var(--rose-t)", fontWeight: 600 }}>{t("জরুরি হলে যেকোনো ফোন থেকে ৯৯৯ ফ্রি", "In an emergency, 999 is free from any phone")}</div>
-      <EmergencyCalls />
 
       <div className="np-pick" role="tablist" aria-label={t("কীভাবে ব্যবহার করবেন", "Ways to use Sustho")}>
         {MODES.map((m) => (

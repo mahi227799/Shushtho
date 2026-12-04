@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Disclaimer, EmergencyCalls, ListenButton, Phone, TopBack } from "@/components/Phone";
+import { Disclaimer, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { useLang } from "@/lib/i18n";
 
@@ -83,7 +83,7 @@ const DISEASES: Disease[] = [
     test: ["লিভার টেস্ট (বিলিরুবিন), গর্ভবতী হলে আজই ডাক্তার", "Liver test (bilirubin). If pregnant, see a doctor today"], prevent: ["ফোটানো পানি, ঝাড়ফুঁক নয়, চিকিৎসকের কাছে যান", "Boiled water. See a doctor, not a healer"] },
   { id: "nipah", icon: "warn", tone: "red", name: ["নিপাহ ভাইরাস", "Nipah virus"], how: ["শীতে কাঁচা খেজুরের রস থেকে, বিরল কিন্তু মারাত্মক", "From raw date palm sap in winter. Rare but deadly"],
     w: { rawsap: 4, fever: 2, headache: 1, confusion: 3, breath: 1, vomit: 1 }, cases: [2, 0, 0, 1, 1, 0, 1, 0], trend: [0, 0, 0, 0, 0, 0, 0, 0],
-    test: ["এখনই হাসপাতালে যান এবং ১৬২৬৩ এ জানান", "Go to hospital now and call 16263"], prevent: ["কাঁচা খেজুরের রস খাবেন না, ফুটিয়ে খান", "Never drink raw date palm sap; boil it first"] },
+    test: ["এখনই হাসপাতালে যান", "Go to hospital now"], prevent: ["কাঁচা খেজুরের রস খাবেন না, ফুটিয়ে খান", "Never drink raw date palm sap; boil it first"] },
   { id: "chik", icon: "bone", tone: "pink", name: ["চিকুনগুনিয়া", "Chikungunya"], how: ["এডিস মশার কামড়ে", "Spread by Aedes mosquitoes"],
     w: { fever: 2, joint: 3, rash: 1, headache: 1, weakness: 1, mosquito: 1 }, cases: [180, 70, 10, 20, 30, 25, 8, 15], trend: [-8, -5, -10, -3, -6, -2, -9, -4],
     test: ["ডাক্তার দেখান, রক্ত পরীক্ষা লাগতে পারে", "See a doctor, a blood test may be needed"], prevent: ["মশারি, জমা পানি ফেলে দিন", "Bed nets, empty standing water"] },
@@ -215,14 +215,13 @@ function Body() {
           {checked && urgent && (
             <>
               <div className="card fade-in on-dark" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
-                <div className="row" style={{ fontWeight: 700 }}><I n="siren" size={18} />{t("এখনই হাসপাতালে যান বা ৯৯৯ এ কল করুন", "Go to hospital now or call 999")}</div>
+                <div className="row" style={{ fontWeight: 700 }}><I n="siren" size={18} />{t("এখনই হাসপাতালে যান", "Go to hospital now")}</div>
                 <ul style={{ margin: "8px 0 0 20px", fontSize: 14, lineHeight: 1.5 }}>
                   {redHits.map((s) => <li key={s.id}>{tt(s.l)}</li>)}
                   {extraRed.map((r, i) => <li key={i}>{tt(r)}</li>)}
                 </ul>
                 <Link href="/hospital/" className="btn w sm" style={{ marginTop: 10 }}>{t("ঠিক হাসপাতাল খুঁজুন →", "Find the right hospital →")}</Link>
               </div>
-              <EmergencyCalls />
             </>
           )}
 

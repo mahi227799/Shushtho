@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Disclaimer, EmergencyCalls, ListenButton, Phone, TopBack } from "@/components/Phone";
+import { Disclaimer, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { useLang } from "@/lib/i18n";
 
 /* First aid guides. Red flags are fixed text taken from trusted guidance (rules.md 2.8),
-   never generated. Every guide shows red flags first, 999 / 16263, its source and the disclaimer. */
+   never generated. Every guide shows red flags first (when to go to hospital), its source and the disclaimer. */
 type L = [string, string]; // [Bangla, English]
 type Guide = { id: string; icon: string; tone: string; title: L; sub: L; red: L[]; steps: L[]; dont: L[]; src: L };
 
@@ -141,7 +141,7 @@ const GUIDES: Guide[] = [
       ["চিৎ করে শুইয়ে পা দুটো প্রায় এক ফুট উঁচু করে দিন।", "Lay the person on their back and raise the legs about one foot."],
       ["টাইট কাপড় ঢিলা করুন, ভিড় সরিয়ে বাতাস আসতে দিন।", "Loosen tight clothing and keep the crowd back for fresh air."],
       ["জ্ঞান ফিরলে আস্তে আস্তে বসান, তারপর পানি দিন।", "When awake, help them sit up slowly, then give water."],
-      ["জ্ঞান না ফিরলেও শ্বাস নিলে কাত করে শুইয়ে দিন এবং ৯৯৯ এ কল করুন।", "If still unconscious but breathing, lay them on their side and call 999."],
+      ["জ্ঞান না ফিরলেও শ্বাস নিলে কাত করে শুইয়ে দিন এবং অ্যাম্বুলেন্স ডাকুন বা দ্রুত হাসপাতালে নিন।", "If still unconscious but breathing, lay them on their side and call an ambulance or get them to hospital fast."],
     ],
     dont: [
       ["পুরো জ্ঞান না ফেরা পর্যন্ত মুখে পানি বা খাবার দেবেন না", "No water or food until fully awake"],
@@ -160,7 +160,7 @@ const GUIDES: Guide[] = [
       ["না পারলে সামনে ঝুঁকিয়ে দুই কাঁধের মাঝখানে হাতের তালু দিয়ে ৫ বার জোরে চাপড় দিন।", "If not, lean them forward and give 5 firm back blows between the shoulder blades."],
       ["তারপর পেছন থেকে জড়িয়ে নাভির একটু উপরে ৫ বার ভেতরে ও উপরে চাপ দিন। পালা করে চালিয়ে যান।", "Then stand behind, put your fist just above the navel and give 5 inward-upward thrusts. Keep alternating."],
       ["১ বছরের কম শিশু: হাতের উপর উপুড় করে পিঠে ৫ চাপড়, তারপর দুই আঙুলে বুকে ৫ চাপ। পেটে চাপ দেবেন না।", "Baby under 1: lay face down on your forearm, 5 back blows, then 5 chest presses with two fingers. No stomach thrusts."],
-      ["অজ্ঞান হলে ৯৯৯ এ কল করে বুকে চাপ (CPR) শুরু করুন।", "If they become unconscious, call 999 and start chest presses (CPR)."],
+      ["অজ্ঞান হলে বুকে চাপ (CPR) শুরু করুন এবং কাউকে অ্যাম্বুলেন্স ডাকতে বলুন।", "If they become unconscious, start chest presses (CPR) and ask someone to call an ambulance."],
     ],
     dont: [
       ["না দেখে গলায় আঙুল ঢুকাবেন না", "Do not push a finger blindly into the throat"],
@@ -228,12 +228,11 @@ function Body() {
 
         {/* Red flags first (rules.md 2.2) */}
         <div className="card on-dark" style={{ background: "radial-gradient(120% 140% at 90% 0%,#FF5A6C,#8A1022)", border: "none" }}>
-          <div className="row" style={{ fontWeight: 700, fontSize: 15 }}><I n="siren" size={18} />{t("এখনই ৯৯৯ এ কল করুন যদি:", "Call 999 now if:")}</div>
+          <div className="row" style={{ fontWeight: 700, fontSize: 15 }}><I n="siren" size={18} />{t("এখনই হাসপাতালে যান যদি:", "Go to hospital now if:")}</div>
           <ul style={{ margin: "8px 0 0 20px", fontSize: 14, lineHeight: 1.5 }}>
             {open.red.map((r, i) => <li key={i}>{tt(r)}</li>)}
           </ul>
         </div>
-        <EmergencyCalls />
 
         <div className="section-h" style={{ fontSize: 15 }}>{t("যা করবেন", "What to do")}</div>
         <div className="card" style={{ padding: "6px 14px" }}>
@@ -268,13 +267,9 @@ function Body() {
         <div className="row">
           <span className="ic tone-red"><I n="siren" size={20} /></span>
           <div style={{ flex: 1 }}>
-            <b>{t("গুরুতর হলে আগে কল করুন", "If it is serious, call first")}</b>
+            <b>{t("গুরুতর হলে আগে হাসপাতালে যান", "If it is serious, go to hospital first")}</b>
             <div className="small muted">{t("শ্বাস বন্ধ, অজ্ঞান, প্রচুর রক্তপাত", "Not breathing, unconscious, heavy bleeding")}</div>
           </div>
-        </div>
-        <div className="row" style={{ gap: 8, marginTop: 10 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("৯৯৯", "999")}</a>
-          <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("১৬২৬৩", "16263")}</a>
         </div>
       </div>
 

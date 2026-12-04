@@ -35,7 +35,7 @@ const RX = {
     ["২ থেকে ৩ দিন বিশ্রাম নিন", "Rest for 2 to 3 days"],
   ] as L[],
   sooner: [
-    ["শ্বাসকষ্ট বা বুকে ব্যথা হলে এখনই ৯৯৯ এ কল করুন", "Breathing trouble or chest pain: call 999 now"],
+    ["শ্বাসকষ্ট বা বুকে ব্যথা হলে এখনই হাসপাতালে যান", "Breathing trouble or chest pain: go to hospital now"],
     ["ওষুধ খাওয়ার পরে র‍্যাশ, ঠোঁট বা মুখ ফুলে গেলে ওষুধ বন্ধ করে এখনই ডাক্তার দেখান", "Rash or swollen lips or face after a medicine: stop it and see a doctor at once"],
     ["৩ দিনের বেশি জ্বর থাকলে বা ১০৩°F এর বেশি হলে", "Fever for more than 3 days, or above 103°F"],
     ["পানি গিলতেও কষ্ট হলে", "Even water is hard to swallow"],
@@ -129,10 +129,6 @@ function RxExplain({ date, child }: { date: string; child: boolean }) {
       <div className="card redcard" style={{ margin: "0 0 12px", fontSize: 13 }}>
         <b><I n="warn" size={15} /> {t("এগুলো হলে তারিখের আগেই যান", "Go sooner if")}</b>
         <ul className="info-list" style={{ marginTop: 6 }}>{RX.sooner.map((s, i) => <li key={i}>{tt(s)}</li>)}</ul>
-        <div className="row" style={{ gap: 8, marginTop: 8 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("৯৯৯", "999")}</a>
-          <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("১৬২৬৩", "16263")}</a>
-        </div>
       </div>
 
       <div style={{ fontWeight: 700, margin: "4px 0 6px" }}>{t("কোন ওষুধ কীসের জন্য", "Which medicine is for what")}</div>
@@ -219,10 +215,6 @@ function ReportExplain({ date, child }: { date: string; child: boolean }) {
       <div className="card redcard" style={{ margin: "0 0 12px", fontSize: 13 }}>
         <b><I n="warn" size={15} /> {t("এগুলো হলে এখনই হাসপাতালে যান", "Go to hospital now if")}</b>
         <ul className="info-list" style={{ marginTop: 6 }}>{REPORT.danger.map((s, i) => <li key={i}>{tt(s)}</li>)}</ul>
-        <div className="row" style={{ gap: 8, marginTop: 8 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("৯৯৯", "999")}</a>
-          <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("১৬২৬৩", "16263")}</a>
-        </div>
       </div>
 
       <div style={{ fontWeight: 700, margin: "4px 0 6px" }}>{tt(REPORT.test)}</div>

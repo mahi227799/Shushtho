@@ -107,10 +107,6 @@ function HomeBody() {
           </div>
         </Tilt>
       </Link>
-      <div className="row" style={{ margin: "-2px 14px 12px", gap: 8 }}>
-        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
-        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
-      </div>
 
       {/* Emergency burn unit: its own section with its own logo */}
       <Link href="/burn/" className="home-burn">

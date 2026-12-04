@@ -405,7 +405,7 @@ function MineTab({ policy, setPolicy, goClaims }: { policy: Policy | null; setPo
             <li>{t("হাসপাতাল বিমা কোম্পানির কাছে অনুমোদন চাইবে (সাধারণত কয়েক ঘণ্টা)।", "The hospital asks the insurer for approval (usually a few hours).")}</li>
             <li>{t("ছুটির সময় শুধু কভারের বাইরের অংশ দেবেন।", "At discharge you pay only what is not covered.")}</li>
           </ol>
-          <div className="small muted" style={{ textAlign: "center" }}>{t("জরুরি হলে আগে চিকিৎসা, কাগজ পরে। ৯৯৯ এ কল করুন।", "In an emergency, treatment first, papers later. Call 999.")}</div>
+          <div className="small muted" style={{ textAlign: "center" }}>{t("জরুরি হলে আগে চিকিৎসা, কাগজ পরে।", "In an emergency, treatment first, papers later.")}</div>
         </Sheet>
       )}
       {claim && <ClaimStatus c={claim} onClose={() => setClaim(null)} />}

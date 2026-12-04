@@ -201,7 +201,7 @@ function DoctorSheet({ d, initial, onClose }: { d: Doctor; initial: Mode | null;
         </>
       )}
       <div style={{ marginTop: 8 }}><DemoCall num={d.phone} /></div>
-      <div className="small muted" style={{ marginTop: 10, textAlign: "center" }}>{t("জরুরি হলে অপেক্ষা নয়, ৯৯৯ এ কল করুন", "In an emergency do not wait, call 999")}</div>
+      <div className="small muted" style={{ marginTop: 10, textAlign: "center" }}>{t("জরুরি হলে অপেক্ষা নয়, এখনই হাসপাতালে যান", "In an emergency do not wait, go to hospital now")}</div>
     </Sheet>
   );
 }

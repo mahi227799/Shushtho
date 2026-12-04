@@ -13,8 +13,8 @@ import { DOCTORS, type Doctor } from "@/lib/demo";
 import { MILESTONES, PROBLEMS, SPECIAL_HELP, SPECIAL_RIGHTS, type Problem, type Who } from "@/lib/mch";
 
 const GROUP: Record<Who, { icon: string; tone: string; l: L; warn: L }> = {
-  mother: { icon: "heart", tone: "pink", l: ["মা", "Mother"], warn: ["এই সমস্যাগুলোর কোনোটি হলে দেরি না করে ডাক্তার দেখান। খুব জরুরি হলে ৯৯৯।", "If any of these problems happen, see a doctor without delay. In an emergency, call 999."] },
-  child: { icon: "baby", tone: "blue", l: ["শিশু", "Child"], warn: ["শিশুর এসবের কোনোটি হলে দেরি না করে ডাক্তার দেখান। খুব জরুরি হলে ৯৯৯।", "If your child has any of these, see a doctor without delay. In an emergency, call 999."] },
+  mother: { icon: "heart", tone: "pink", l: ["মা", "Mother"], warn: ["এই সমস্যাগুলোর কোনোটি হলে দেরি না করে ডাক্তার দেখান বা কাছের হাসপাতালে যান।", "If any of these problems happen, see a doctor or go to the nearest hospital without delay."] },
+  child: { icon: "baby", tone: "blue", l: ["শিশু", "Child"], warn: ["শিশুর এসবের কোনোটি হলে দেরি না করে ডাক্তার দেখান বা কাছের হাসপাতালে যান।", "If your child has any of these, see a doctor or go to the nearest hospital without delay."] },
   special: { icon: "handheart", tone: "purple", l: ["বিশেষ শিশু", "Special child"], warn: ["এসব লক্ষণ দেখলে ডাক্তার দেখান। তাড়াতাড়ি সাহায্য সবচেয়ে কাজে দেয়।", "If you notice any of these signs, see a doctor. Early help works best."] },
 };
 

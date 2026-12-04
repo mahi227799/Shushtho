@@ -153,7 +153,7 @@ function Body() {
 
       <div className="set-group">
         <h3>{t("সাহায্য", "HELP")}</h3>
-        <Row icon="phonecall" tone="red" title={t("হেল্পলাইন ও সাহায্য", "Helplines and help")} sub="999 · 16263 · 333 · 109" onClick={() => setSheet("help")} />
+        <Row icon="phonecall" tone="red" title={t("হেল্পলাইন ও সাহায্য", "Helplines and help")} sub="333 · 109" onClick={() => setSheet("help")} />
         <Row icon="bug" tone="amber" title={t("বাগ রিপোর্ট করুন", "Report a bug")} sub={t("অ্যাপে কিছু কাজ না করলে", "When something in the app does not work")} onClick={() => setSheet("bug")} />
         <Row icon="flag" tone="purple" title={t("সমস্যা জানান", "Report an issue")} sub={t("ভুল তথ্য, বেশি টাকা, নকল ওষুধ, খারাপ ব্যবহার", "Wrong info, overcharging, fake medicine, bad behaviour")} onClick={() => setSheet("issue")} />
         {reports.length > 0 && <Row icon="list" tone="slate" title={t("আমার রিপোর্ট", "My reports")} right={<span className="chip n">{n(reports.length)}</span>} onClick={() => setSheet("reports")} />}
@@ -228,15 +228,13 @@ function HelpSheet({ onClose, onReport }: { onClose: () => void; onReport: (k: "
   const { t } = useT();
   const [faq, setFaq] = useState<number | null>(null);
   const LINES: { num: string; l: L; sub: L; red?: boolean }[] = [
-    { num: "999", l: ["৯৯৯ জাতীয় জরুরি সেবা", "999 National emergency"], sub: ["অ্যাম্বুলেন্স, পুলিশ, ফায়ার সার্ভিস, ফ্রি", "Ambulance, police, fire service, free"], red: true },
-    { num: "16263", l: ["১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Shasthya Batayan"], sub: ["২৪ ঘণ্টা ডাক্তারের পরামর্শ", "Doctor advice, 24 hours"] },
     { num: "333", l: ["৩৩৩ জাতীয় তথ্য সেবা", "333 National information"], sub: ["সরকারি সেবার তথ্য", "Government service information"] },
     { num: "109", l: ["১০৯ নারী ও শিশু নির্যাতন প্রতিরোধ", "109 Violence against women and children"], sub: ["২৪ ঘণ্টা, ফ্রি", "24 hours, free"] },
   ];
   const FAQ: [L, L][] = [
     [["আমার তথ্য কোথায় থাকে?", "Where is my data kept?"], ["এই প্রোটোটাইপে সব তথ্য শুধু আপনার ফোনের ব্রাউজারে থাকে। কোনো সার্ভারে যায় না।", "In this prototype everything stays in your phone's browser. Nothing goes to a server."]],
     [["অ্যাপ কি রোগ নির্ণয় করে?", "Does the app diagnose?"], ["না। অ্যাপ শুধু তথ্য দেয় আর ঠিক ডাক্তার বা হাসপাতাল দেখায়। চিকিৎসার জন্য ডাক্তার দেখান।", "No. The app gives information and points you to the right doctor or hospital. See a doctor for treatment."]],
-    [["ইন্টারনেট না থাকলে?", "No internet?"], ["অ্যালার্ম ও প্রাথমিক চিকিৎসার গাইড অফলাইনে চলবে (বিল্ড ফেজ)। জরুরি হলে সরাসরি ৯৯৯ এ কল করুন।", "Alarms and first aid guides will work offline (build phase). In an emergency call 999 directly."]],
+    [["ইন্টারনেট না থাকলে?", "No internet?"], ["অ্যালার্ম ও প্রাথমিক চিকিৎসার গাইড অফলাইনে চলবে (বিল্ড ফেজ)। জরুরি হলে সরাসরি কাছের হাসপাতালে যান।", "Alarms and first aid guides will work offline (build phase). In an emergency go straight to the nearest hospital."]],
   ];
   return (
     <Sheet onClose={onClose} icon="phonecall" tone="red" title={t("হেল্পলাইন ও সাহায্য", "Helplines and help")}>
@@ -300,7 +298,7 @@ function ReportSheet({ kind, acc, onClose, onSent }: { kind: "bug" | "issue"; ac
           <b style={{ fontSize: 17 }}>{t("ধন্যবাদ! রিপোর্ট সেভ হয়েছে", "Thank you! Report saved")}</b>
           <div className="small muted" style={{ marginTop: 4 }}>{t(`রিপোর্ট নং ${n(done)}`, `Report no. ${done}`)}</div>
           <div style={{ fontSize: 13.5, margin: "10px 0 14px" }}>{t("এটি এখন এই ফোনে রাখা আছে। সার্ভার চালু হলে (বিল্ড ফেজে) আমাদের টিমের কাছে যাবে।", "It is kept on this phone for now. It will reach our team once the server is live (build phase).")}</div>
-          {kind === "issue" && <div className="small" style={{ color: "var(--a)", marginBottom: 12 }}>{t("জীবন ঝুঁকিতে থাকলে অপেক্ষা নয়, ৯৯৯ এ কল করুন।", "If a life is at risk, do not wait: call 999.")}</div>}
+          {kind === "issue" && <div className="small" style={{ color: "var(--a)", marginBottom: 12 }}>{t("জীবন ঝুঁকিতে থাকলে অপেক্ষা নয়, এখনই হাসপাতালে যান।", "If a life is at risk, do not wait: go to hospital now.")}</div>}
           <button className="btn g" onClick={onClose}>{t("ঠিক আছে", "Done")}</button>
         </div>
       ) : (

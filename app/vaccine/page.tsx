@@ -9,7 +9,6 @@ import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { CameraCapture } from "@/components/CameraCapture";
 import { DemoNote, Section, Sheet, Tabs, useFmtDate, useT, type L } from "@/components/Dir";
-import { EPI, TD } from "@/lib/demo2";
 import { daysSince, isoDay, useStored } from "@/lib/store";
 import { DEMO, schedule, status, type Person, type Remind, type Row } from "@/lib/vax";
 
@@ -203,10 +202,6 @@ function Body() {
           <li>{t("৩ ঘণ্টার বেশি একটানা কাঁদে", "Nonstop crying for more than 3 hours")}</li>
         </ul>
         <div className="muted" style={{ marginTop: 4 }}>{t("হালকা জ্বর আর ইনজেকশনের জায়গায় ব্যথা ১ থেকে ২ দিন থাকা স্বাভাবিক।", "Mild fever and a sore spot for 1 to 2 days is common.")}</div>
-        <div className="row" style={{ gap: 8, marginTop: 10 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("৯৯৯", "999")}</a>
-          <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("১৬২৬৩", "16263")}</a>
-        </div>
       </div>
 
       <Disclaimer source={["EPI, DGHS (ডেমো সময়সূচি, বিল্ড ফেজে যাচাই)", "EPI, DGHS (demo schedule, checked in build phase)"]} />

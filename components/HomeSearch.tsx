@@ -1,7 +1,7 @@
 "use client";
 
 /* Home search bar with problem categories. Typing a symptom suggests a category (never a diagnosis);
-   emergency words show the 999 prompt first. Picking a category opens /care/ filtered to it. */
+   emergency words show a go-to-hospital prompt first. Picking a category opens /care/ filtered to it. */
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -70,9 +70,9 @@ export function HomeSearch() {
               <I n="siren" size={20} />
               <div style={{ flex: 1 }}>
                 <b>{t("জরুরি মনে হচ্ছে, দেরি করবেন না", "This may be an emergency, do not wait")}</b>
-                <div className="small" style={{ opacity: 0.9 }}>{t("এখনই ৯৯৯ এ কল করুন, তারপর নিচের বিভাগ দেখুন", "Call 999 now, then see the category below")}</div>
+                <div className="small" style={{ opacity: 0.9 }}>{t("এখনই কাছের হাসপাতালে যান, তারপর নিচের বিভাগ দেখুন", "Go to the nearest hospital now, then see the category below")}</div>
               </div>
-              <a href="tel:999" className="btn w sm" style={{ width: "auto", paddingInline: 14 }}><I n="phone" size={16} /> {t("৯৯৯", "999")}</a>
+              <Link href="/hospital/" className="btn w sm" style={{ width: "auto", paddingInline: 14 }}><I n="hospital" size={16} /> {t("হাসপাতাল", "Hospital")}</Link>
             </div>
           )}
           {cats.length > 0 && <div className="hs-h">{t("এই বিভাগে দেখুন", "Look in this category")}</div>}
@@ -103,7 +103,7 @@ export function HomeSearch() {
               <I n="chevron" size={16} style={{ color: "var(--m)" }} />
             </Link>
           ))}
-          {nothing && <div className="small muted" style={{ padding: "10px 12px" }}>{t("মেলেনি। নিচের বিভাগ থেকে বেছে নিন, বা জরুরি হলে ৯৯৯।", "No match. Pick a category below, or call 999 in an emergency.")}</div>}
+          {nothing && <div className="small muted" style={{ padding: "10px 12px" }}>{t("মেলেনি। নিচের বিভাগ থেকে বেছে নিন, বা জরুরি হলে এখনই হাসপাতালে যান।", "No match. Pick a category below, or go to hospital now in an emergency.")}</div>}
           <div className="small muted" style={{ padding: "6px 12px 8px" }}>{t("এটি রোগ নির্ণয় নয়, শুধু কোথায় দেখবেন তা দেখায়।", "This is not a diagnosis, it only shows where to look.")}</div>
         </div>
       )}

@@ -14,7 +14,7 @@ import { initials, saveAccount, useAccount } from "@/lib/account";
 const ITEMS = [
   { href: "/settings/", icon: "settings", tone: "teal", bn: "সেটিংস", en: "Settings", subBn: "ভাষা, থিম, নোটিফিকেশন, অ্যালার্ম", subEn: "Language, theme, notifications, alarms" },
   { href: "/settings/?s=privacy", icon: "lock", tone: "purple", bn: "গোপনীয়তা", en: "Privacy", subBn: "আপনার ডেটা, ডাউনলোড বা মুছে ফেলুন", subEn: "Your data, download or delete it" },
-  { href: "/settings/?s=help", icon: "phonecall", tone: "green", bn: "সাহায্য ও হেল্পলাইন", en: "Help and helplines", subBn: "৯৯৯, ১৬২৬৩ ও অন্য নম্বর", subEn: "999, 16263 and other numbers" },
+  { href: "/settings/?s=help", icon: "phonecall", tone: "green", bn: "সাহায্য ও হেল্পলাইন", en: "Help and helplines", subBn: "হেল্পলাইন নম্বর ও প্রশ্নোত্তর", subEn: "Helpline numbers and FAQ" },
   { href: "/settings/?s=bug", icon: "bug", tone: "amber", bn: "বাগ রিপোর্ট", en: "Report a bug", subBn: "অ্যাপে কিছু কাজ না করলে", subEn: "When something in the app does not work" },
   { href: "/settings/?s=issue", icon: "flag", tone: "red", bn: "সমস্যা জানান", en: "Report an issue", subBn: "ভুল তথ্য, বেশি টাকা, নকল ওষুধ", subEn: "Wrong info, overcharging, fake medicine" },
 ];

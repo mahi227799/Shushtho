@@ -3,7 +3,7 @@
 /* Mental Health: psychologists and psychiatrists with phone numbers and when they sit. Demo data. */
 
 import { useMemo, useState } from "react";
-import { Disclaimer, EmergencyCalls, Phone, TopBack, useToast } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, Pills, Sheet, WeekStrip, nextDays, todayIdx, useDayLabel, useT, type L } from "@/components/Dir";
 import { AREAS, PSYCHS, PSYCH_ROLE, type Psych } from "@/lib/demo";
@@ -44,9 +44,8 @@ function Body() {
             <div className="muted" style={{ marginTop: 2 }}>{t("কথা বললে হালকা লাগে। আপনার কথা গোপন থাকবে।", "Talking helps. What you share stays private.")}</div>
           </div>
         </div>
-        <div className="small" style={{ marginTop: 10, color: "var(--rose-t)" }}>{t("নিজের বা অন্যের ক্ষতি করার চিন্তা এলে এখনই ৯৯৯ এ কল করুন বা কাছের কাউকে পাশে ডাকুন।", "If you have thoughts of harming yourself or someone else, call 999 now or ask someone near you to stay with you.")}</div>
+        <div className="small" style={{ marginTop: 10, color: "var(--rose-t)" }}>{t("নিজের বা অন্যের ক্ষতি করার চিন্তা এলে এখনই কাছের হাসপাতালে যান বা কাছের কাউকে পাশে ডাকুন।", "If you have thoughts of harming yourself or someone else, go to the nearest hospital now or ask someone near you to stay with you.")}</div>
       </div>
-      <EmergencyCalls />
       <DemoNote />
 
       <Pills items={ROLES} value={role} onChange={setRole} label={t("ধরন", "Type")} />

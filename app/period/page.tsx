@@ -1,7 +1,7 @@
 "use client";
 
 /* Period tracker (Gynae): log period days, flow and symptoms; see the next period and the fertile window on a
-   calendar; get reminders; and a cycle check that points irregular cycles to a gynae doctor. Danger signs and 999
+   calendar; get reminders; and a cycle check that points irregular cycles to a gynae doctor. Danger signs
    come first. Data stays on this phone. Never a diagnosis, and the fertile window is not birth control. Demo cycles included. */
 
 import Link from "next/link";
@@ -103,7 +103,7 @@ function Tracker({ data, setData, prefs, setPrefs, remind, setRemind }: {
     <div className="fade-in">
       {hasDemo && <DemoNote what={["ডেমো: আগের ৪টি মাসিক আগে থেকে দেওয়া আছে। আপনার তথ্য শুধু এই ফোনে থাকে, কোথাও পাঠানো হয় না।", "Demo: four past periods are filled in. What you log stays on this phone only and is never sent anywhere."]} />}
 
-      {/* Danger signs and 999 first */}
+      {/* Danger signs first */}
       <div className="card redcard" style={{ padding: 12 }}>
         <div className="row" style={{ gap: 10 }}>
           <span className="ic tone-red" style={{ width: 38, height: 38 }}><I n="warn" size={18} /></span>
@@ -112,7 +112,7 @@ function Tracker({ data, setData, prefs, setPrefs, remind, setRemind }: {
         </div>
         {danger && (
           <div className="fade-in">
-            <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "var(--warm-t)" }}>{t("এসব হলে এখনই হাসপাতালে যান বা ৯৯৯ এ কল করুন", "Go to hospital now or call 999 if")}</div>
+            <div className="small" style={{ fontWeight: 700, margin: "10px 0 4px", color: "var(--warm-t)" }}>{t("এসব হলে এখনই হাসপাতালে যান", "Go to hospital now if")}</div>
             <ul className="info-list">
               <li>{t("২ ঘণ্টার বেশি ধরে প্রতি ঘণ্টায় প্যাড বা কাপড় ভিজে যাচ্ছে", "A pad or cloth is soaked every hour for more than 2 hours")}</li>
               <li>{t("রক্তপাতের সাথে অজ্ঞান ভাব, খুব মাথা ঘোরা বা বুক ধড়ফড়", "Fainting, feeling very dizzy or a racing heart with bleeding")}</li>
@@ -121,10 +121,6 @@ function Tracker({ data, setData, prefs, setPrefs, remind, setRemind }: {
             </ul>
           </div>
         )}
-        <div className="row" style={{ gap: 8, marginTop: 10 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
-          <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" size={16} /> {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
-        </div>
       </div>
 
       {/* Where you are in the cycle */}
@@ -469,8 +465,7 @@ function DaySheet({ day, a, data, today, onClose, onSave }: { day: string; a: An
           {warn && (
             <div className="card redcard" style={{ margin: "12px 0 0", padding: 12 }}>
               <b style={{ fontSize: 14 }}>{t("বেশি রক্তপাতের সাথে মাথা ঘোরা বা বড় চাকা", "Heavy bleeding with dizziness or large clots")}</b>
-              <div className="small" style={{ marginTop: 4 }}>{t("আজই ডাক্তার দেখান। অজ্ঞান হলে বা খুব দুর্বল লাগলে এখনই ৯৯৯ এ কল করুন।", "See a doctor today. If fainting or very weak, call 999 now.")}</div>
-              <a href="tel:999" className="btn r sm" style={{ marginTop: 8 }}><I n="phone" size={16} /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
+              <div className="small" style={{ marginTop: 4 }}>{t("আজই ডাক্তার দেখান। অজ্ঞান হলে বা খুব দুর্বল লাগলে এখনই হাসপাতালে যান।", "See a doctor today. If fainting or very weak, go to hospital now.")}</div>
             </div>
           )}
           <button className="btn g" style={{ marginTop: 12 }} onClick={() => onSave(day, on, { flow, sym, note })}><I n="check" /> {t("সেভ করুন", "Save")}</button>

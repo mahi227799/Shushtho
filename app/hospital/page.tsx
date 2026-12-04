@@ -197,8 +197,6 @@ function HospitalBody() {
       <div className="row" style={{ padding: "0 14px", gap: 8 }}>
         <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("৩টি যাচাই করা অ্যাম্বুলেন্স কাছে আছে (ডেমো)", "3 verified ambulances nearby (demo)"))}><I n="ambulance" /> {t("অ্যাম্বুলেন্স", "Ambulance")}</button>
         <button className="btn o sm" style={{ flex: 1 }} onClick={() => toast(t("লোকেশন পরিবারকে পাঠানো হয়েছে (ডেমো)", "Location sent to family (demo)"))}><I n="pin" /> {t("শেয়ার", "Share")}</button>
-        <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯", "999")}</a>
-        <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩", "16263")}</a>
       </div>
       <Disclaimer />
 

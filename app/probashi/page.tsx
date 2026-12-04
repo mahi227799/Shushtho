@@ -357,7 +357,7 @@ function Dashboard({ link, onBack, onStop }: { link: FLink; onBack: () => void; 
 
       <Section><I n="siren" size={16} /> {t("জরুরি SOS", "Emergency SOS")}</Section>
       <div className="card" style={{ marginTop: 0, fontSize: 13 }}>
-        {has("sos") ? t("তারা SOS চাপলে আপনি সাথে সাথে তাদের লোকেশন সহ সতর্কতা পাবেন। দূরে থাকলে আপনি তাদের হয়ে ৯৯৯ এ কল করতে পারবেন না, তাই কাছের কাউকে জরুরি যোগাযোগ হিসেবে রাখুন।", "If they press SOS you get an alert with their location at once. From abroad you cannot call 999 for them, so keep someone nearby as their emergency contact.") : <Hidden />}
+        {has("sos") ? t("তারা SOS চাপলে আপনি সাথে সাথে তাদের লোকেশন সহ সতর্কতা পাবেন। দূরে থাকলে আপনি নিজে তাদের হাসপাতালে নিতে পারবেন না, তাই কাছের কাউকে জরুরি যোগাযোগ হিসেবে রাখুন।", "If they press SOS you get an alert with their location at once. From abroad you cannot take them to hospital yourself, so keep someone nearby as their emergency contact.") : <Hidden />}
       </div>
 
       <div className="row" style={{ gap: 8, padding: "0 14px 12px" }}>

@@ -82,7 +82,7 @@ function Body() {
         <b>{t("জেনে রাখুন", "Good to know")}</b>
         <ul className="info-list" style={{ marginTop: 6 }}>
           <li>{t("নার্স ডাক্তারের লেখা চিকিৎসা দেন। ওষুধ বা ডোজ বদলাতে ডাক্তার লাগবে।", "Nurses give the care a doctor has prescribed. Changing a medicine or dose needs a doctor.")}</li>
-          <li>{t("বুকে ব্যথা, শ্বাসকষ্ট বা অজ্ঞান হলে নার্সের অপেক্ষা নয়, ৯৯৯ এ কল করুন।", "For chest pain, breathing trouble or fainting, do not wait for a nurse: call 999.")}</li>
+          <li>{t("বুকে ব্যথা, শ্বাসকষ্ট বা অজ্ঞান হলে নার্সের অপেক্ষা নয়, এখনই হাসপাতালে যান।", "For chest pain, breathing trouble or fainting, do not wait for a nurse: go to hospital now.")}</li>
         </ul>
       </div>
       <Disclaimer source={["নার্সের নিবন্ধন BNMC দিয়ে যাচাই হবে (বিল্ড ফেজ)", "Nurses will be checked against BNMC registration (build phase)"]} />

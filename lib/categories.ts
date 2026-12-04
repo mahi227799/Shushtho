@@ -18,7 +18,7 @@ export const CATEGORIES: Category[] = [
     id: "cardiac", l: ["হৃদরোগ", "Cardiac"], icon: "heart", tone: "red", sub: ["বুকে ব্যথা, হার্ট অ্যাটাক, প্রেশার", "Chest pain, heart attack, blood pressure"],
     keys: ["heart", "cardiac", "chest", "হার্ট", "হৃদ", "বুকে ব্যথা", "বুক ব্যথা", "বুকে চাপ", "অ্যাটাক", "attack", "প্রেশার", "blood pressure", "bp", "palpitation", "বুক ধড়ফড়"],
     red: {
-      title: ["এসব হলে এখনই ৯৯৯", "Call 999 now if"],
+      title: ["এসব হলে এখনই হাসপাতালে যান", "Go to hospital now if"],
       signs: [["বুকে চাপ বা ব্যথা, বাম হাত, চোয়াল বা পিঠে ছড়াচ্ছে", "Chest pressure or pain spreading to the left arm, jaw or back"], ["ঘাম, শ্বাসকষ্ট, বমি ভাব সাথে বুকে ব্যথা", "Chest pain with sweating, breathlessness or nausea"], ["হঠাৎ অজ্ঞান, শ্বাস নিচ্ছে না", "Sudden collapse, not breathing"]],
       now: [["রোগীকে বসিয়ে রাখুন, হাঁটাবেন না। আঁটসাঁট কাপড় ঢিলা করুন।", "Keep the person sitting and still. Loosen tight clothing."], ["অজ্ঞান ও শ্বাস না নিলে বুকের মাঝখানে জোরে ও দ্রুত চাপ দিন (CPR), মিনিটে ১০০ থেকে ১২০ বার।", "If unconscious and not breathing, push hard and fast in the centre of the chest (CPR), 100 to 120 a minute."], ["কাছের ক্যাথ ল্যাব আছে এমন হাসপাতালে যান।", "Go to the nearest hospital with a cath lab."]],
       cta: { href: "/hospital/", l: ["হার্টের জন্য ঠিক হাসপাতাল", "Right hospital for the heart"], icon: "hospital" },
@@ -30,7 +30,7 @@ export const CATEGORIES: Category[] = [
     id: "neuro", l: ["নিউরো (মস্তিষ্ক)", "Neuro (brain)"], icon: "brain", tone: "purple", sub: ["স্ট্রোক, খিঁচুনি, মাথাব্যথা, অবশ", "Stroke, seizures, headache, numbness"],
     keys: ["stroke", "স্ট্রোক", "brain", "মস্তিষ্ক", "ব্রেইন", "neuro", "নিউরো", "মুখ বেঁকে", "অবশ", "paralysis", "প্যারালাইসিস", "খিঁচুনি", "seizure", "মৃগী", "epilepsy", "মাথা ঘোরা", "dizzy", "মাইগ্রেন", "migraine", "কথা জড়িয়ে"],
     red: {
-      title: ["স্ট্রোকের লক্ষণ (BE FAST): এখনই ৯৯৯", "Stroke signs (BE FAST): call 999 now"],
+      title: ["স্ট্রোকের লক্ষণ (BE FAST): এখনই হাসপাতালে যান", "Stroke signs (BE FAST): go to hospital now"],
       signs: [["মুখ এক পাশে বেঁকে যাওয়া", "Face drooping on one side"], ["এক হাত বা পা দুর্বল বা অবশ", "One arm or leg weak or numb"], ["কথা জড়িয়ে যাওয়া বা বুঝতে না পারা", "Slurred speech or trouble understanding"], ["হঠাৎ চোখে না দেখা বা ভারসাম্য হারানো", "Sudden loss of vision or balance"]],
       now: [["লক্ষণ কখন শুরু হলো সময়টা লিখে রাখুন, চিকিৎসার জন্য খুব জরুরি।", "Note the time symptoms started; it decides treatment."], ["খাবার, পানি বা ওষুধ মুখে দেবেন না।", "Give no food, water or medicine by mouth."], ["CT ও নিউরোলজিস্ট আছে এমন হাসপাতালে যান।", "Go to a hospital with CT and a neurologist."]],
       cta: { href: "/hospital/", l: ["CT ও নিউরোলজিস্ট আছে এমন হাসপাতাল", "Hospital with CT and a neurologist"], icon: "hospital" },
@@ -75,7 +75,7 @@ export const CATEGORIES: Category[] = [
     id: "burn", l: ["পোড়া (বার্ন)", "Burns"], icon: "flame", tone: "amber", sub: ["আগুন, গরম পানি, বিদ্যুৎ, কেমিক্যাল", "Fire, hot water, electric, chemical"],
     keys: ["burn", "পোড়া", "পুড়ে", "আগুন", "fire", "গরম পানি", "scald", "ফোসকা", "blister", "acid", "এসিড", "কেমিক্যাল", "chemical"],
     red: {
-      title: ["বড় পোড়ায় এখনই ৯৯৯", "Big burn: call 999 now"],
+      title: ["বড় পোড়ায় এখনই বার্ন ইউনিট বা হাসপাতালে যান", "Big burn: go to a burn unit or hospital now"],
       signs: [["হাতের তালুর চেয়ে বড় পোড়া", "Burn bigger than the person's palm"], ["মুখ, হাত, যৌনাঙ্গে পোড়া, বা বিদ্যুৎ ও কেমিক্যালে পোড়া", "Face, hands or genitals, or an electric or chemical burn"], ["ধোঁয়ায় শ্বাসকষ্ট", "Trouble breathing after smoke"]],
       now: [["পোড়া জায়গা ২০ মিনিট ঠান্ডা চলমান পানিতে রাখুন, বরফ নয়।", "Cool the burn under cool running water for 20 minutes, no ice."], ["টুথপেস্ট, ডিম, তেল লাগাবেন না।", "No toothpaste, egg or oil."]],
       cta: { href: "/burn/", l: ["জরুরি বার্ন ইউনিট: খালি বেড", "Emergency burn unit: free beds"], icon: "flame" },
@@ -87,7 +87,7 @@ export const CATEGORIES: Category[] = [
     id: "mental", l: ["মানসিক স্বাস্থ্য", "Mental health"], icon: "care", tone: "purple", sub: ["দুশ্চিন্তা, বিষণ্ণতা, ঘুম, মানসিক চাপ", "Anxiety, depression, sleep, stress"],
     keys: ["mental", "মানসিক", "মন খারাপ", "depress", "বিষণ্ণ", "anxiety", "দুশ্চিন্তা", "stress", "মানসিক চাপ", "ঘুম", "sleep", "insomnia", "panic", "প্যানিক", "নেশা", "addiction", "সাইকোলজিস্ট", "psycholog", "psychiat"],
     red: {
-      title: ["নিজের বা অন্যের ক্ষতির চিন্তা এলে এখনই ৯৯৯", "Thoughts of harming yourself or others: call 999 now"],
+      title: ["নিজের বা অন্যের ক্ষতির চিন্তা এলে এখনই হাসপাতালে নিন", "Thoughts of harming yourself or others: go to hospital now"],
       signs: [["নিজেকে শেষ করে দেওয়ার কথা বলা বা পরিকল্পনা", "Talking about or planning to end their life"], ["হঠাৎ খুব অস্থির, বাস্তবের সাথে যোগাযোগ নেই", "Suddenly very agitated or out of touch with reality"]],
       now: [["তাকে একা রাখবেন না, শান্তভাবে কথা শুনুন।", "Do not leave them alone; listen calmly."]],
     },
@@ -111,7 +111,7 @@ export const CATEGORIES: Category[] = [
     red: {
       title: ["সুগারের জরুরি লক্ষণ", "Sugar emergency signs"],
       signs: [["খুব ঘাম, কাঁপুনি, এলোমেলো কথা (সুগার কমে যাওয়া)", "Heavy sweating, shaking, confusion (low sugar)"], ["বমি, পেটে ব্যথা, খুব পিপাসা ও ঝিমুনি (সুগার অনেক বেশি)", "Vomiting, belly pain, great thirst and drowsiness (very high sugar)"], ["অজ্ঞান হয়ে যাওয়া", "Unconscious"]],
-      now: [["জ্ঞান থাকলে ও গিলতে পারলে চিনি, গ্লুকোজ বা মিষ্টি জুস দিন।", "If awake and able to swallow, give sugar, glucose or a sweet juice."], ["অজ্ঞান হলে মুখে কিছু দেবেন না, ৯৯৯ এ কল করুন।", "If unconscious, give nothing by mouth and call 999."]],
+      now: [["জ্ঞান থাকলে ও গিলতে পারলে চিনি, গ্লুকোজ বা মিষ্টি জুস দিন।", "If awake and able to swallow, give sugar, glucose or a sweet juice."], ["অজ্ঞান হলে মুখে কিছু দেবেন না, এখনই হাসপাতালে নিন।", "If unconscious, give nothing by mouth and get them to hospital now."]],
     },
     spec: "diabetes", docsHref: "/serial/?spec=diabetes", tests: ["fbs", "hba1c", "creat", "lipid", "tsh"],
     links: [{ href: "/ncd/", l: ["সুগার ও প্রেশার রিডিং", "Sugar and BP readings"], icon: "activity", tone: "red" }, { href: "/reminders/", l: ["ওষুধের অ্যালার্ম", "Medicine alarms"], icon: "alarm", tone: "amber" }],
@@ -133,7 +133,7 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-/** Words that mean "this may be an emergency": the search shows the 999 prompt first. */
+/** Words that mean "this may be an emergency": the search shows a go-to-hospital prompt first. */
 export const EMERGENCY_KEYS = ["cardiac arrest", "heart attack", "chest pain", "বুকে ব্যথা", "বুক ব্যথা", "বুকে চাপ", "হার্ট অ্যাটাক", "stroke", "স্ট্রোক", "মুখ বেঁকে", "অজ্ঞান", "unconscious", "not breathing", "শ্বাস নিচ্ছে না", "শ্বাসকষ্ট", "breathing", "খিঁচুনি", "seizure", "paralysis", "প্যারালাইসিস", "পুড়ে", "burn", "রক্তপাত", "bleeding", "আত্মহত্যা", "suicide", "বিষ খেয়েছে", "poison", "সাপে কেটেছে", "snake", "ডুবে", "drown"];
 
 export function matchCategories(q: string): { cat: Category; strong: boolean }[] {

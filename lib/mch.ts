@@ -67,7 +67,7 @@ export const PROBLEMS: Problem[] = [
     soon: [["স্তন লাল, গরম, শক্ত, সাথে জ্বর", "Breast red, hot and hard, with fever"], ["বোঁটা ফেটে রক্ত পড়ছে", "Cracked, bleeding nipples"]],
     home: [["দুধ জমে ফোলা প্রায়ই হয়। ঘন ঘন খাওয়ান, গরম সেঁক দিন, শিশুর মুখ ঠিকমতো লাগছে কি না দেখুন", "Swelling from full breasts is common. Feed often, use a warm compress, check the baby's latch"]] },
   { id: "m-low", who: "mother", spec: "gynae", level: "soon", mental: true, l: ["প্রসবের পরে মন খারাপ", "Feeling low after birth"], keys: "sad low depression crying anxiety baby blues মন খারাপ কান্না দুশ্চিন্তা বিষণ্ণতা",
-    danger: [["নিজের বা শিশুর ক্ষতি করার চিন্তা আসলে এখনই কাউকে জানান, ৯৯৯ কল করুন", "Thoughts of harming yourself or the baby: tell someone now and call 999"]],
+    danger: [["নিজের বা শিশুর ক্ষতি করার চিন্তা আসলে এখনই কাউকে জানান এবং কাছের হাসপাতালে যান", "Thoughts of harming yourself or the baby: tell someone now and go to the nearest hospital"]],
     soon: [["দুই সপ্তাহের বেশি মন খারাপ, ঘুম বা খাওয়া নেই, শিশুর যত্নে আগ্রহ নেই", "Low for more than two weeks, not sleeping or eating, no interest in caring for the baby"]],
     home: [["প্রথম দুই সপ্তাহ কান্না বা মন খারাপ প্রায়ই হয়। বিশ্রাম নিন, পরিবারের সাহায্য নিন, কথা বলুন", "Crying or feeling low in the first two weeks is common. Rest, accept help from family, talk about it"]] },
   { id: "m-sugar", who: "mother", spec: "gynae", level: "soon", l: ["গর্ভাবস্থায় সুগার বেশি", "High sugar in pregnancy"], keys: "sugar diabetes gestational glucose সুগার ডায়াবেটিস",

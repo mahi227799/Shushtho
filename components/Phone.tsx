@@ -84,7 +84,7 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
           <button className="scr" style={{ width: "100%", marginTop: 6 }} onClick={() => window.dispatchEvent(new Event(ONBOARD_EVENT))}>
             <span className="n"><I n="hand" /></span><span>{t("স্বাগতম স্ক্রিন আবার দেখুন", "Replay welcome screen")}</span>
           </button>
-          <div className="note">{t("শুধু ফ্রন্টএন্ড। কোনো ব্যাকএন্ড, AI কল বা আসল রোগীর তথ্য নেই। জরুরি হলে ৯৯৯ কল করুন।", "Frontend only. No backend, no AI calls, no real patient data. Emergency? Call 999.")}</div>
+          <div className="note">{t("শুধু ফ্রন্টএন্ড। কোনো ব্যাকএন্ড, AI কল বা আসল রোগীর তথ্য নেই।", "Frontend only. No backend, no AI calls, no real patient data.")}</div>
         </aside>
 
         <div className="phone">
@@ -170,16 +170,6 @@ export function Disclaimer({ source, demo = true }: { source?: [string, string];
       <div>এটি তথ্যের জন্য, ডাক্তারের পরামর্শের বিকল্প নয়</div>
       {lang === "en" && <div>This is for information, not a replacement for a doctor&apos;s advice.</div>}
       {demo && <div style={{ marginTop: 6 }}><span className="demo">{t("ডেমো ডেটা", "Demo data")}</span></div>}
-    </div>
-  );
-}
-
-export function EmergencyCalls() {
-  const { t } = useLang();
-  return (
-    <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
-      <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯ জরুরি", "999 Emergency")}</a>
-      <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩ স্বাস্থ্য বাতায়ন", "16263 Health line")}</a>
     </div>
   );
 }

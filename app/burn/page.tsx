@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Disclaimer, EmergencyCalls, Phone, TopBack, useToast } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { BurnLogo } from "@/components/BurnLogo";
 import { DemoCall, DemoNote, Empty, KV, Sheet, todayIdx, useT, type L } from "@/components/Dir";
@@ -21,7 +21,7 @@ const STEPS: { icon: string; l: L }[] = [
   { icon: "hand", l: ["ফুলে যাওয়ার আগে আংটি, চুড়ি, ঘড়ি খুলুন। চামড়ায় লেগে থাকা কাপড় টানবেন না।", "Remove rings, bangles and watches before swelling. Do not pull off stuck clothing."] },
   { icon: "bandage", l: ["পরিষ্কার পলিথিন বা পাতলা পরিষ্কার কাপড় দিয়ে আলতো করে ঢাকুন।", "Cover loosely with clean cling film or a thin clean cloth."] },
   { icon: "ban", l: ["টুথপেস্ট, ডিম, তেল, বরফ বা মলম নয়। ফোসকা ফাটাবেন না।", "No toothpaste, egg, oil, ice or creams. Do not burst blisters."] },
-  { icon: "phone", l: ["বড় পোড়া, মুখ, হাত বা যৌনাঙ্গে পোড়া, শিশু বা বয়স্ক হলে এখনই ৯৯৯ এ কল করুন।", "Big burn, face, hands or genitals, a child or older person: call 999 now."] },
+  { icon: "phone", l: ["বড় পোড়া, মুখ, হাত বা যৌনাঙ্গে পোড়া, শিশু বা বয়স্ক হলে এখনই বার্ন ইউনিট বা হাসপাতালে নিন।", "Big burn, face, hands or genitals, a child or older person: go to a burn unit or hospital now."] },
 ];
 const RED: L[] = [
   ["হাতের তালুর চেয়ে বড় জায়গা পুড়েছে", "Burn bigger than the person's palm"],
@@ -136,14 +136,12 @@ function Body() {
         <div className="row" style={{ marginBottom: 8 }}><span className="ic tone-red"><I n="warn" size={20} /></span><b style={{ flex: 1 }}>{t("এসব হলে সরাসরি বার্ন ইউনিটে নিন", "Go straight to a burn unit if")}</b></div>
         <ul className="info-list">{RED.map((r) => <li key={r[1]}>{tt(r)}</li>)}</ul>
       </div>
-      <EmergencyCalls />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(255,77,97,.12), rgba(var(--fade-rgb),.9))", borderColor: "rgba(255,77,97,.3)" }}>
         <div className="row" style={{ marginBottom: 10 }}>
           <span className="ic tone-red"><I n="ambulance" size={20} /></span>
-          <div style={{ flex: 1 }}><b>{t("অ্যাম্বুলেন্স লাইন", "Ambulance line")}</b><div className="small muted">{t("৯৯৯ এ ফ্রি সরকারি অ্যাম্বুলেন্স, বা বার্ন রোগীর জন্য অক্সিজেনসহ অ্যাম্বুলেন্স", "Free government ambulance on 999, or an ambulance with oxygen for burn patients")}</div></div>
+          <div style={{ flex: 1 }}><b>{t("অ্যাম্বুলেন্স লাইন", "Ambulance line")}</b><div className="small muted">{t("বার্ন রোগীর জন্য অক্সিজেনসহ অ্যাম্বুলেন্স", "Ambulances with oxygen for burn patients")}</div></div>
         </div>
         <div className="row" style={{ gap: 8 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="siren" size={16} /> {t("৯৯৯", "999")}</a>
           <Link href="/ambulance/" className="btn o sm" style={{ flex: 1.4 }}><I n="ambulance" size={16} /> {t("কাছের অ্যাম্বুলেন্স", "Nearby ambulances")}</Link>
         </div>
       </div>
@@ -163,7 +161,7 @@ function Body() {
             <button className={"pill" + (icuOnly ? " on" : "")} onClick={() => setIcuOnly(!icuOnly)} aria-pressed={icuOnly}>{t("আইসিইউ খালি", "ICU free")}</button>
             <button className={"pill" + (kids ? " on" : "")} onClick={() => setKids(!kids)} aria-pressed={kids}>{t("শিশু", "Children")}</button>
           </div>
-          {far && <div className="demo-note" style={{ borderColor: "rgba(255,77,97,.45)", color: "var(--rose-t)", background: "rgba(255,77,97,.08)" }}><I n="warn" size={15} /><span>{t("কাছের বার্ন ইউনিট অনেক দূরে। আগে কাছের হাসপাতালে প্রাথমিক চিকিৎসা নিন, বড় পোড়ায় ৯৯৯ এ অ্যাম্বুলেন্স ডাকুন।", "The nearest burn unit is far. Get first care at the nearest hospital, and call 999 for an ambulance for big burns.")}</span></div>}
+          {far && <div className="demo-note" style={{ borderColor: "rgba(255,77,97,.45)", color: "var(--rose-t)", background: "rgba(255,77,97,.08)" }}><I n="warn" size={15} /><span>{t("কাছের বার্ন ইউনিট অনেক দূরে। আগে কাছের হাসপাতালে প্রাথমিক চিকিৎসা নিন, বড় পোড়ায় অ্যাম্বুলেন্স ডাকুন।", "The nearest burn unit is far. Get first care at the nearest hospital, and call an ambulance for big burns.")}</span></div>}
           <div className="dir-list">
             {units.map((u) => {
               const f = free[u.id];
