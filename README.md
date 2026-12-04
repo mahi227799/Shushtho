@@ -5,6 +5,8 @@ The right hospital, the right medicine, in simple Bangla.
 
 This is the Round 1 frontend prototype for the Aethermind 2026 National Innovation Challenge (Category 2.2, Medical and Healthcare).
 
+**Live demo:** https://sustho.vercel.app (the old shushtho.vercel.app link redirects here)
+
 > **Static prototype, demo data.** This folder is a frontend-only UI. It has no backend, no database, no API routes, no server actions and no AI calls. All hospitals, doctors, prices, patients and readings are made-up demo data. The Rulebook allows only a static frontend mockup and documentation in the repo before **Dec 11, 2026, 12:00 PM**.
 
 ## Screens
