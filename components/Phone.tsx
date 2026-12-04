@@ -23,6 +23,7 @@ export const SCREENS = [
   { href: "/blood/", bn: "রক্ত ও অঙ্গদাতা", en: "Blood & organ donors", icon: "droplet" },
   { href: "/vaccine/", bn: "টিকার সময়সূচি", en: "Vaccine schedule", icon: "syringe" },
   { href: "/ncd/", bn: "সুগার ও প্রেশার", en: "Sugar & BP", icon: "activity" },
+  { href: "/period/", bn: "মাসিক ট্র্যাকার", en: "Period tracker", icon: "calheart" },
   { href: "/nurse/", bn: "বাসায় নার্স", en: "Home nurse", icon: "handheart" },
   { href: "/probashi/", bn: "প্রবাসী কেয়ার", en: "Probashi care", icon: "plane" },
   { href: "/cost/", bn: "খরচ তুলনা", en: "Compare costs", icon: "scale" },

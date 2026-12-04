@@ -40,14 +40,14 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "gynae", l: ["গাইনি (নারী স্বাস্থ্য)", "Gynae (women's health)"], icon: "venus", tone: "pink", sub: ["গর্ভাবস্থা, PCOS, মাসিকের সমস্যা", "Pregnancy, PCOS, period problems"],
-    keys: ["gynae", "gyno", "গাইনি", "pcos", "পিসিওএস", "pregnan", "গর্ভ", "প্রেগন্যান্ট", "period", "মাসিক", "পিরিয়ড", "সাদা স্রাব", "discharge", "menstru", "জরায়ু", "uterus", "নারী", "women", "প্রসব", "delivery"],
+    keys: ["gynae", "gyno", "গাইনি", "pcos", "পিসিওএস", "pregnan", "গর্ভ", "প্রেগন্যান্ট", "period", "মাসিক", "পিরিয়ড", "সাদা স্রাব", "discharge", "menstru", "ঋতুস্রাব", "ovulation", "ডিম্বস্ফোটন", "জরায়ু", "uterus", "নারী", "women", "প্রসব", "delivery"],
     red: {
       title: ["গর্ভাবস্থায় এসব হলে এখনই হাসপাতালে", "In pregnancy, go to hospital now if"],
       signs: [["যোনিপথে রক্তপাত", "Bleeding from the vagina"], ["খিঁচুনি, বা প্রচণ্ড মাথাব্যথা ও চোখে ঝাপসা", "Fits, or severe headache with blurred vision"], ["পেটে তীব্র ব্যথা বা শিশুর নড়াচড়া কমে যাওয়া", "Severe belly pain or the baby moving less"]],
       now: [["রোগীকে বাম কাত করে শুইয়ে রাখুন।", "Lay her on her left side."], ["প্রসব কক্ষ (লেবার রুম) আছে এমন হাসপাতালে যান।", "Go to a hospital with a labour room."]],
     },
     spec: "gynae", docsHref: "/serial/?spec=gynae", hosp: { tags: ["labour"] }, tests: ["cbc", "tsh", "fbs", "urine"],
-    links: [{ href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Pregnancy care"], icon: "baby", tone: "pink" }, { href: "/serial/", l: ["গাইনি ডাক্তারের সিরিয়াল", "Gynae serial"], icon: "calendar", tone: "purple" }, { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue" }],
+    links: [{ href: "/period/", l: ["মাসিক ট্র্যাকার", "Period tracker"], icon: "calheart", tone: "pink" }, { href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Pregnancy care"], icon: "baby", tone: "pink" }, { href: "/serial/", l: ["গাইনি ডাক্তারের সিরিয়াল", "Gynae serial"], icon: "calendar", tone: "purple" }, { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue" }],
   },
   {
     id: "medicine", l: ["মেডিসিন (সাধারণ)", "Medicine (general)"], icon: "steth", tone: "teal", sub: ["জ্বর, সর্দি কাশি, ডায়রিয়া, ডেঙ্গু", "Fever, cold and cough, diarrhoea, dengue"],

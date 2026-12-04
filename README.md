@@ -38,6 +38,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7q | `/probashi/` | Probashi care | My Sustho ID (copy or share). Connect to a family member by their ID, choose "I look after them" or "they look after me" and what is shared; they must accept (demo button). A linked family dashboard shows their local time, medicines taken or missed today, sugar and BP, appointments, reports and SOS, with alerts. Change what you share or stop any time |
 | 7r | `/cost/` | Compare costs | Rough prices of 12 tests and of admission and surgery (ward, cabin, ICU, dengue admission per day with a days stepper; delivery, C-section and appendix packages) at government and private hospitals, ranked low to high with lowest and highest marked, the difference from the lowest, and an overall cheaper-or-dearer ranking |
 | 7s | `/insurance/` | Insurance Hub | Plans: demo health insurance plans (family, one person, senior, mother and baby, low-cost NGO card, expat's family, takaful) with premium, cover, members, room limit, co-pay, waiting period, claim speed, cashless network hospitals, covered and not covered, a premium estimate by age and people, and simple meanings of insurance words. Pick 2 or 3 to compare side by side with the best and worst in each row marked. My policy: a digital card (show at the hospital desk), cover used and left, renewal reminder, cashless hospitals, claim history; add it by hand or from a card photo (demo scan). Claims: cashless and reimbursement steps, papers checklist, start a claim and track it (demo) |
+| 7t | `/period/` | Period tracker (from the Gynae category) | Danger signs with 999 / 16263 first. "My period started today" / "ended today", a month calendar (tap any day to log period days, flow and symptoms such as cramps, acne or extra hair growth), cycle day ring, next period and fertile window estimates, late-period note with pregnancy test advice. Cycle check: short, long or changing cycles, periods over 7 days, heavy flow, no period for 3 months, and a PCOS note that points to a gynae doctor without diagnosing. Stage of life (teen, adult, 45+) changes the ranges. Reminders before the period and for the fertile window with discreet lock-screen text. Self-care and when to see a doctor. Data stays on the phone; demo cycles included. The fertile window is marked as not birth control |
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 | 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
@@ -79,6 +80,7 @@ app/
   doctors/page.tsx    Redirects old Doctor links to Doctors and serial
   burn/page.tsx       7l. Emergency burn unit
   blood/ vaccine/ ncd/ nurse/ probashi/ cost/ insurance/   7m to 7s. Service screens
+  period/page.tsx     7t. Period tracker (Gynae)
   radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
   login/page.tsx      10. Sign in / create account
@@ -93,6 +95,8 @@ components/
   RxScanner.tsx       Prescription photo flow: read, confirm, add medicines and alarms
   Dir.tsx             Shared pieces for the service directories (search, filters, sheet, demo call button, payment picker)
   BurnLogo.tsx        Logo for the burn unit section
+  PeriodCard.tsx      Period tracker card on the Gynae screen
+  AiTag.tsx           "AI-generated logo" label
   DocExplain.tsx      Plain-language explanation of a prescription or report in the vault (demo)
   HomeSearch.tsx      Home search bar with problem categories
   LocationPicker.tsx  Manual location picker (burn unit)
@@ -111,6 +115,7 @@ lib/
   vault.ts            Health vault storage in the browser (IndexedDB) and photo compression
   demo2.ts            Demo blood donors, blood banks, organ hospitals, EPI and Td schedule, nurses, family profiles and prices (all made up)
   insurance.ts        Demo insurers, plans, network hospitals, claim papers and insurance words (all made up)
+  period.ts           Period tracker maths: predictions, fertile window, cycle checks, demo cycles
   store.ts            Small helpers to keep screen data in the browser and work with dates
 ```
 

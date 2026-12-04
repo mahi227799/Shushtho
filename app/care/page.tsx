@@ -10,6 +10,7 @@ import { Disclaimer, EmergencyCalls, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, Section, Stars, useT } from "@/components/Dir";
 import { CATEGORIES, HOSPITALS, TAG_L, type CatId, type Category } from "@/lib/categories";
+import { PeriodCard } from "@/components/PeriodCard";
 import { AREAS, BURN_DOCS, BURN_UNITS, DOCTORS, LABS, PSYCHS, PSYCH_ROLE, SPECS, TESTS } from "@/lib/demo";
 
 export default function CarePage() {
@@ -89,6 +90,8 @@ function CategoryView({ cat }: { cat: Category }) {
           {cat.red.cta && <div style={{ padding: "0 14px 12px" }}><Link href={cat.red.cta.href} className="btn r"><I n={cat.red.cta.icon} /> {tt(cat.red.cta.l)}</Link></div>}
         </>
       )}
+
+      {cat.id === "gynae" && <PeriodCard />}
 
       {/* Doctors */}
       {cat.id === "mental" ? (

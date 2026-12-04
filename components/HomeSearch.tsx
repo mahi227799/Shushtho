@@ -28,6 +28,7 @@ const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }
   { href: "/reminders/", l: ["ওষুধের অ্যালার্ম", "Medicine alarms"], icon: "alarm", tone: "amber", keys: "alarm অ্যালার্ম reminder" },
   { href: "/blood/", l: ["রক্ত ও অঙ্গদাতা", "Blood & organ donors"], icon: "droplet", tone: "red", keys: "blood donor রক্তদাতা donate দান organ অঙ্গ kidney কিডনি liver লিভার cornea কর্নিয়া blood bank ব্লাড ব্যাংক" },
   { href: "/vaccine/", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue", keys: "vaccine টিকা epi bcg mr penta tt td" },
+  { href: "/period/", l: ["মাসিক ট্র্যাকার", "Period tracker"], icon: "calheart", tone: "pink", keys: "period পিরিয়ড মাসিক menstrual ঋতুস্রাব cycle চক্র pcos পিসিওএস ovulation ডিম্বস্ফোটন fertile উর্বর tracker ট্র্যাকার" },
   { href: "/ncd/", l: ["সুগার ও প্রেশার রিডিং", "Sugar & BP readings"], icon: "activity", tone: "red", keys: "sugar সুগার diabetes ডায়াবেটিস bp প্রেশার pressure reading রিডিং glucose" },
   { href: "/nurse/", l: ["বাসায় নার্স", "Home nurse"], icon: "handheart", tone: "amber", keys: "nurse নার্স home বাসা physio ফিজিও elderly বয়স্ক caregiver" },
   { href: "/probashi/", l: ["প্রবাসী কেয়ার", "Probashi care"], icon: "plane", tone: "blue", keys: "probashi প্রবাসী expat abroad বিদেশ family পরিবার connect" },
