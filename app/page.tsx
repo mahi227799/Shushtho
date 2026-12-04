@@ -10,8 +10,7 @@ import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { I, SlotIcon } from "@/components/Icon";
 import { BurnLogo } from "@/components/BurnLogo";
 import { HomeSearch } from "@/components/HomeSearch";
-import { initials, saveAccount, useAccount } from "@/lib/account";
-import { AiTag } from "@/components/AiTag";
+import { useAccount } from "@/lib/account";
 
 const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
@@ -35,7 +34,6 @@ function HomeBody() {
   const fmt = useFmtTime();
   const [who, setWho] = useState(FAMILY[0]);
   const [menu, setMenu] = useState(false);
-  const [more, setMore] = useState(false);
   const { acc } = useAccount();
   const firstName = acc ? acc.name.split(/\s+/)[0] : t("তানভীর", "Tanvir");
   useEffect(() => {
@@ -53,13 +51,7 @@ function HomeBody() {
 
   return (
     <>
-      <div className="home-brand">
-        <div className="logo home-logo"><img src="/logo-mark.png" alt="Sustho" /></div>
-        <b>Sustho</b>
-        <AiTag />
-        <span>Heal • Connect • Thrive</span>
-      </div>
-      <div className="top home-top" style={{ position: "relative" }}>
+      <div className="top" style={{ position: "relative" }}>
         <button className="who" onClick={() => setMenu(!menu)} aria-expanded={menu}>
           <div className="av" style={{ fontSize: init(who).length > 1 ? 11 : 16 }}>{init(who)}</div>
           <div>
@@ -69,39 +61,12 @@ function HomeBody() {
         </button>
         <div className="row" style={{ gap: 8 }}>
           <LangSwitch compact />
-          <button className="more-btn" onClick={() => { setMore(!more); setMenu(false); }} aria-expanded={more} aria-label={t("আরও অপশন", "More options")}><I n="more" size={20} /></button>
+          {/* Sustho logo mark; the small AI badge labels it as AI-generated (Rulebook 7.2) */}
+          <span className="top-logo" title={t("সুস্থ লোগো · লোগোটি AI দিয়ে তৈরি", "Sustho logo · made with an AI image tool")}>
+            <span className="logo"><img src="/logo-mark.png" alt={t("সুস্থ লোগো, AI দিয়ে তৈরি", "Sustho logo, AI-generated")} /></span>
+            <span className="ai-mini" aria-hidden>AI</span>
+          </span>
         </div>
-        {more && (
-          <>
-            <div style={{ position: "fixed", inset: 0, zIndex: 29 }} onClick={() => setMore(false)} />
-            <div className="menu right" role="menu">
-              {acc ? (
-                <Link href="/settings/?s=profile" className="row" style={{ padding: 8, borderRadius: 12, gap: 10 }}>
-                  <div className="av" style={{ width: 34, height: 34, fontSize: 14 }}>{initials(acc.name)}</div>
-                  <div style={{ minWidth: 0 }}><b style={{ fontSize: 14 }}>{acc.name}</b><div className="small muted">{t("প্রোফাইল দেখুন", "View profile")}</div></div>
-                </Link>
-              ) : (
-                <Link href="/login/" className="btn g sm" style={{ margin: "4px 4px 6px", width: "auto" }}><I n="login" size={16} /> {t("সাইন ইন / অ্যাকাউন্ট খুলুন", "Sign in / Create account")}</Link>
-              )}
-              {[
-                { href: "/settings/", icon: "settings", bn: "সেটিংস", en: "Settings" },
-                { href: "/settings/?s=privacy", icon: "lock", bn: "গোপনীয়তা", en: "Privacy" },
-                { href: "/settings/?s=help", icon: "phonecall", bn: "সাহায্য ও হেল্পলাইন", en: "Help and helplines" },
-                { href: "/settings/?s=bug", icon: "bug", bn: "বাগ রিপোর্ট", en: "Report a bug" },
-                { href: "/settings/?s=issue", icon: "flag", bn: "সমস্যা জানান", en: "Report an issue" },
-              ].map((m) => (
-                <Link key={m.href} href={m.href} className="row" role="menuitem" style={{ padding: "10px 8px", borderRadius: 12, gap: 10, minHeight: 44, fontSize: 14 }}>
-                  <I n={m.icon} size={18} style={{ color: "var(--g)" }} /> {t(m.bn, m.en)}
-                </Link>
-              ))}
-              {acc && (
-                <button role="menuitem" onClick={() => { saveAccount(null); setMore(false); toast(t("সাইন আউট হয়েছে", "Signed out")); }} style={{ color: "var(--r)", gap: 10, minHeight: 44, fontSize: 14 }}>
-                  <I n="logout" size={18} /> {t("সাইন আউট", "Sign out")}
-                </button>
-              )}
-            </div>
-          </>
-        )}
         {menu && (
           <div className="menu">
             <div className="small muted" style={{ padding: "4px 8px" }}>{t("কার জন্য দেখছেন?", "Who are you caring for?")}</div>

@@ -13,14 +13,14 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 
 | # | Route | Screen | What you can tap |
 |---|---|---|---|
-| 1 | `/` | Home | Family member switcher, বাং / EN switch, three-dot menu (sign in, settings, privacy, help, report a bug or issue), search bar with 12 problem categories (typed symptoms suggest a category, emergency words show a 999 prompt first), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
+| 1 | `/` | Home | Family member switcher, বাং / EN switch, Sustho logo, search bar with 12 problem categories (typed symptoms suggest a category, emergency words show a 999 prompt first), 3D SOS card, Emergency burn unit section with its own logo, Rog Radar banner, quick actions, today's medicines (linked to the alarms) |
 | 1b | `/care/?c=` | Problem category | Heart, neuro (brain), gynae, medicine, child, burns, mental, bone and joint, skin, diabetes, ENT, eye. Each shows danger signs and 999 first where it applies, then only the matching specialists, hospitals equipped for it (cath lab, CT and neurologist, labour room, NICU / PICU, burn unit), usual tests with prices, and related services |
 | 2 | `/triage/` | Emergency voice triage | Tap the mic to play a demo voice input, toggle symptom chips, the result card changes, go to Thik Hospital |
 | 3 | `/hospital/` | Thik Hospital | 3D tilted map with standing pins (2D / 3D toggle), traffic level changes ETAs, ER Pre-Alert flow |
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 20 Bangladesh services grouped under six headings (Emergency, Find care, Tests and medicine, Track my health, Women and child, Money and family), with search and category filters, each opening its own screen: ambulance, emergency burn unit, blood and organ donors, first aid, Rog Radar, Thik Hospital, doctors and serial, community clinic, home nurse, mental health, home lab test, medicine delivery, sugar and BP, vaccine schedule, health vault, pregnancy care, period tracker, Insurance Hub, cost comparison, Probashi care |
+| 7 | `/services/` | All services | 21 Bangladesh services grouped under six headings (Emergency, Find care, Tests and medicine, Track my health, Women and child, Money and family), with search and category filters, each opening its own screen: ambulance, emergency burn unit, blood and organ donors, first aid, Rog Radar, Thik Hospital, doctors and serial, community clinic, home nurse, mental health, home lab test, medicine delivery, medicine alarms, sugar and BP, vaccine schedule, health vault, pregnancy care, period tracker, Insurance Hub, cost comparison, Probashi care |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
 | 7d | `/serial/` | Doctors and serial | The one doctor option (old `/doctors/` links redirect here, keeping their filters). Full doctor list with specialty, area, "sits today" and female filters; pick video call, audio call or chamber and see the fee for each; chamber days (week strip), hours, new and follow-up fees; book a call slot with payment, or take a chamber serial number (demo) |
 | 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
@@ -43,6 +43,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 | 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
 | 11 | `/settings/` | Settings | Profile (name, phone, email, gender, birth date, blood group, district, emergency contact), language, notifications, privacy toggles, download or delete my data, short privacy policy, helplines and FAQ, report a bug, report an issue, my reports, about and sign out |
+| 12 | `/profile/` | Profile (bottom bar) | Account card with edit, or sign in / create account; links to settings, privacy, help and helplines, report a bug, report an issue; sign out |
 
 The first time the app opens, a **welcome screen** asks for the language, who the app is for (myself, mother, father, child) and offers to turn on alarm notifications. It shows once; "Replay welcome screen" in the laptop side panel shows it again.
 
@@ -85,6 +86,7 @@ app/
   partner/page.tsx    9. Hospital partner dashboard
   login/page.tsx      10. Sign in / create account
   settings/page.tsx   11. Settings
+  profile/page.tsx    12. Profile
 components/
   Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
@@ -150,7 +152,7 @@ We list every AI tool, outside API and open-source tool used in this repo, and u
 | Tool | Type | Used for |
 |---|---|---|
 | Claude (Anthropic) | AI tool | Helped write the code and README of this static mockup from the team's design docs and reference screens. The demo data (hospitals, doctors, prices) was also drafted with Claude and is labelled "Demo data" on screen |
-| AI image generator | AI tool | Made the Sustho logo (green cross with a leaf figure, "Heal • Connect • Thrive"). We removed the background and cropped the symbol for the app icon. It is labelled "AI-generated logo" next to the logo in the app (welcome screen, home, laptop side panel, sign in, partner dashboard and Settings > About) |
+| AI image generator | AI tool | Made the Sustho logo (green cross with a leaf figure, "Heal • Connect • Thrive"). We removed the background and cropped the symbol for the app icon. It is labelled "AI-generated logo" next to the logo in the app (welcome screen, home (small AI badge on the logo), Profile, laptop side panel, sign in, partner dashboard and Settings > About) |
 | Next.js, React, React DOM | Open source (MIT) | Frontend framework and static export |
 | TypeScript | Open source (Apache 2.0) | Type checking |
 | Lucide icons (lucide-react) | Open source (ISC) | Line icons on buttons, tiles and the bottom bar |

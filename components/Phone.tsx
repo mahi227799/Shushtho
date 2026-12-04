@@ -31,6 +31,7 @@ export const SCREENS = [
   { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
   { href: "/radar/", bn: "রোগ রাডার", en: "Rog Radar", icon: "radar" },
   { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "monitor" },
+  { href: "/profile/", bn: "প্রোফাইল", en: "Profile", icon: "user" },
   { href: "/login/", bn: "সাইন ইন", en: "Sign in", icon: "login" },
   { href: "/settings/", bn: "সেটিংস", en: "Settings", icon: "settings" },
 ];
@@ -38,7 +39,7 @@ export const SCREENS = [
 const ToastCtx = createContext<(msg: string) => void>(() => {});
 export const useToast = () => useContext(ToastCtx);
 
-export type Tab = "home" | "scan" | "sos" | "services" | "alarms" | null;
+export type Tab = "home" | "scan" | "sos" | "services" | "profile" | null;
 
 export function Phone({ children, tab = null, nav = true }: { children: React.ReactNode; tab?: Tab; nav?: boolean }) {
   const path = usePathname();
@@ -112,8 +113,6 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
 
 function BottomNav({ tab }: { tab: Tab }) {
   const { t } = useLang();
-  const { meds, taken } = useAlarms();
-  const left = meds.filter((m) => m.on && !taken[m.id]).length;
   const item = (key: Tab, label: string, icon: string, href: string, badge?: number) => (
     <Link href={href} className={tab === key ? "on" : ""}>
       <span className="ni">
@@ -131,7 +130,7 @@ function BottomNav({ tab }: { tab: Tab }) {
         <span className="sos">{t("জরুরি", "SOS")}</span>
       </Link>
       {item("services", t("সেবা", "Services"), "grid", "/services/")}
-      {item("alarms", t("ওষুধ", "Meds"), "alarm", "/reminders/", left)}
+      {item("profile", t("প্রোফাইল", "Profile"), "user", "/profile/")}
     </nav>
   );
 }

@@ -32,6 +32,7 @@ const SERVICES: Svc[] = [
   { id: "radar", cat: "emergency", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar", subBn: "এখন কোন রোগ ছড়াচ্ছে", subEn: "What is spreading now", href: "/radar/" },
   { id: "lab", cat: "tests", icon: "flask", tone: "blue", bn: "বাসায় টেস্ট", en: "Home lab test", subBn: "স্যাম্পল বাসা থেকে", subEn: "Sample from home", href: "/lab/" },
   { id: "pharmacy", cat: "tests", icon: "bike", tone: "green", bn: "ওষুধ বাসায়", en: "Medicine delivery", subBn: "bKash · Nagad · ক্যাশ", subEn: "bKash · Nagad · cash", href: "/pharmacy/" },
+  { id: "alarms", cat: "tests", icon: "alarm", tone: "purple", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms", subBn: "সময়মতো খাওয়ার রিমাইন্ডার", subEn: "Reminders to take medicine on time", href: "/reminders/", keys: "alarm reminder meds medicine অ্যালার্ম রিমাইন্ডার ওষুধ" },
   { id: "cost", cat: "money", icon: "scale", tone: "amber", bn: "খরচ তুলনা", en: "Compare costs", subBn: "টেস্ট ও ভর্তির দাম", subEn: "Test & admission prices", href: "/cost/", keys: "cost খরচ price দাম admission ভর্তি" },
   { id: "insurance", cat: "money", icon: "shieldok", tone: "green", bn: "ইন্স্যুরেন্স হাব", en: "Insurance Hub", subBn: "প্ল্যান, ক্যাশলেস, ক্লেইম", subEn: "Plans, cashless, claims", href: "/insurance/", keys: "insurance ইন্স্যুরেন্স বিমা bima takaful তাকাফুল claim ক্লেইম policy পলিসি premium প্রিমিয়াম" },
   { id: "maternal", cat: "women", icon: "baby", tone: "pink", bn: "মা ও শিশুর যত্ন", en: "Pregnancy care", subBn: "মা ও শিশুর সব তথ্য", subEn: "Mother & child info", href: "/pregnancy/" },
@@ -45,7 +46,7 @@ const SERVICES: Svc[] = [
   { id: "clinic", cat: "find", icon: "landmark", tone: "green", bn: "কমিউনিটি ক্লিনিক", en: "Community clinic", subBn: "সরকারি · ফ্রি ওষুধ", subEn: "Govt · free medicine", href: "/clinics/" },
 ];
 /** Display order inside each category heading. */
-const ORDER = ["ambulance", "burn", "blood", "firstaid", "radar", "hospital", "serial", "clinic", "homecare", "mental", "lab", "pharmacy", "ncd", "vaccine", "vault", "maternal", "period", "insurance", "cost", "probashi"];
+const ORDER = ["ambulance", "burn", "blood", "firstaid", "radar", "hospital", "serial", "clinic", "homecare", "mental", "lab", "pharmacy", "alarms", "ncd", "vaccine", "vault", "maternal", "period", "insurance", "cost", "probashi"];
 const ALIAS: Record<string, string> = { doctor: "serial", telemed: "serial", nurse: "homecare" };
 
 function Grid({ items, k }: { items: Svc[]; k?: string }) {

@@ -31,7 +31,7 @@ function readReports(): Report[] { try { return JSON.parse(localStorage.getItem(
 
 export default function SettingsPage() {
   return (
-    <Phone tab={null}>
+    <Phone tab="profile">
       <Body />
     </Phone>
   );
@@ -92,7 +92,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("সেটিংস", "Settings")} />
+      <TopBack title={t("সেটিংস", "Settings")} back="/profile/" />
 
       {/* profile header */}
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(17,28,25,.9))", borderColor: "rgba(34,211,155,.3)" }}>

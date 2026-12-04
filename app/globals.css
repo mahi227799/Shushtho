@@ -41,11 +41,9 @@ html { -webkit-tap-highlight-color: transparent; }
 .side .brand { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
 .logo { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; flex: none; overflow: hidden; padding: 3px; background: #FBF8F6; box-shadow: 0 8px 24px rgba(34,211,155,.25); }
 .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.home-brand { display: flex; align-items: center; gap: 8px; padding: 14px 18px 0; }
-.home-brand b { font-size: 17px; letter-spacing: .2px; }
-.home-brand span { color: var(--m); font-size: 11px; margin-left: auto; letter-spacing: .3px; }
-.home-logo { width: 30px; height: 30px; border-radius: 9px; padding: 1px; box-shadow: none; }
-.home-top { padding-top: 10px; }
+.top-logo { position: relative; flex: none; display: block; }
+.top-logo .logo { width: 44px; height: 44px; border-radius: 12px; padding: 2px; box-shadow: none; }
+.ai-mini { position: absolute; right: -4px; bottom: -4px; font-size: 8.5px; font-weight: 700; line-height: 1; letter-spacing: .3px; padding: 2px 4px; border-radius: 6px; background: var(--s2); color: var(--m); border: 1px solid var(--line); }
 .logo-card { background: #FBF8F6; border-radius: 22px; padding: 14px 18px; width: min(300px, 86%); box-shadow: 0 12px 40px rgba(34,211,155,.18); }
 .logo-card img { width: 100%; height: auto; display: block; }
 .ai-tag { display: inline-block; font-size: 10px; line-height: 1.3; font-weight: 600; letter-spacing: .2px; color: var(--m); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
@@ -409,8 +407,6 @@ button.chip::after, button.pill::after, .toggle::before, .stepper button::after,
 @media (prefers-reduced-motion: reduce) { .live-dot, .burn-pop { animation: none; } }
 
 /* ---------- Account and settings ---------- */
-.menu.right { left: auto; right: 14px; width: 230px; }
-.more-btn { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--s1); border: 1px solid var(--line); color: var(--t); flex-shrink: 0; }
 .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; margin: 0 14px 14px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
 .auth-tabs button { min-height: 44px; border-radius: 12px; font-weight: 700; font-size: 14px; color: var(--m); display: flex; align-items: center; justify-content: center; gap: 6px; }
 .auth-tabs button.on { background: var(--gd); color: var(--g); box-shadow: inset 0 0 0 1px rgba(34,211,155,.4); }
