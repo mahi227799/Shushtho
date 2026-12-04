@@ -32,7 +32,7 @@ const DEMO: (VaultDoc & { tl: L; pl: L })[] = [
 
 export default function VaultPage() {
   return (
-    <Phone tab="records">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -57,7 +57,6 @@ function Body() {
     setReady(true);
   };
   useEffect(() => { reload(); }, []);
-  useEffect(() => { const c = new URLSearchParams(window.location.search).get("c"); if (CATS.some((x) => x.id === c)) setCat(c as VaultCat); }, []);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const all = useMemo(() => [...docs, ...DEMO.map(({ tl, pl, ...d }) => ({ ...d, title: tt(tl), person: tt(pl) }))], [docs, lang]);
@@ -118,7 +117,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("হেলথ ভল্ট", "Health vault")} back="/records/" />
+      <TopBack title={t("হেলথ ভল্ট", "Health vault")} back="/services/" />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(185,200,195,.1), rgba(17,28,25,.9))" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-slate"><I n="lock" size={20} /></span>

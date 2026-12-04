@@ -48,7 +48,7 @@ const status = (p: Person, r: Row): Status => (p.given[r.id] ? "given" : daysSin
 
 export default function Vaccine() {
   return (
-    <Phone tab="home">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -83,7 +83,7 @@ function Body() {
   if (!p)
     return (
       <>
-        <TopBack title={t("টিকার সময়সূচি", "Vaccine schedule")} back="/" />
+        <TopBack title={t("টিকার সময়সূচি", "Vaccine schedule")} back="/services/" />
         <div style={{ padding: 14 }}><button className="btn g" onClick={() => setAdd(true)}><I n="plus" /> {t("শিশু বা নিজেকে যোগ করুন", "Add a child or yourself")}</button></div>
         {add && <AddSheet onClose={() => setAdd(false)} onSave={(np) => { setPeople([np]); setSel(np.id); setAdd(false); }} />}
       </>
@@ -118,7 +118,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("টিকার সময়সূচি", "Vaccine schedule")} back="/" />
+      <TopBack title={t("টিকার সময়সূচি", "Vaccine schedule")} back="/services/" />
       <DemoNote what={["ডেমো: আয়ানের তথ্য বানানো। আপনার যোগ করা তথ্য শুধু এই ফোনে থাকে।", "Demo: Ayaan's record is made up. What you add stays on this phone only."]} />
 
       <div className="seg" role="group" aria-label={t("কার টিকা", "Whose vaccines")}>

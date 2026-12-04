@@ -15,7 +15,7 @@ const FOOD = [
 
 export default function Reminders() {
   return (
-    <Phone tab="home">
+    <Phone tab="alarms">
       <Body />
     </Phone>
   );

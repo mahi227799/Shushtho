@@ -189,7 +189,7 @@ const GUIDES: Guide[] = [
 
 export default function FirstAid() {
   return (
-    <Phone tab="home">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -258,7 +258,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("প্রাথমিক চিকিৎসা", "First aid")} back="/" />
+      <TopBack title={t("প্রাথমিক চিকিৎসা", "First aid")} back="/services/" />
       <div className="muted small" style={{ padding: "0 18px 10px" }}>{t("ডাক্তার আসার আগে বা হাসপাতালে যাওয়ার পথে কী করবেন, ধাপে ধাপে।", "What to do before medical help arrives, step by step.")}</div>
 
       <div className="card" style={{ background: "linear-gradient(135deg,#3A1219,#1A0D10)", borderColor: "#6A1E2A", padding: "12px 14px" }}>

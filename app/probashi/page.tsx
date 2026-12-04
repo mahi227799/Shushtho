@@ -40,7 +40,7 @@ function tzOffsetMin(tz: string) {
 
 export default function Probashi() {
   return (
-    <Phone tab="family">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -82,7 +82,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("প্রবাসী কেয়ার", "Probashi care")} back="/family/" />
+      <TopBack title={t("প্রবাসী কেয়ার", "Probashi care")} back="/services/" />
       <DemoNote what={["ডেমো: পরিবারের তথ্য বানানো। আসল অ্যাপে দুই পক্ষ রাজি হলে তবেই তথ্য দেখা যাবে।", "Demo: the family details are made up. In the real app details show only after both sides agree."]} />
 
       <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(107,165,255,.16), rgba(17,28,25,.92))", borderColor: "rgba(107,165,255,.4)" }}>

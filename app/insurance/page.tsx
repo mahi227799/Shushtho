@@ -33,7 +33,7 @@ const hospL = (id: string): L => NET_HOSPS.find((h) => h.id === id)?.name ?? [id
 
 export default function Insurance() {
   return (
-    <Phone tab="home">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -49,7 +49,7 @@ function Body() {
   }, []);
   return (
     <>
-      <TopBack title={t("ইন্স্যুরেন্স হাব", "Insurance Hub")} back="/" />
+      <TopBack title={t("ইন্স্যুরেন্স হাব", "Insurance Hub")} back="/services/" />
       <DemoNote what={["ডেমো ডেটা: বিমা কোম্পানি, প্ল্যান ও দাম বানানো। আসল তথ্য আসবে নিবন্ধিত বিমা কোম্পানি থেকে।", "Demo data: insurers, plans and prices are made up. Real details will come from registered insurers."]} />
       <Tabs items={[{ id: "plans", l: ["প্ল্যান", "Plans"], icon: "shieldok" }, { id: "mine", l: ["আমার পলিসি", "My policy"], icon: "wallet" }, { id: "claims", l: ["ক্লেইম", "Claims"], icon: "file" }]} value={tab} onChange={setTab} />
       {tab === "plans" && <PlansTab onUse={(p) => { setPolicy({ planId: p.id, insurer: "", plan: "", no: "", member: readAccount()?.name ?? "", valid: isoDay(365), cover: p.cover, used: 0, people: 1, claims: [] }); setTab("mine"); }} />}

@@ -23,7 +23,7 @@ type Phase = "idle" | "live" | "analyzing" | "result";
 
 export default function Scan() {
   return (
-    <Phone tab="home">
+    <Phone tab="scan">
       <Body />
     </Phone>
   );

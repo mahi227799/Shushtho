@@ -19,7 +19,7 @@ const cleanPhone = (s: string) => toAscii(s).replace(/\D/g, "").replace(/^880/, 
 
 export default function LoginPage() {
   return (
-    <Phone tab="profile">
+    <Phone tab={null}>
       <Body />
     </Phone>
   );

@@ -31,7 +31,7 @@ function readReports(): Report[] { try { return JSON.parse(localStorage.getItem(
 
 export default function SettingsPage() {
   return (
-    <Phone tab="profile">
+    <Phone tab={null}>
       <Body />
     </Phone>
   );

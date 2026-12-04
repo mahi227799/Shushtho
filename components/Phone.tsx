@@ -9,13 +9,36 @@ import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { Pill3D } from "./Fx";
 import { ONBOARD_EVENT, Onboarding } from "./Onboarding";
 import { I } from "@/components/Icon";
-import { GROUPS, SIDE_MAIN, SIDE_MORE, SIDE_RECORDS, TABS, type NavItem, type TabId } from "@/lib/nav";
 
+export const SCREENS = [
+  { href: "/", bn: "হোম", en: "Home", icon: "home" },
+  { href: "/triage/", bn: "জরুরি: ভয়েস ট্রায়াজ", en: "Emergency voice triage", icon: "mic" },
+  { href: "/hospital/", bn: "ঠিক হাসপাতাল", en: "Thik Hospital", icon: "hospital" },
+  { href: "/prescription/", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription", icon: "file" },
+  { href: "/scan/", bn: "ক্যামেরায় ওষুধ স্ক্যান", en: "Camera medicine scan", icon: "camera" },
+  { href: "/reminders/", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms", icon: "alarm" },
+  { href: "/services/", bn: "সব সেবা", en: "All services", icon: "grid" },
+  { href: "/serial/", bn: "ডাক্তার ও সিরিয়াল", en: "Doctors & serial", icon: "steth" },
+  { href: "/burn/", bn: "জরুরি বার্ন ইউনিট", en: "Emergency burn unit", icon: "flame" },
+  { href: "/blood/", bn: "রক্ত ও অঙ্গদাতা", en: "Blood & organ donors", icon: "droplet" },
+  { href: "/vaccine/", bn: "টিকার সময়সূচি", en: "Vaccine schedule", icon: "syringe" },
+  { href: "/ncd/", bn: "সুগার ও প্রেশার", en: "Sugar & BP", icon: "activity" },
+  { href: "/period/", bn: "মাসিক ট্র্যাকার", en: "Period tracker", icon: "calheart" },
+  { href: "/nurse/", bn: "বাসায় নার্স", en: "Home nurse", icon: "handheart" },
+  { href: "/probashi/", bn: "প্রবাসী কেয়ার", en: "Probashi care", icon: "plane" },
+  { href: "/cost/", bn: "খরচ তুলনা", en: "Compare costs", icon: "scale" },
+  { href: "/insurance/", bn: "ইন্স্যুরেন্স হাব", en: "Insurance Hub", icon: "shieldok" },
+  { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
+  { href: "/radar/", bn: "রোগ রাডার", en: "Rog Radar", icon: "radar" },
+  { href: "/partner/", bn: "হাসপাতাল ড্যাশবোর্ড", en: "Hospital dashboard", icon: "monitor" },
+  { href: "/login/", bn: "সাইন ইন", en: "Sign in", icon: "login" },
+  { href: "/settings/", bn: "সেটিংস", en: "Settings", icon: "settings" },
+];
 
 const ToastCtx = createContext<(msg: string) => void>(() => {});
 export const useToast = () => useContext(ToastCtx);
 
-export type Tab = TabId | "sos" | null;
+export type Tab = "home" | "scan" | "sos" | "services" | "alarms" | null;
 
 export function Phone({ children, tab = null, nav = true }: { children: React.ReactNode; tab?: Tab; nav?: boolean }) {
   const path = usePathname();
@@ -46,12 +69,14 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
           </div>
           <LangSwitch />
           <p>{t("Round 1 স্ট্যাটিক প্রোটোটাইপ। বোতাম, চিপ আর টগলে চাপ দিয়ে দেখুন। সব ডেটা ডেমো।", "Round 1 static prototype. Tap the buttons, chips and toggles. All data is demo data.")}</p>
-          {SIDE_MAIN.map((s) => <SideLink key={s.href} s={s} on={norm(path) === s.href} />)}
-          {[...GROUPS, SIDE_RECORDS, SIDE_MORE].map((g) => (
-            <div key={g.id} className="side-group">
-              <div className="side-h">{t(g.l[0], g.l[1])}</div>
-              {g.items.map((s) => <SideLink key={s.href + s.l[1]} s={s} on={norm(path) === s.href} />)}
-            </div>
+          {SCREENS.map((s, i) => (
+            <Link key={s.href} href={s.href} className={"scr" + (norm(path) === s.href ? " on" : "")}>
+              <span className="n"><I n={s.icon} size={16} /></span>
+              <span>
+                {t(s.bn, s.en)}
+                <span className="small" style={{ display: "block", opacity: 0.6 }}>{i + 1}</span>
+              </span>
+            </Link>
           ))}
           <button className="scr" style={{ width: "100%", marginTop: 6 }} onClick={() => window.dispatchEvent(new Event(ONBOARD_EVENT))}>
             <span className="n"><I n="hand" /></span><span>{t("স্বাগতম স্ক্রিন আবার দেখুন", "Replay welcome screen")}</span>
@@ -74,16 +99,6 @@ export function Phone({ children, tab = null, nav = true }: { children: React.Re
   );
 }
 
-function SideLink({ s, on }: { s: NavItem; on: boolean }) {
-  const { t } = useLang();
-  return (
-    <Link href={s.href} className={"scr" + (on ? " on" : "")}>
-      <span className="n"><I n={s.icon} size={16} /></span>
-      <span>{t(s.l[0], s.l[1])}</span>
-    </Link>
-  );
-}
-
 export function LangSwitch({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useLang();
   return (
@@ -97,19 +112,26 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
 
 function BottomNav({ tab }: { tab: Tab }) {
   const { t } = useLang();
-  const item = (x: (typeof TABS)[number]) => (
-    <Link key={x.id} href={x.href} className={tab === x.id ? "on" : ""} aria-current={tab === x.id ? "page" : undefined}>
-      <span className="ni"><I n={x.icon} size={22} /></span>
-      {t(x.l[0], x.l[1])}
+  const { meds, taken } = useAlarms();
+  const left = meds.filter((m) => m.on && !taken[m.id]).length;
+  const item = (key: Tab, label: string, icon: string, href: string, badge?: number) => (
+    <Link href={href} className={tab === key ? "on" : ""}>
+      <span className="ni">
+        <I n={icon} size={22} />
+        {!!badge && <span className="badge">{badge}</span>}
+      </span>
+      {label}
     </Link>
   );
   return (
-    <nav className="nav nav6" aria-label="Main">
-      {TABS.slice(0, 2).map(item)}
+    <nav className="nav" aria-label="Main">
+      {item("home", t("হোম", "Home"), "home", "/")}
+      {item("scan", t("স্ক্যান", "Scan"), "camera", "/scan/")}
       <Link href="/triage/" aria-label={t("জরুরি সাহায্য", "Emergency help")} className="sos-link">
         <span className="sos">{t("জরুরি", "SOS")}</span>
       </Link>
-      {TABS.slice(2).map(item)}
+      {item("services", t("সেবা", "Services"), "grid", "/services/")}
+      {item("alarms", t("ওষুধ", "Meds"), "alarm", "/reminders/", left)}
     </nav>
   );
 }

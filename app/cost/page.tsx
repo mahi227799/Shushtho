@@ -15,7 +15,7 @@ type Row = { f: Facility; lo: number; hi: number; mid: number };
 
 export default function Cost() {
   return (
-    <Phone tab="home">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -65,7 +65,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("খরচ তুলনা", "Compare costs")} back="/" />
+      <TopBack title={t("খরচ তুলনা", "Compare costs")} back="/services/" />
       <DemoNote what={["ডেমো দাম: আনুমানিক, শুধু বোঝানোর জন্য। আসল দাম আসবে হাসপাতালের মূল্য তালিকা থেকে।", "Demo prices: rough, for illustration only. Real prices will come from hospital price lists."]} />
       <Tabs items={[{ id: "test", l: ["টেস্ট", "Tests"], icon: "flask" }, { id: "stay", l: ["ভর্তি ও অপারেশন", "Admission & surgery"], icon: "bed" }]} value={tab} onChange={setTab} />
 

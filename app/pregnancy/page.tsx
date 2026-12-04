@@ -80,7 +80,7 @@ const BABY: Record<Stage, { icon: string; tone: string; title: L; items: L[] }[]
 
 export default function PregnancyPage() {
   return (
-    <Phone tab="home">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -130,7 +130,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("মা ও শিশুর যত্ন", "Pregnancy care")} back="/" />
+      <TopBack title={t("মা ও শিশুর যত্ন", "Pregnancy care")} back="/services/" />
       <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
         <button className={"btn sm " + (tab === "mother" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("mother")} aria-pressed={tab === "mother"}><I n="heart" size={16} /> {t("মা", "Mother")}</button>
         <button className={"btn sm " + (tab === "baby" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("baby")} aria-pressed={tab === "baby"}><I n="baby" size={16} /> {t("শিশু", "Child")}</button>

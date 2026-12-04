@@ -18,7 +18,7 @@ const DEST: { l: L; km: number }[] = [
 
 export default function AmbulancePage() {
   return (
-    <Phone tab="home">
+    <Phone tab="services">
       <Body />
     </Phone>
   );
@@ -34,7 +34,7 @@ function Body() {
 
   return (
     <>
-      <TopBack title={t("অ্যাম্বুলেন্স", "Ambulance")} back="/" />
+      <TopBack title={t("অ্যাম্বুলেন্স", "Ambulance")} back="/services/" />
       <div className="card redcard">
         <div className="row">
           <span className="ic tone-red"><I n="siren" size={20} /></span>
