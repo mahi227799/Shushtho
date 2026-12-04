@@ -117,20 +117,6 @@ function Body() {
       )}
       {list.length === 0 && <div className="muted" style={{ textAlign: "center", padding: 20 }}>{t("কিছু পাওয়া যায়নি", "Nothing found")}</div>}
 
-      <div className="card" style={{ background: "linear-gradient(135deg,#3A1219,#1A0D10)", borderColor: "#6A1E2A" }}>
-        <div className="row">
-          <span className="ic tone-red"><I n="phonecall" /></span>
-          <div style={{ flex: 1 }}>
-            <b>{t("জরুরি নম্বর", "Emergency numbers")}</b>
-            <div className="small muted">{t("৯৯৯ জরুরি · ১৬২৬৩ স্বাস্থ্য বাতায়ন · ১০৯ নারী ও শিশু", "999 emergency · 16263 health line · 109 women & children")}</div>
-          </div>
-        </div>
-        <div className="row" style={{ gap: 8, marginTop: 10 }}>
-          <a href="tel:999" className="btn r sm" style={{ flex: 1 }}>{t("৯৯৯", "999")}</a>
-          <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}>{t("১৬২৬৩", "16263")}</a>
-          <a href="tel:109" className="btn o sm" style={{ flex: 1 }}>{t("১০৯", "109")}</a>
-        </div>
-      </div>
       <Disclaimer />
     </>
   );

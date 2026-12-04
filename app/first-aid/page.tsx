@@ -259,6 +259,9 @@ function Body() {
   return (
     <>
       <TopBack title={t("প্রাথমিক চিকিৎসা", "First aid")} back="/services/" />
+      <div style={{ padding: "0 14px 10px" }}>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("খুঁজুন: পোড়া, কাটা, সাপ…", "Search: burn, cut, snake…")} aria-label={t("খুঁজুন", "Search")} />
+      </div>
       <div className="muted small" style={{ padding: "0 18px 10px" }}>{t("ডাক্তার আসার আগে বা হাসপাতালে যাওয়ার পথে কী করবেন, ধাপে ধাপে।", "What to do before medical help arrives, step by step.")}</div>
 
       <div className="card" style={{ background: "linear-gradient(135deg,#3A1219,#1A0D10)", borderColor: "#6A1E2A", padding: "12px 14px" }}>
@@ -275,9 +278,6 @@ function Body() {
         </div>
       </div>
 
-      <div style={{ padding: "0 14px 10px" }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("খুঁজুন: পোড়া, কাটা, সাপ…", "Search: burn, cut, snake…")} aria-label={t("খুঁজুন", "Search")} />
-      </div>
 
       <div className="stagger" style={{ display: "grid", gap: 8, padding: "0 14px 12px" }}>
         {list.map((g) => (

@@ -2,36 +2,15 @@
 
 /* Mother and child care: information for the mother (pregnancy and after birth), the child (newborn to 5 years)
    and children with special needs, with a problem finder that leads to a doctor call or booking.
-   Danger signs always come first (rules.md 2.2, 2.10). Content follows WHO and DGHS guidance; the week tracker is demo only. */
+   Each tab has one short warning to see a doctor (asked by the team instead of long danger lists). Content follows WHO and DGHS guidance; the week tracker is demo only. */
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Disclaimer, EmergencyCalls, Phone, TopBack } from "@/components/Phone";
+import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
-import { Pills, useT, type L } from "@/components/Dir";
-import { ProblemFinder, SpecialChild } from "@/components/MchFinder";
+import { Pills, SearchBox, useT, type L } from "@/components/Dir";
+import { ProblemList, ProblemResults, SpecialChild } from "@/components/MchFinder";
 
-const MOTHER_RED: L[] = [
-  ["যোনিপথে রক্তপাত", "Bleeding from the vagina"],
-  ["খিঁচুনি", "Fits or convulsions"],
-  ["প্রচণ্ড মাথাব্যথা, চোখে ঝাপসা দেখা", "Severe headache or blurred vision"],
-  ["বেশি জ্বর", "High fever"],
-  ["পেটে তীব্র ব্যথা", "Severe belly pain"],
-  ["শিশুর নড়াচড়া কমে গেছে বা বন্ধ", "Baby moving less or not at all"],
-  ["প্রসব ব্যথার আগেই পানি ভাঙা", "Waters break before labour"],
-  ["মুখ ও হাত ফুলে যাওয়া", "Swollen face or hands"],
-  ["শ্বাসকষ্ট", "Trouble breathing"],
-];
-const BABY_RED: L[] = [
-  ["দুধ টানতে পারছে না বা খাচ্ছে না", "Not able to feed or not feeding"],
-  ["খিঁচুনি", "Fits or convulsions"],
-  ["খুব দ্রুত শ্বাস (মিনিটে ৬০ বা বেশি)", "Fast breathing (60 or more a minute)"],
-  ["শ্বাস নেওয়ার সময় বুকের নিচের অংশ দেবে যাওয়া", "Lower chest pulls in when breathing"],
-  ["জ্বর, বা শরীর খুব ঠান্ডা", "Fever, or body very cold"],
-  ["নিস্তেজ, নাড়া না দিলে নড়ে না", "Very sleepy, moves only when touched"],
-  ["হাতের তালু বা পায়ের তলা হলুদ", "Yellow palms or soles"],
-  ["নাভি লাল বা পুঁজ", "Red or pus at the cord"],
-];
 const ANC: { w: number; l: L; d: L }[] = [
   { w: 16, l: ["১ম চেকআপ", "1st check-up"], d: ["১৬ সপ্তাহের মধ্যে", "By week 16"] },
   { w: 28, l: ["২য় চেকআপ", "2nd check-up"], d: ["২৪ থেকে ২৮ সপ্তাহ", "Weeks 24 to 28"] },
@@ -88,19 +67,6 @@ export default function PregnancyPage() {
   );
 }
 
-function RedCard({ title, items }: { title: string; items: L[] }) {
-  const { tt } = useT();
-  return (
-    <>
-      <div className="card redcard">
-        <div className="row" style={{ marginBottom: 8 }}><span className="ic tone-red"><I n="warn" size={20} /></span><b style={{ flex: 1 }}>{title}</b></div>
-        <ul className="info-list">{items.map((x) => <li key={x[1]}>{tt(x)}</li>)}</ul>
-      </div>
-      <EmergencyCalls />
-    </>
-  );
-}
-
 function Block({ icon, tone, title, items }: { icon: string; tone: string; title: string; items: string[] }) {
   return (
     <div className={"card tone-" + tone} style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
@@ -141,6 +107,8 @@ function Body() {
   return (
     <>
       <TopBack title={t("মা ও শিশুর যত্ন", "Mother & child care")} back="/services/" />
+      <SearchBox value={q} onChange={setQ} placeholder={t("সমস্যা খুঁজুন: জ্বর, বমি, কথা দেরি…", "Search a problem: fever, vomiting, late talking…")} />
+      {q.trim() ? <ProblemResults q={q} /> : (<>
       <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
         <button className={"btn sm " + (tab === "mother" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("mother")} aria-pressed={tab === "mother"}><I n="heart" size={16} /> {t("মা", "Mother")}</button>
         <button className={"btn sm " + (tab === "baby" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("baby")} aria-pressed={tab === "baby"}><I n="baby" size={16} /> {t("শিশু", "Child")}</button>
@@ -149,8 +117,7 @@ function Body() {
 
       {tab === "mother" ? (
         <div className="fade-in">
-          <RedCard title={t("এসব হলে এখনই হাসপাতালে যান", "Go to hospital now if you have")} items={MOTHER_RED} />
-          <ProblemFinder key={"m" + q} who="mother" initialQ={q} />
+          <ProblemList who="mother" />
 
           <div className="card tone-pink" style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
             <div className="row">
@@ -204,7 +171,6 @@ function Body() {
           ]} />
           <Block icon="care" tone="pink" title={t("প্রসবের পরে মায়ের যত্ন", "After birth, for the mother")} items={[
             t("২৪ ঘণ্টার মধ্যে, ৩য় দিনে, ১ থেকে ২ সপ্তাহে এবং ৬ সপ্তাহে চেকআপ।", "Check-ups within 24 hours, on day 3, at 1 to 2 weeks and at 6 weeks."),
-            t("অতিরিক্ত রক্তপাত, জ্বর, দুর্গন্ধযুক্ত স্রাব বা খিঁচুনি হলে এখনই হাসপাতালে যান।", "Heavy bleeding, fever, foul-smelling discharge or fits: go to hospital now."),
             t("দুই সপ্তাহের বেশি খুব মন খারাপ থাকলে কারো সাথে কথা বলুন।", "If you feel very low for more than two weeks, talk to someone."),
           ]} />
           <div style={{ padding: "0 14px 12px" }}><Link href="/mental/" className="btn o sm"><I n="brain" size={16} /> {t("মানসিক স্বাস্থ্য সেবা", "Mental health support")}</Link></div>
@@ -213,8 +179,7 @@ function Body() {
         <div className="fade-in"><SpecialChild /></div>
       ) : (
         <div className="fade-in">
-          <RedCard title={t("শিশুর এসব হলে এখনই হাসপাতালে নিন", "Take the baby to hospital now if")} items={BABY_RED} />
-          <ProblemFinder key={"c" + q} who="child" initialQ={q} />
+          <ProblemList who="child" />
           <Pills items={STAGES} value={stage} onChange={setStage} label={t("শিশুর বয়স", "Child's age")} />
           <div key={stage} className="stagger">
             {BABY[stage].map((b) => <Block key={b.title[1]} icon={b.icon} tone={b.tone} title={tt(b.title)} items={b.items.map(tt)} />)}
@@ -222,6 +187,7 @@ function Body() {
           <div style={{ padding: "0 14px 12px" }}><Link href="/vaccine/" className="btn o sm"><I n="syringe" size={16} /> {t("পুরো টিকার সময়সূচি", "Full vaccine schedule")}</Link></div>
         </div>
       )}
+      </>)}
       <Disclaimer source={["WHO গর্ভকালীন ও নবজাতক সেবা নির্দেশিকা, DGHS ও EPI বাংলাদেশ, UNICEF", "WHO antenatal and newborn care guidance, DGHS and EPI Bangladesh, UNICEF"]} />
     </>
   );

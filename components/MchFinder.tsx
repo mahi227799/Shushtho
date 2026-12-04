@@ -1,60 +1,83 @@
 "use client";
 
-/* Mother and child problem finder (search, then a sheet with danger signs first, when to see a doctor,
-   home care, and a doctor to call or book), plus the Special child section. Never diagnoses (rules.md 2.1). */
+/* Mother and child problems: a list per tab with one short "see a doctor" warning, search results across
+   all three groups, and a sheet with when to see a doctor, what is often normal, and a doctor to call or book.
+   Plus the Special child section. Never diagnoses (rules.md 2.1). */
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { EmergencyCalls } from "@/components/Phone";
 import { I } from "@/components/Icon";
-import { DemoCall, DemoNote, Empty, Pills, SearchBox, Section, Sheet, useT, type L } from "@/components/Dir";
+import { DemoCall, DemoNote, Empty, Pills, Section, Sheet, useT, type L } from "@/components/Dir";
 import { DOCTORS, type Doctor } from "@/lib/demo";
-import { LEVEL, MILESTONES, PROBLEMS, SPECIAL_HELP, SPECIAL_RIGHTS, type Level, type Problem, type Who } from "@/lib/mch";
+import { MILESTONES, PROBLEMS, SPECIAL_HELP, SPECIAL_RIGHTS, type Problem, type Who } from "@/lib/mch";
 
-const RANK: Record<Level, number> = { now: 0, soon: 1, ok: 2 };
-const TONE: Record<Level, string> = { now: "red", soon: "amber", ok: "green" };
-const CARE: Record<string, string> = { gynae: "gynae", child: "child", neuro: "neuro" };
+const GROUP: Record<Who, { icon: string; tone: string; l: L; warn: L }> = {
+  mother: { icon: "heart", tone: "pink", l: ["মা", "Mother"], warn: ["এই সমস্যাগুলোর কোনোটি হলে দেরি না করে ডাক্তার দেখান। খুব জরুরি হলে ৯৯৯।", "If any of these problems happen, see a doctor without delay. In an emergency, call 999."] },
+  child: { icon: "baby", tone: "blue", l: ["শিশু", "Child"], warn: ["শিশুর এসবের কোনোটি হলে দেরি না করে ডাক্তার দেখান। খুব জরুরি হলে ৯৯৯।", "If your child has any of these, see a doctor without delay. In an emergency, call 999."] },
+  special: { icon: "handheart", tone: "purple", l: ["বিশেষ শিশু", "Special child"], warn: ["এসব লক্ষণ দেখলে ডাক্তার দেখান। তাড়াতাড়ি সাহায্য সবচেয়ে কাজে দেয়।", "If you notice any of these signs, see a doctor. Early help works best."] },
+};
 
-export function ProblemFinder({ who, initialQ = "" }: { who: Who; initialQ?: string }) {
+/** One short warning: if these happen, see a doctor. */
+export function SeeDoctorNote({ who }: { who: Who }) {
+  const { tt } = useT();
+  return (
+    <div className="demo-note" style={{ fontSize: 13, color: "#ffd591" }}>
+      <I n="warn" size={16} />
+      <span>{tt(GROUP[who].warn)}</span>
+    </div>
+  );
+}
+
+function Row({ p, onOpen, showGroup }: { p: Problem; onOpen: (p: Problem) => void; showGroup?: boolean }) {
+  const { tt } = useT();
+  const g = GROUP[p.who];
+  return (
+    <button className="set-row" onClick={() => onOpen(p)}>
+      <span className={"ic tone-" + g.tone}><I n={g.icon} size={18} /></span>
+      <span style={{ flex: 1, minWidth: 0 }}>{tt(p.l)}{showGroup && <small>{tt(g.l)}</small>}</span>
+      <I n="chevron" size={18} style={{ color: "var(--m)" }} />
+    </button>
+  );
+}
+
+/** The problems for one tab, with the short warning on top. */
+export function ProblemList({ who }: { who: Who }) {
   const { t, n, tt } = useT();
-  const [q, setQ] = useState(initialQ);
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<Problem | null>(null);
-  const list = useMemo(() => {
-    const k = q.trim().toLowerCase();
-    return PROBLEMS.filter((p) => p.who === who && (!k || (p.l.join(" ") + " " + p.keys).toLowerCase().includes(k))).sort((a, b) => RANK[a.level] - RANK[b.level]);
-  }, [q, who]);
-  const shown = q.trim() || all ? list : list.slice(0, 6);
-  const title: Record<Who, L> = {
-    mother: ["মায়ের কোন সমস্যা? খুঁজুন", "What is worrying you? Search"],
-    child: ["শিশুর কোন সমস্যা? খুঁজুন", "What is wrong with the child? Search"],
-    special: ["লক্ষণ বা অবস্থা খুঁজুন", "Search a sign or condition"],
-  };
-  const ph: Record<Who, L> = {
-    mother: ["যেমন: রক্তপাত, বমি, মাথাব্যথা", "e.g. bleeding, vomiting, headache"],
-    child: ["যেমন: জ্বর, কাশি, পাতলা পায়খানা", "e.g. fever, cough, diarrhoea"],
-    special: ["যেমন: কথা দেরি, অটিজম, খিঁচুনি", "e.g. late talking, autism, fits"],
-  };
-
+  const list = PROBLEMS.filter((p) => p.who === who);
+  const title: Record<Who, L> = { mother: ["মায়ের সাধারণ সমস্যা", "Common problems for mothers"], child: ["শিশুর সাধারণ সমস্যা", "Common problems in children"], special: ["লক্ষণ ও অবস্থা", "Signs and conditions"] };
   return (
     <>
       <Section>{tt(title[who])}</Section>
-      <SearchBox value={q} onChange={setQ} placeholder={tt(ph[who])} />
-      <div className="small muted" style={{ padding: "0 18px 8px" }}>{t("সমস্যা আছে কি না, কখন ডাক্তার দেখাবেন, আর সরাসরি কল বা সিরিয়াল। এটি রোগ নির্ণয় নয়।", "Whether it is a worry, when to see a doctor, and a direct call or booking. This is not a diagnosis.")}</div>
-      {list.length === 0 ? <Empty /> : (
-        <div className="set-group">
-          {shown.map((p) => (
-            <button key={p.id} className="set-row" onClick={() => setOpen(p)}>
-              <span className={"ic tone-" + TONE[p.level]}><I n={LEVEL[p.level].icon} size={18} /></span>
-              <span style={{ flex: 1, minWidth: 0 }}>{tt(p.l)}<small><span className={"chip " + LEVEL[p.level].chip} style={{ fontSize: 10.5, padding: "1px 8px", marginTop: 3 }}>{tt(LEVEL[p.level].l)}</span></small></span>
-              <I n="chevron" size={18} style={{ color: "var(--m)" }} />
-            </button>
-          ))}
-        </div>
-      )}
-      {!q.trim() && list.length > 6 && (
+      <SeeDoctorNote who={who} />
+      <div className="set-group">
+        {(all ? list : list.slice(0, 8)).map((p) => <Row key={p.id} p={p} onOpen={setOpen} />)}
+      </div>
+      {list.length > 8 && (
         <div style={{ padding: "0 14px 12px" }}>
           <button className="btn o sm" style={{ minHeight: 48 }} onClick={() => setAll(!all)}>{all ? t("কম দেখান", "Show fewer") : t(`সবগুলো দেখুন (${n(list.length)})`, `See all ${list.length}`)}</button>
+        </div>
+      )}
+      {open && <ProblemSheet p={open} onClose={() => setOpen(null)} />}
+    </>
+  );
+}
+
+/** Search results across mother, child and special child. */
+export function ProblemResults({ q }: { q: string }) {
+  const { t, n } = useT();
+  const [open, setOpen] = useState<Problem | null>(null);
+  const list = useMemo(() => {
+    const k = q.trim().toLowerCase();
+    return PROBLEMS.filter((p) => (p.l.join(" ") + " " + p.keys).toLowerCase().includes(k));
+  }, [q]);
+  return (
+    <>
+      <div className="small muted" style={{ padding: "0 18px 8px" }}>{t(`${n(list.length)}টি পাওয়া গেছে · এটি রোগ নির্ণয় নয়`, `${list.length} found · this is not a diagnosis`)}</div>
+      {list.length === 0 ? <Empty /> : (
+        <div className="set-group">
+          {list.map((p) => <Row key={p.id} p={p} onOpen={setOpen} showGroup />)}
         </div>
       )}
       {open && <ProblemSheet p={open} onClose={() => setOpen(null)} />}
@@ -82,32 +105,20 @@ function ProblemSheet({ p, onClose }: { p: Problem; onClose: () => void }) {
   const { t, tt } = useT();
   const docs = DOCTORS.filter((d) => d.spec === p.spec).sort((a, b) => Number(!!b.online) - Number(!!a.online)).slice(0, 2);
   const specName: L = p.spec === "gynae" ? ["গাইনি", "gynae"] : p.spec === "neuro" ? ["নিউরো", "neuro"] : ["শিশু", "child"];
+  const warn = [...p.danger, ...p.soon];
+  const g = GROUP[p.who];
   return (
-    <Sheet onClose={onClose} icon={LEVEL[p.level].icon} tone={TONE[p.level]} title={tt(p.l)} sub={tt(LEVEL[p.level].l) + t(" · রোগ নির্ণয় নয়", " · not a diagnosis")}>
-      {p.danger.length > 0 && (
-        <div className="card redcard" style={{ margin: "0 0 10px", padding: 12 }}>
-          <div className="row" style={{ marginBottom: 6, gap: 8 }}><I n="warn" size={18} style={{ color: "var(--r)" }} /><b style={{ flex: 1, fontSize: 14 }}>{t("এসব হলে এখনই হাসপাতালে যান", "Go to hospital now if")}</b></div>
-          <ul className="info-list">{p.danger.map((x) => <li key={x[1]}>{tt(x)}</li>)}</ul>
-        </div>
-      )}
-      <div style={{ margin: "0 -14px" }}><EmergencyCalls /></div>
-      {p.soon.length > 0 && (
+    <Sheet onClose={onClose} icon={g.icon} tone={g.tone} title={tt(p.l)} sub={t("রোগ নির্ণয় নয়", "Not a diagnosis")}>
+      {warn.length > 0 && (
         <div className="card" style={{ margin: "0 0 10px", padding: 12, background: "rgba(255,181,71,.07)", borderColor: "rgba(255,181,71,.35)" }}>
-          <div className="row" style={{ marginBottom: 6, gap: 8 }}><I n="steth" size={18} style={{ color: "var(--a)" }} /><b style={{ flex: 1, fontSize: 14 }}>{t("এসব হলে ডাক্তার দেখান", "See a doctor if")}</b></div>
-          <ul className="info-list">{p.soon.map((x) => <li key={x[1]}>{tt(x)}</li>)}</ul>
+          <div className="row" style={{ marginBottom: 6, gap: 8 }}><I n="warn" size={18} style={{ color: "var(--a)" }} /><b style={{ flex: 1, fontSize: 14 }}>{t("এসব হলে ডাক্তার দেখান", "See a doctor if")}</b></div>
+          <ul className="info-list">{warn.map((x) => <li key={x[1]}>{tt(x)}</li>)}</ul>
         </div>
       )}
       {p.home.length > 0 && (
         <div className="card" style={{ margin: "0 0 10px", padding: 12, background: "rgba(34,211,155,.07)", borderColor: "rgba(34,211,155,.3)" }}>
           <div className="row" style={{ marginBottom: 6, gap: 8 }}><I n="home" size={18} style={{ color: "var(--g)" }} /><b style={{ flex: 1, fontSize: 14 }}>{t("সাধারণত যা স্বাভাবিক ও বাসায় যা করবেন", "What is often normal, and home care")}</b></div>
           <ul className="info-list">{p.home.map((x) => <li key={x[1]}>{tt(x)}</li>)}</ul>
-        </div>
-      )}
-      {(p.mental || p.firstaid || p.level === "now") && (
-        <div className="row" style={{ gap: 8, marginBottom: 10 }}>
-          {p.level === "now" && <Link href={`/care/?c=${CARE[p.spec]}`} className="btn o sm" style={{ flex: 1, minHeight: 48 }}><I n="hospital" size={16} /> {t("ঠিক হাসপাতাল খুঁজুন", "Find the right hospital")}</Link>}
-          {p.mental && <Link href="/mental/" className="btn o sm" style={{ flex: 1, minHeight: 48 }}><I n="brain" size={16} /> {t("মানসিক স্বাস্থ্য সেবা", "Mental health support")}</Link>}
-          {p.firstaid && <Link href="/first-aid/" className="btn o sm" style={{ flex: 1, minHeight: 48 }}><I n="firstaid" size={16} /> {t("প্রাথমিক চিকিৎসা", "First aid")}</Link>}
         </div>
       )}
       <div className="card" style={{ margin: "0 0 10px", padding: "12px 12px 4px" }}>
@@ -134,24 +145,7 @@ export function SpecialChild() {
 
   return (
     <>
-      <div className="card tone-purple" style={{ background: "linear-gradient(160deg, var(--tb), rgba(17,28,25,.9) 75%)", borderColor: "var(--tl)" }}>
-        <div className="row" style={{ alignItems: "flex-start" }}>
-          <span className="ic"><I n="handheart" size={22} /></span>
-          <div style={{ flex: 1, fontSize: 13.5 }}>
-            <b style={{ fontSize: 15 }}>{t("বিশেষ চাহিদাসম্পন্ন শিশু", "Children with special needs")}</b>
-            <div className="muted" style={{ marginTop: 2 }}>{t("প্রতিটি শিশু শিখতে ও বড় হতে পারে। তাড়াতাড়ি চেক আর থেরাপি অনেক বদল আনে। এখানে লক্ষণ, যত্ন, ডাক্তার আর সাহায্যের জায়গা।", "Every child can learn and grow. Early checks and therapy make a big difference. Here are signs, care tips, doctors and places that help.")}</div>
-          </div>
-        </div>
-      </div>
-      <div className="card redcard" style={{ padding: 12 }}>
-        <div className="row" style={{ marginBottom: 6, gap: 8 }}><I n="warn" size={18} style={{ color: "var(--r)" }} /><b style={{ flex: 1, fontSize: 14 }}>{t("এসব হলে এখনই হাসপাতালে নিন", "Take the child to hospital now if")}</b></div>
-        <ul className="info-list">
-          <li>{t("খিঁচুনি ৫ মিনিটের বেশি, বা একটার পর একটা", "A fit longer than 5 minutes, or one after another")}</li>
-          <li>{t("শ্বাসকষ্ট, ঠোঁট নীল, বা খাবার আটকে শ্বাস নিতে পারছে না", "Breathing trouble, blue lips, or choking on food and cannot breathe")}</li>
-          <li>{t("হঠাৎ খুব ঝিমানো বা জাগানো যাচ্ছে না", "Suddenly very drowsy or cannot be woken")}</li>
-        </ul>
-      </div>
-      <EmergencyCalls />
+      <ProblemList who="special" />
 
       <Section>{t("বেড়ে ওঠা ঠিক আছে কি না দেখুন", "Check your child's development")}</Section>
       <Pills items={AGES} value={age} onChange={(v) => { setAge(v); }} label={t("শিশুর বয়স", "Child's age")} />
@@ -178,8 +172,6 @@ export function SpecialChild() {
           <div className="small" style={{ marginTop: 4 }}>{t("খেলুন, কথা বলুন, বই দেখান। কোনো চিন্তা থাকলে ডাক্তারকে জিজ্ঞেস করুন।", "Keep playing, talking and showing books. Ask a doctor if anything worries you.")}</div>
         </div>
       ) : null}
-
-      <ProblemFinder who="special" />
 
       <Section>{t("কোথায় সাহায্য পাবেন", "Where to get help")}</Section>
       <DemoNote what={["ডেমো ডেটা: নাম ও নম্বর বানানো। আসল তালিকা আসবে যাচাই করা পার্টনার থেকে।", "Demo data: names and numbers are made up. Real lists come from verified partners."]} />

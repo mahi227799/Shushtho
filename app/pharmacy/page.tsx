@@ -46,8 +46,8 @@ function Body() {
   return (
     <>
       <TopBack title={t("ওষুধ বাসায়", "Medicine delivery")} back="/services/" />
-      <DemoNote />
       <SearchBox value={q} onChange={setQ} placeholder={t("ওষুধের নাম বা রোগ লিখুন", "Search medicine or condition")} />
+      <DemoNote />
       <Pills items={MED_CATS} value={cat} onChange={setCat} label={t("ধরন", "Category")} />
       <div className="small muted" style={{ padding: "0 18px 10px" }}>{t(`${n(list.length)}টি ওষুধ · ${n(PHARMACIES.length)}টি ফার্মেসি থেকে`, `${list.length} medicines · from ${PHARMACIES.length} pharmacies`)}</div>
 

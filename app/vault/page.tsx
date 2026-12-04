@@ -118,6 +118,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("হেলথ ভল্ট", "Health vault")} back="/services/" />
+      <SearchBox value={q} onChange={setQ} placeholder={t("ডকুমেন্ট খুঁজুন", "Search documents")} />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(185,200,195,.1), rgba(17,28,25,.9))" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-slate"><I n="lock" size={20} /></span>
@@ -134,7 +135,6 @@ function Body() {
         <input ref={file} type="file" accept="image/*,application/pdf" hidden onChange={onFiles} />
       </div>
 
-      <SearchBox value={q} onChange={setQ} placeholder={t("ডকুমেন্ট খুঁজুন", "Search documents")} />
       <Pills items={[{ id: "all" as const, l: [`সব (${n(all.length)})`, `All (${all.length})`] as L }, ...CATS.map((c) => ({ id: c.id, l: [`${c.l[0]} (${n(counts(c.id))})`, `${c.l[1]} (${counts(c.id)})`] as L, icon: c.icon }))]} value={cat} onChange={setCat} label={t("ধরন", "Type")} />
 
       {ready && (

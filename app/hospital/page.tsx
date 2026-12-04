@@ -130,7 +130,6 @@ function HospitalBody() {
             <b style={{ fontSize: 16 }}>{t("ঠিক হাসপাতাল", "Thik Hospital")}</b>
             <div className="muted" style={{ fontSize: 11 }}>{t("স্ট্রোক · দরকার CT + নিউরোলজিস্ট", "Stroke · needs CT + neurologist")}</div>
           </div>
-          <button className="back glass" onClick={toSearch} aria-label={t("হাসপাতাল বা টেস্ট খুঁজুন", "Search a hospital or a test")}><I n="search" size={18} /></button>
           <LangSwitch compact />
         </div>
         <button className="pill glass" style={{ position: "absolute", left: 14, bottom: 12, color: "var(--t)" }} onClick={() => setIs3d(!is3d)}>
@@ -138,6 +137,10 @@ function HospitalBody() {
         </button>
         <span className="demo" style={{ position: "absolute", right: 12, bottom: 14 }}>{t("ডেমো ডেটা", "Demo data")}</span>
       </div>
+
+      {/* Search a hospital or a test, at the top */}
+      <div style={{ height: 10 }} />
+      {q !== null && <HospSearch ref={searchRef} key={q} initialQ={q} />}
 
       {/* Traffic */}
       <div className="row" style={{ padding: "12px 14px 10px", gap: 8 }}>
@@ -197,8 +200,6 @@ function HospitalBody() {
         <a href="tel:999" className="btn r sm" style={{ flex: 1 }}><I n="phone" /> {t("৯৯৯", "999")}</a>
         <a href="tel:16263" className="btn o sm" style={{ flex: 1 }}><I n="phone" /> {t("১৬২৬৩", "16263")}</a>
       </div>
-      <div style={{ height: 12 }} />
-      {q !== null && <HospSearch ref={searchRef} key={q} initialQ={q} />}
       <Disclaimer />
 
       {sheet && <div className="scrim" onClick={() => setSheet(null)} />}

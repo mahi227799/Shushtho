@@ -40,8 +40,8 @@ function Body() {
   return (
     <>
       <TopBack title={t("বাসায় নার্স", "Home nurse")} back="/services/" />
-      <DemoNote />
       <SearchBox value={q} onChange={setQ} placeholder={t("নার্সের নাম খুঁজুন", "Search a nurse by name")} />
+      <DemoNote />
       <Pills items={NURSE_SVCS} value={svc} onChange={setSvc} label={t("সেবা", "Service")} />
       <Pills items={[{ id: "any" as const, l: ["যেকোনো সময়", "Any shift"], icon: "clock" }, ...SHIFTS.map((s) => ({ id: s.id, l: s.l }))]} value={shift} onChange={setShift} label={t("শিফট", "Shift")} />
       <Pills items={[{ id: -1, l: ["সব এলাকা", "All areas"], icon: "pin" }, ...AREAS.map((a, i) => ({ id: i, l: a }))]} value={area} onChange={setArea} label={t("এলাকা", "Area")} />

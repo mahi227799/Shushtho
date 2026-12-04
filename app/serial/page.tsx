@@ -58,6 +58,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("ডাক্তার ও সিরিয়াল", "Doctors & serial")} back="/services/" />
+      <SearchBox value={q} onChange={setQ} placeholder={t("নাম, রোগ বা হাসপাতাল খুঁজুন", "Search name, specialty or hospital")} />
       <DemoNote />
 
       <div style={{ padding: "0 18px 8px", fontWeight: 700 }}>{t("কীভাবে ডাক্তার দেখাতে চান?", "How do you want to see the doctor?")}</div>
@@ -71,7 +72,6 @@ function Body() {
         ))}
       </div>
 
-      <SearchBox value={q} onChange={setQ} placeholder={t("নাম, রোগ বা হাসপাতাল খুঁজুন", "Search name, specialty or hospital")} />
       <Pills items={SPECS} value={spec} onChange={setSpec} label={t("বিশেষজ্ঞ", "Specialty")} />
       <Pills items={[{ id: -1, l: ["সব এলাকা", "All areas"], icon: "pin" }, ...AREAS.map((a, i) => ({ id: i, l: a }))]} value={area} onChange={setArea} label={t("এলাকা", "Area")} />
       <div className="row" style={{ padding: "0 18px 10px", gap: 6, flexWrap: "wrap" }}>
