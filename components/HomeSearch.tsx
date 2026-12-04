@@ -13,8 +13,7 @@ import { DOCTORS, SPECS } from "@/lib/demo";
 
 type L = [string, string];
 const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }[] = [
-  { href: "/doctors/", l: ["ডাক্তার (ভিডিও, অডিও, চেম্বার)", "Doctor (video, audio, chamber)"], icon: "steth", tone: "teal", keys: "doctor ডাক্তার video ভিডিও call কল" },
-  { href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple", keys: "serial সিরিয়াল chamber চেম্বার appointment" },
+  { href: "/serial/", l: ["ডাক্তার ও সিরিয়াল (ভিডিও, অডিও, চেম্বার)", "Doctors & serial (video, audio, chamber)"], icon: "steth", tone: "teal", keys: "doctor ডাক্তার video ভিডিও audio অডিও call কল serial সিরিয়াল chamber চেম্বার appointment fee ফি" },
   { href: "/hospital/", l: ["ঠিক হাসপাতাল", "Thik Hospital"], icon: "hospital", tone: "green", keys: "hospital হাসপাতাল er emergency icu" },
   { href: "/ambulance/", l: ["অ্যাম্বুলেন্স", "Ambulance"], icon: "ambulance", tone: "red", keys: "ambulance অ্যাম্বুলেন্স" },
   { href: "/burn/", l: ["জরুরি বার্ন ইউনিট", "Emergency burn unit"], icon: "flame", tone: "amber", keys: "burn বার্ন পোড়া" },
@@ -27,6 +26,12 @@ const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }
   { href: "/radar/", l: ["রোগ রাডার", "Rog Radar"], icon: "radar", tone: "teal", keys: "radar রাডার dengue ডেঙ্গু outbreak symptom লক্ষণ" },
   { href: "/first-aid/", l: ["প্রাথমিক চিকিৎসা", "First aid"], icon: "firstaid", tone: "red", keys: "first aid প্রাথমিক cut কাটা sprain মচকা snake সাপ" },
   { href: "/reminders/", l: ["ওষুধের অ্যালার্ম", "Medicine alarms"], icon: "alarm", tone: "amber", keys: "alarm অ্যালার্ম reminder" },
+  { href: "/blood/", l: ["রক্ত ও অঙ্গদাতা", "Blood & organ donors"], icon: "droplet", tone: "red", keys: "blood donor রক্তদাতা donate দান organ অঙ্গ kidney কিডনি liver লিভার cornea কর্নিয়া blood bank ব্লাড ব্যাংক" },
+  { href: "/vaccine/", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue", keys: "vaccine টিকা epi bcg mr penta tt td" },
+  { href: "/ncd/", l: ["সুগার ও প্রেশার রিডিং", "Sugar & BP readings"], icon: "activity", tone: "red", keys: "sugar সুগার diabetes ডায়াবেটিস bp প্রেশার pressure reading রিডিং glucose" },
+  { href: "/nurse/", l: ["বাসায় নার্স", "Home nurse"], icon: "handheart", tone: "amber", keys: "nurse নার্স home বাসা physio ফিজিও elderly বয়স্ক caregiver" },
+  { href: "/probashi/", l: ["প্রবাসী কেয়ার", "Probashi care"], icon: "plane", tone: "blue", keys: "probashi প্রবাসী expat abroad বিদেশ family পরিবার connect" },
+  { href: "/cost/", l: ["খরচ তুলনা", "Compare costs"], icon: "scale", tone: "amber", keys: "cost খরচ price দাম compare তুলনা admission ভর্তি bed বেড" },
 ];
 
 export function HomeSearch() {
@@ -80,7 +85,7 @@ export function HomeSearch() {
           {docs.map((d) => {
             const sp = SPECS.find((s) => s.id === d.spec)!;
             return (
-              <Link key={d.id} href={`/doctors/?spec=${d.spec}`} className="hs-row">
+              <Link key={d.id} href={`/serial/?d=${d.id}`} className="hs-row">
                 <span className="ic tone-teal" style={{ width: 36, height: 36 }}><I n={sp.icon} size={18} /></span>
                 <span style={{ flex: 1, minWidth: 0 }}><b>{tt(d.name)}</b><small>{tt(sp.l)} · {tt(d.hosp)}</small></span>
                 <I n="chevron" size={16} style={{ color: "var(--m)" }} />

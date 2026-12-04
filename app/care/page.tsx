@@ -122,7 +122,7 @@ function CategoryView({ cat }: { cat: Category }) {
           <Section>{t(`${tt(SPECS.find((s) => s.id === cat.spec)!.l)} বিশেষজ্ঞ`, `${tt(SPECS.find((s) => s.id === cat.spec)!.l)} specialists`)}</Section>
           <div className="dir-list">
             {docs.slice(0, 3).map((d) => (
-              <Link key={d.id} href={`/doctors/?spec=${d.spec}`} className={"dept-row dir-row tone-" + cat.tone}>
+              <Link key={d.id} href={`/serial/?d=${d.id}`} className={"dept-row dir-row tone-" + cat.tone}>
                 <span className="ic"><I n={SPECS.find((s) => s.id === d.spec)!.icon} size={20} /></span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div className="row" style={{ gap: 6 }}><b style={{ flex: 1 }}>{tt(d.name)}</b>{d.online && <span className="chip" style={{ fontSize: 10.5 }}>● {t("অনলাইন", "Online")}</span>}</div>

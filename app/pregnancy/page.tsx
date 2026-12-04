@@ -204,7 +204,7 @@ function Body() {
           <div key={stage} className="stagger">
             {BABY[stage].map((b) => <Block key={b.title[1]} icon={b.icon} tone={b.tone} title={tt(b.title)} items={b.items.map(tt)} />)}
           </div>
-          <div style={{ padding: "0 14px 12px" }}><Link href="/services/?s=vaccine" className="btn o sm"><I n="syringe" size={16} /> {t("পুরো টিকার সময়সূচি", "Full vaccine schedule")}</Link></div>
+          <div style={{ padding: "0 14px 12px" }}><Link href="/vaccine/" className="btn o sm"><I n="syringe" size={16} /> {t("পুরো টিকার সময়সূচি", "Full vaccine schedule")}</Link></div>
         </div>
       )}
       <Disclaimer source={["WHO গর্ভকালীন ও নবজাতক সেবা নির্দেশিকা, DGHS ও EPI বাংলাদেশ, UNICEF", "WHO antenatal and newborn care guidance, DGHS and EPI Bangladesh, UNICEF"]} />

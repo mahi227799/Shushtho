@@ -23,7 +23,7 @@ export const CATEGORIES: Category[] = [
       now: [["রোগীকে বসিয়ে রাখুন, হাঁটাবেন না। আঁটসাঁট কাপড় ঢিলা করুন।", "Keep the person sitting and still. Loosen tight clothing."], ["অজ্ঞান ও শ্বাস না নিলে বুকের মাঝখানে জোরে ও দ্রুত চাপ দিন (CPR), মিনিটে ১০০ থেকে ১২০ বার।", "If unconscious and not breathing, push hard and fast in the centre of the chest (CPR), 100 to 120 a minute."], ["কাছের ক্যাথ ল্যাব আছে এমন হাসপাতালে যান।", "Go to the nearest hospital with a cath lab."]],
       cta: { href: "/hospital/", l: ["হার্টের জন্য ঠিক হাসপাতাল", "Right hospital for the heart"], icon: "hospital" },
     },
-    spec: "heart", docsHref: "/doctors/?spec=heart", hosp: { tags: ["cath", "ccu"] }, tests: ["lipid", "creat", "fbs"],
+    spec: "heart", docsHref: "/serial/?spec=heart", hosp: { tags: ["cath", "ccu"] }, tests: ["lipid", "creat", "fbs"],
     links: [{ href: "/ambulance/", l: ["অ্যাম্বুলেন্স", "Ambulance"], icon: "ambulance", tone: "red" }, { href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple" }, { href: "/reminders/", l: ["প্রেশারের ওষুধের অ্যালার্ম", "BP medicine alarms"], icon: "alarm", tone: "amber" }],
   },
   {
@@ -35,7 +35,7 @@ export const CATEGORIES: Category[] = [
       now: [["লক্ষণ কখন শুরু হলো সময়টা লিখে রাখুন, চিকিৎসার জন্য খুব জরুরি।", "Note the time symptoms started; it decides treatment."], ["খাবার, পানি বা ওষুধ মুখে দেবেন না।", "Give no food, water or medicine by mouth."], ["CT ও নিউরোলজিস্ট আছে এমন হাসপাতালে যান।", "Go to a hospital with CT and a neurologist."]],
       cta: { href: "/hospital/", l: ["CT ও নিউরোলজিস্ট আছে এমন হাসপাতাল", "Hospital with CT and a neurologist"], icon: "hospital" },
     },
-    spec: "neuro", docsHref: "/doctors/?spec=neuro", hosp: { tags: ["ct", "neuro"] }, tests: ["cbc", "fbs", "lipid"],
+    spec: "neuro", docsHref: "/serial/?spec=neuro", hosp: { tags: ["ct", "neuro"] }, tests: ["cbc", "fbs", "lipid"],
     links: [{ href: "/ambulance/", l: ["অ্যাম্বুলেন্স", "Ambulance"], icon: "ambulance", tone: "red" }, { href: "/first-aid/?g=faint", l: ["অজ্ঞান হলে প্রাথমিক চিকিৎসা", "First aid for fainting"], icon: "firstaid", tone: "amber" }],
   },
   {
@@ -46,7 +46,7 @@ export const CATEGORIES: Category[] = [
       signs: [["যোনিপথে রক্তপাত", "Bleeding from the vagina"], ["খিঁচুনি, বা প্রচণ্ড মাথাব্যথা ও চোখে ঝাপসা", "Fits, or severe headache with blurred vision"], ["পেটে তীব্র ব্যথা বা শিশুর নড়াচড়া কমে যাওয়া", "Severe belly pain or the baby moving less"]],
       now: [["রোগীকে বাম কাত করে শুইয়ে রাখুন।", "Lay her on her left side."], ["প্রসব কক্ষ (লেবার রুম) আছে এমন হাসপাতালে যান।", "Go to a hospital with a labour room."]],
     },
-    spec: "gynae", docsHref: "/doctors/?spec=gynae", hosp: { tags: ["labour"] }, tests: ["cbc", "tsh", "fbs", "urine"],
+    spec: "gynae", docsHref: "/serial/?spec=gynae", hosp: { tags: ["labour"] }, tests: ["cbc", "tsh", "fbs", "urine"],
     links: [{ href: "/pregnancy/", l: ["মা ও শিশুর যত্ন", "Pregnancy care"], icon: "baby", tone: "pink" }, { href: "/serial/", l: ["গাইনি ডাক্তারের সিরিয়াল", "Gynae serial"], icon: "calendar", tone: "purple" }, { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue" }],
   },
   {
@@ -57,7 +57,7 @@ export const CATEGORIES: Category[] = [
       signs: [["পেটে ব্যথা ও বারবার বমি", "Belly pain and repeated vomiting"], ["মাড়ি বা নাক দিয়ে রক্ত", "Bleeding gums or nose"], ["শ্বাসকষ্ট, খুব ঝিমিয়ে পড়া বা এলোমেলো কথা", "Trouble breathing, very drowsy or confused"], ["পানি খেতে পারছে না, প্রস্রাব কমে গেছে", "Cannot drink, passing little urine"]],
       now: [["বেশি করে পানি ও ওরস্যালাইন খান।", "Drink plenty of water and ORS."], ["জ্বর বা ব্যথায় শুধু প্যারাসিটামল, অন্য ব্যথার ওষুধ নয় (ডেঙ্গুর মৌসুমে)।", "For fever or pain use only paracetamol, no other painkillers (dengue season)."]],
     },
-    spec: "medicine", docsHref: "/doctors/?spec=medicine", hosp: { tags: ["er"] }, tests: ["cbc", "ns1", "culture", "urine", "sgpt"],
+    spec: "medicine", docsHref: "/serial/?spec=medicine", hosp: { tags: ["er"] }, tests: ["cbc", "ns1", "culture", "urine", "sgpt"],
     links: [{ href: "/radar/", l: ["রোগ রাডার: লক্ষণ মিলিয়ে দেখুন", "Rog Radar: compare symptoms"], icon: "radar", tone: "teal" }, { href: "/pharmacy/", l: ["ওষুধ বাসায়", "Medicine delivery"], icon: "bike", tone: "green" }, { href: "/lab/", l: ["বাসায় টেস্ট", "Home lab test"], icon: "flask", tone: "blue" }],
   },
   {
@@ -68,8 +68,8 @@ export const CATEGORIES: Category[] = [
       signs: [["খেতে বা বুকের দুধ টানতে পারছে না", "Cannot drink or breastfeed"], ["খিঁচুনি, বা খুব নিস্তেজ", "Fits, or very drowsy"], ["খুব দ্রুত শ্বাস বা বুক দেবে যাওয়া", "Very fast breathing or chest pulling in"]],
       now: [["শিশুকে উষ্ণ রাখুন, বুকের দুধ চালিয়ে যান।", "Keep the child warm and keep breastfeeding."]],
     },
-    spec: "child", docsHref: "/doctors/?spec=child", hosp: { tags: ["picu", "nicu"], any: true }, tests: ["cbc", "urine"],
-    links: [{ href: "/services/?s=vaccine", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue" }, { href: "/pregnancy/", l: ["শিশুর যত্ন (বয়স অনুযায়ী)", "Child care by age"], icon: "baby", tone: "pink" }],
+    spec: "child", docsHref: "/serial/?spec=child", hosp: { tags: ["picu", "nicu"], any: true }, tests: ["cbc", "urine"],
+    links: [{ href: "/vaccine/", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue" }, { href: "/pregnancy/", l: ["শিশুর যত্ন (বয়স অনুযায়ী)", "Child care by age"], icon: "baby", tone: "pink" }],
   },
   {
     id: "burn", l: ["পোড়া (বার্ন)", "Burns"], icon: "flame", tone: "amber", sub: ["আগুন, গরম পানি, বিদ্যুৎ, কেমিক্যাল", "Fire, hot water, electric, chemical"],
@@ -97,13 +97,13 @@ export const CATEGORIES: Category[] = [
   {
     id: "ortho", l: ["হাড় ও জোড়া", "Bone & joint"], icon: "bone", tone: "slate", sub: ["হাড় ভাঙা, মচকানো, কোমর ও হাঁটু ব্যথা", "Fracture, sprain, back and knee pain"],
     keys: ["bone", "হাড়", "fracture", "ভেঙে", "ভাঙা", "sprain", "মচকা", "joint", "জোড়া", "গিঁটে", "back pain", "কোমর", "হাঁটু", "knee", "arthritis", "বাত", "ortho", "অর্থো"],
-    spec: "ortho", docsHref: "/doctors/?spec=ortho", hosp: { tags: ["ortho"] }, tests: ["vitd", "cbc"],
+    spec: "ortho", docsHref: "/serial/?spec=ortho", hosp: { tags: ["ortho"] }, tests: ["vitd", "cbc"],
     links: [{ href: "/first-aid/?g=sprain", l: ["মচকানোর প্রাথমিক চিকিৎসা", "Sprain first aid"], icon: "firstaid", tone: "amber" }, { href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple" }],
   },
   {
     id: "skin", l: ["চর্ম (ত্বক)", "Skin"], icon: "hand", tone: "purple", sub: ["চুলকানি, র‍্যাশ, ব্রণ, ছত্রাক", "Itching, rash, acne, fungal"],
     keys: ["skin", "চর্ম", "ত্বক", "চামড়া", "itch", "চুলকানি", "rash", "র‍্যাশ", "ব্রণ", "acne", "pimple", "দাদ", "fungal", "ছত্রাক", "allergy", "এলার্জি", "চুল পড়া", "hair fall"],
-    spec: "skin", docsHref: "/doctors/?spec=skin", links: [{ href: "/pharmacy/", l: ["ওষুধ বাসায়", "Medicine delivery"], icon: "bike", tone: "green" }],
+    spec: "skin", docsHref: "/serial/?spec=skin", links: [{ href: "/pharmacy/", l: ["ওষুধ বাসায়", "Medicine delivery"], icon: "bike", tone: "green" }],
   },
   {
     id: "diabetes", l: ["ডায়াবেটিস", "Diabetes"], icon: "droplet", tone: "amber", sub: ["সুগার বেশি বা কম, ইনসুলিন", "High or low sugar, insulin"],
@@ -113,13 +113,13 @@ export const CATEGORIES: Category[] = [
       signs: [["খুব ঘাম, কাঁপুনি, এলোমেলো কথা (সুগার কমে যাওয়া)", "Heavy sweating, shaking, confusion (low sugar)"], ["বমি, পেটে ব্যথা, খুব পিপাসা ও ঝিমুনি (সুগার অনেক বেশি)", "Vomiting, belly pain, great thirst and drowsiness (very high sugar)"], ["অজ্ঞান হয়ে যাওয়া", "Unconscious"]],
       now: [["জ্ঞান থাকলে ও গিলতে পারলে চিনি, গ্লুকোজ বা মিষ্টি জুস দিন।", "If awake and able to swallow, give sugar, glucose or a sweet juice."], ["অজ্ঞান হলে মুখে কিছু দেবেন না, ৯৯৯ এ কল করুন।", "If unconscious, give nothing by mouth and call 999."]],
     },
-    spec: "diabetes", docsHref: "/doctors/?spec=diabetes", tests: ["fbs", "hba1c", "creat", "lipid", "tsh"],
-    links: [{ href: "/services/?s=ncd", l: ["সুগার ও প্রেশার রিডিং", "Sugar and BP readings"], icon: "activity", tone: "red" }, { href: "/reminders/", l: ["ওষুধের অ্যালার্ম", "Medicine alarms"], icon: "alarm", tone: "amber" }],
+    spec: "diabetes", docsHref: "/serial/?spec=diabetes", tests: ["fbs", "hba1c", "creat", "lipid", "tsh"],
+    links: [{ href: "/ncd/", l: ["সুগার ও প্রেশার রিডিং", "Sugar and BP readings"], icon: "activity", tone: "red" }, { href: "/reminders/", l: ["ওষুধের অ্যালার্ম", "Medicine alarms"], icon: "alarm", tone: "amber" }],
   },
   {
     id: "ent", l: ["নাক কান গলা", "ENT"], icon: "volume", tone: "green", sub: ["কান ব্যথা, সাইনাস, টনসিল", "Ear pain, sinus, tonsils"],
     keys: ["ent", "কান", "ear", "নাক", "nose", "গলা", "throat", "টনসিল", "tonsil", "সাইনাস", "sinus"],
-    spec: "ent", docsHref: "/doctors/?spec=ent", links: [{ href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple" }],
+    spec: "ent", docsHref: "/serial/?spec=ent", links: [{ href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple" }],
   },
   {
     id: "eye", l: ["চোখ", "Eye"], icon: "eye", tone: "blue", sub: ["চোখ লাল, ঝাপসা দেখা, ছানি", "Red eye, blurred vision, cataract"],
@@ -129,7 +129,7 @@ export const CATEGORIES: Category[] = [
       signs: [["হঠাৎ এক বা দুই চোখে দেখতে না পাওয়া", "Sudden loss of sight in one or both eyes"], ["চোখে কেমিক্যাল বা চুন পড়েছে", "Chemical or lime in the eye"], ["চোখে আঘাত বা কিছু ঢুকে গেছে", "Eye injury or something stuck in the eye"]],
       now: [["কেমিক্যাল পড়লে ১৫ মিনিট পরিষ্কার পানি দিয়ে চোখ ধুতে থাকুন।", "For chemicals, keep rinsing the eye with clean water for 15 minutes."], ["চোখ ঘষবেন না, ঢুকে থাকা জিনিস টেনে বের করবেন না।", "Do not rub the eye or pull out anything stuck in it."]],
     },
-    spec: "eye", docsHref: "/doctors/?spec=eye", hosp: { tags: ["eye"] }, links: [{ href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple" }],
+    spec: "eye", docsHref: "/serial/?spec=eye", hosp: { tags: ["eye"] }, links: [{ href: "/serial/", l: ["ডাক্তারের সিরিয়াল", "Doctor serial"], icon: "calendar", tone: "purple" }],
   },
 ];
 

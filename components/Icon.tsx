@@ -3,7 +3,7 @@ import {
   Activity, AlarmClock, Ambulance, ArrowRight, Baby, Bell, BellRing, Bike, Box, Brain, Bug, CalendarCheck, Camera, Check, CircleHelp, Clock,
   CloudSun, Droplet, FileText, FlaskConical, FolderHeart, Frown, GlassWater, Hand, HandHeart, HeartHandshake, HeartPulse, Hospital, House, Image, Landmark, LayoutGrid,
   Map, MapPin, Mic, Monitor, Moon, Phone, PhoneCall, Pill, Plane, Plus, QrCode, Radar, Search, ShieldAlert, ShieldCheck, Siren, Snowflake, Sparkles,
-  Stethoscope, Sun, Flame, Bandage, Bone, Waves, PersonStanding, Wind, ThermometerSun, ChevronRight, BriefcaseMedical, Ban, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, Star, Trash2, Upload, ShoppingCart, Building2, Apple, ClipboardList, Lock, Scale, EllipsisVertical, Settings, LogIn, LogOut, Mail, Eye, EyeOff, Flag, Download, KeyRound, Smartphone, Info, Pencil, BedDouble, Globe, Venus, type LucideIcon,
+  Stethoscope, Sun, Flame, Bandage, Bone, Waves, PersonStanding, Wind, ThermometerSun, ChevronRight, BriefcaseMedical, Ban, Syringe, TriangleAlert, User, UserRound, Users, Utensils, Video, Volume2, Wallet, Worm, X, Zap, Star, Trash2, Upload, ShoppingCart, Building2, Apple, ClipboardList, Lock, Scale, EllipsisVertical, Settings, LogIn, LogOut, Mail, Eye, EyeOff, Flag, Download, KeyRound, Smartphone, Info, Pencil, BedDouble, Globe, Venus, Bean, Copy, Share2, Send, Link2, UserPlus, TrendingUp, TrendingDown, ScanText, Unlink, Minus, BadgeCheck, type LucideIcon,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -18,6 +18,7 @@ const ICONS: Record<string, LucideIcon> = {
   star: Star, trash: Trash2, upload: Upload, cart: ShoppingCart, building: Building2, apple: Apple, list: ClipboardList, lock: Lock, scale: Scale,
   more: EllipsisVertical, settings: Settings, login: LogIn, logout: LogOut, mail: Mail, eye: Eye, eyeoff: EyeOff, flag: Flag, download: Download,
   key: KeyRound, smartphone: Smartphone, info: Info, pencil: Pencil, bed: BedDouble, globe: Globe, venus: Venus,
+  bean: Bean, copy: Copy, share: Share2, send: Send, link: Link2, userplus: UserPlus, up: TrendingUp, down: TrendingDown, scantext: ScanText, unlink: Unlink, minus: Minus, badge: BadgeCheck,
 };
 
 export function I({ n, size = 18, stroke = 1.9, className, style }: { n: string; size?: number; stroke?: number; className?: string; style?: React.CSSProperties }) {

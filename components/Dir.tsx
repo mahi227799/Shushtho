@@ -174,3 +174,35 @@ export function WeekStrip({ days }: { days: number[] }) {
     </div>
   );
 }
+
+const MONTHS: L[] = [["জানু", "Jan"], ["ফেব্রু", "Feb"], ["মার্চ", "Mar"], ["এপ্রিল", "Apr"], ["মে", "May"], ["জুন", "Jun"], ["জুলাই", "Jul"], ["আগস্ট", "Aug"], ["সেপ্টে", "Sep"], ["অক্টো", "Oct"], ["নভে", "Nov"], ["ডিসে", "Dec"]];
+
+/** "12 Dec 2026" / "১২ ডিসে ২০২৬" from an ISO date. */
+export function useFmtDate() {
+  const { n, tt } = useT();
+  return (iso: string, year = true) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    if (!y || !m || !d) return iso;
+    return `${n(d)} ${tt(MONTHS[m - 1])}${year ? " " + n(y) : ""}`;
+  };
+}
+
+/** Two-option switch for screen sections (same look as the sign-in tabs). */
+export function Tabs<T extends string>({ items, value, onChange }: { items: { id: T; l: L; icon?: string }[]; value: T; onChange: (v: T) => void }) {
+  const { tt } = useT();
+  return (
+    <div className="auth-tabs" role="tablist" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+      {items.map((x) => (
+        <button key={x.id} role="tab" aria-selected={value === x.id} className={value === x.id ? "on" : ""} onClick={() => onChange(x.id)}>
+          {x.icon && <I n={x.icon} size={16} />} {tt(x.l)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Props for a whole list row that opens something on tap but also holds its own call button
+    (a button inside a button is invalid HTML, so the row is a div that acts like one). */
+export function rowTap(fn: () => void) {
+  return { role: "button" as const, tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } };
+}

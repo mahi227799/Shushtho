@@ -18,10 +18,9 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 4 | `/prescription/` | Prescription Porhi + Shosta Bikolpo | Photograph a prescription with the camera (or upload / demo): it shows the medicines it read, asks you to confirm any unclear line, then adds them to the list and sets alarms in the ⏰ tab automatically. Reading level changes the explanation, cheaper option, turn on alarms |
 | 5 | `/scan/` | Camera medicine scan | Opens the phone's back camera, scan frame, capture, demo detection result (name, genuine check, MRP, cheaper option), add an alarm. Upload a photo or try the demo if there is no camera |
 | 6 | `/reminders/` | Medicine alarms | Next-dose card, schedule with on/off toggles, add a new alarm, "test in 10 seconds", full-screen alarm with sound, vibration and system notification, snooze |
-| 7 | `/services/` | All services | 19 Bangladesh services with search and category filters: doctor, ambulance, emergency burn unit, doctor serial, home lab test, medicine delivery (bKash / Nagad / Rocket / cash on delivery), blood donor, pregnancy care, EPI vaccine schedule, sugar and BP, home nurse, mental health, community clinic, first aid, health vault, Probashi care, cost comparison, Rog Radar |
+| 7 | `/services/` | All services | 17 Bangladesh services with search and category filters, each opening its own screen: doctors and serial, ambulance, blood and organ donors, emergency burn unit, first aid, Rog Radar, home lab test, medicine delivery, cost comparison, pregnancy care, vaccine schedule, sugar and BP, home nurse, mental health, health vault, Probashi care, community clinic |
 | 7b | `/first-aid/` | First aid | 9 step-by-step guides (burns, cuts and bleeding, sprains, snakebite, drowning, electric shock, fainting, choking, heatstroke). Each guide shows "Call 999 now if" red flags first, 999 and 16263 buttons, numbered steps, a "Do not" list, its source (IFRC / Red Crescent, WHO, DGHS) and the disclaimer |
-| 7c | `/doctors/` | Doctor | Every doctor in one list. Pick how to see them (video, audio or at the chamber), filter by specialty or female doctor, see fees per mode, pick a slot and payment, book (demo) |
-| 7d | `/serial/` | Doctor serial | Full doctor list with chamber days (week strip), hours, new and follow-up fees, area and "sits today" filters, take a serial number (demo) |
+| 7d | `/serial/` | Doctors and serial | The one doctor option (old `/doctors/` links redirect here, keeping their filters). Full doctor list with specialty, area, "sits today" and female filters; pick video call, audio call or chamber and see the fee for each; chamber days (week strip), hours, new and follow-up fees; book a call slot with payment, or take a chamber serial number (demo) |
 | 7e | `/lab/` | Home lab test | Hospitals and labs that collect samples at home, the areas each serves, compare one test's price across labs, pick tests for a total, fasting notes, payment methods |
 | 7f | `/pharmacy/` | Medicine delivery | Medicines from every pharmacy with each one's price and stock, cart across pharmacies, prescription photo required for prescription medicines, payment methods |
 | 7g | `/ambulance/` | Ambulance | 999 first, then nearby ambulances (AC, non-AC, ICU, freezer van) with distance, arrival time, fare estimate and phone number, send to my location (demo) |
@@ -30,6 +29,12 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 7j | `/mental/` | Mental health | Psychologists and psychiatrists with phone numbers, days and hours, fees per mode and focus areas, book a session (demo), 999 / 16263 first |
 | 7k | `/clinics/` | Community clinic | Nearby government community clinics by upazila: open now, vaccine day, provider (CHCP), services, free medicines, referral hospital |
 | 7l | `/burn/` | Emergency burn unit | A pop-up bar at the top steps through on-the-spot burn first aid (links to the full guide). Red flags first, 999 / 16263 and the ambulance line, a manual location picker (division, district, area, search, recent places or the phone's location) that filters burn units and specialists and shows rough distances, burn units with live-style ward / ICU / HDU bed counts (simulated in the browser), burn and plastic surgeons with numbers, alert the unit (demo) |
+| 7m | `/blood/` | Blood and organ donors | Blood: pick the patient's group (shows which groups match), donors with "can give now" or "in N days" (120-day gap), call or ask them all, "Become a donor" form (saved on the phone, remove any time), hospital blood banks with stock per group, components, screening cost and what to bring. Organs: hospitals only (kidney, liver, cornea, bone marrow) with rough cost, wait and steps, and a note that organ trade is a crime, so no individual organ donors are listed |
+| 7n | `/vaccine/` | Vaccine schedule | Add a child (birth date) or a woman (Td); every due date is worked out from a demo EPI schedule. Mark doses given by hand, or photograph the vaccine card and a demo scan fills the dates for you to check. Overdue warning, next vaccine, reminder 1, 3 or 7 days before with a test notification, danger signs after a vaccine with 999 / 16263 |
+| 7o | `/ncd/` | Sugar and BP | Enter sugar (mmol/L or mg/dL, fasting, after a meal or any time) or blood pressure with pulse; each reading is saved on the phone and marked good, a bit high or bad, with what to do and 999 / 16263 for urgent values. Stricter ranges in pregnancy. 7-day average, trend chart, history with delete, reference ranges |
+| 7p | `/nurse/` | Home nurse | Nurses and physiotherapists with phone numbers, services, areas, rates per visit, 12-hour shift or 24 hours; filter by service, shift, area or female nurse; book with start day, visits or days, total with service charge and payment (demo) |
+| 7q | `/probashi/` | Probashi care | My Shushtho ID (copy or share). Connect to a family member by their ID, choose "I look after them" or "they look after me" and what is shared; they must accept (demo button). A linked family dashboard shows their local time, medicines taken or missed today, sugar and BP, appointments, reports and SOS, with alerts. Change what you share or stop any time |
+| 7r | `/cost/` | Compare costs | Rough prices of 12 tests and of admission and surgery (ward, cabin, ICU, dengue admission per day with a days stepper; delivery, C-section and appendix packages) at government and private hospitals, ranked low to high with lowest and highest marked, the difference from the lowest, and an overall cheaper-or-dearer ranking |
 | 8 | `/radar/` | Rog Radar | Diseases spreading now in Bangladesh by division (dengue, flu, pneumonia, diarrhoea, typhoid, jaundice, chikungunya, Nipah) with weekly trend, signs, test and prevention. A symptom checker compares your symptoms, days of illness, exposures and conditions against them and shows possible matches only, with red flags and 999 / 16263 first. Stricter for children, pregnancy and older people. Demo data |
 | 9 | `/partner/` | Hospital partner dashboard (desktop) | Live ETA countdowns, accept or redirect ER Pre-Alerts, doctor on-duty toggles, bed counters |
 | 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
@@ -65,8 +70,10 @@ app/
   reminders/page.tsx  6. Medicine alarms
   services/page.tsx   7. All services
   first-aid/page.tsx  7b. First aid guides
-  doctors/ serial/ lab/ pharmacy/ ambulance/ pregnancy/ vault/ mental/ clinics/   7c to 7k. Service screens
+  serial/ lab/ pharmacy/ ambulance/ pregnancy/ vault/ mental/ clinics/   7d to 7k. Service screens
+  doctors/page.tsx    Redirects old Doctor links to Doctors and serial
   burn/page.tsx       7l. Emergency burn unit
+  blood/ vaccine/ ncd/ nurse/ probashi/ cost/   7m to 7r. Service screens
   radar/page.tsx      8. Rog Radar
   partner/page.tsx    9. Hospital partner dashboard
   login/page.tsx      10. Sign in / create account
@@ -92,6 +99,8 @@ lib/
   location.ts         Divisions, districts and areas for the location picker
   account.ts          Demo account kept in the browser (no server, no password stored)
   vault.ts            Health vault storage in the browser (IndexedDB) and photo compression
+  demo2.ts            Demo blood donors, blood banks, organ hospitals, EPI and Td schedule, nurses, family profiles and prices (all made up)
+  store.ts            Small helpers to keep screen data in the browser and work with dates
 ```
 
 ## Run locally

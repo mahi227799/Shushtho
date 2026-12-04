@@ -261,7 +261,7 @@ function Body() {
                 </div>
               )}
               <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
-                <Link href="/doctors/" className="btn g sm" style={{ flex: 1 }}><I n="video" size={16} /> {t("ডাক্তার দেখান", "See a doctor")}</Link>
+                <Link href="/serial/" className="btn g sm" style={{ flex: 1 }}><I n="video" size={16} /> {t("ডাক্তার দেখান", "See a doctor")}</Link>
                 <Link href="/lab/" className="btn o sm" style={{ flex: 1 }}><I n="flask" size={16} /> {t("টেস্ট বুক করুন", "Book a test")}</Link>
               </div>
               <div style={{ padding: "0 14px 12px" }}>
