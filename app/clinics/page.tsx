@@ -7,6 +7,7 @@ import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DAYS, DemoCall, DemoNote, KV, Pills, Sheet, todayIdx, useT, type L } from "@/components/Dir";
 import { CLINICS, UHC, UPAZILAS, type Clinic } from "@/lib/demo";
+import { Scene } from "@/components/Scene";
 
 const SERVICES: { icon: string; l: L }[] = [
   { icon: "steth", l: ["সাধারণ রোগের চিকিৎসা ও পরামর্শ", "Treatment and advice for common illness"] },
@@ -47,6 +48,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("কমিউনিটি ক্লিনিক", "Community clinic")} back="/services/" />
+      <Scene kind="clinic" />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(34,211,155,.3)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-green"><I n="landmark" size={20} /></span>

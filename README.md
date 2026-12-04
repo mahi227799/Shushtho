@@ -62,6 +62,7 @@ The "demo" behaviour (triage result, ETAs, scan result, service directories) com
 - React and TypeScript, plain CSS (`app/globals.css`), no UI library
 - Hind Siliguri font from Google Fonts
 - Colours and layout follow `docs/design.md` and the dark UI reference screens
+- Each main screen has a small flat illustration (hospital, ambulance, trees, sun) drawn as inline SVG in `components/Scene.tsx`; it is decoration only and is hidden from screen readers
 
 ```
 app/
@@ -107,6 +108,7 @@ components/
   MchFinder.tsx       Mother and child problem finder, problem sheet with doctor call or booking, Special child section
   MchTools.tsx        Pregnancy tracker, ANC check-ups, child vaccines and growth chart, jump chips for the Mother & child tabs
   HospSearch.tsx      Thik Hospital search by hospital name or test, place sheet with tests and prices
+  Scene.tsx           Flat pastel SVG scene art shown under the search bar or title on the main screens (one original scene per screen, follows the dark or light theme)
   MicIcon.tsx
 public/
   logo-mark.png       Sustho logo symbol (background removed)

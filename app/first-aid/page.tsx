@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Disclaimer, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { useLang } from "@/lib/i18n";
+import { Scene } from "@/components/Scene";
 
 /* First aid guides. Red flags are fixed text taken from trusted guidance (rules.md 2.8),
    never generated. Every guide shows red flags first (when to go to hospital), its source and the disclaimer. */
@@ -261,6 +262,7 @@ function Body() {
       <div style={{ padding: "0 14px 10px" }}>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("খুঁজুন: পোড়া, কাটা, সাপ…", "Search: burn, cut, snake…")} aria-label={t("খুঁজুন", "Search")} />
       </div>
+      <Scene kind="firstaid" />
       <div className="muted small" style={{ padding: "0 18px 10px" }}>{t("ডাক্তার আসার আগে বা হাসপাতালে যাওয়ার পথে কী করবেন, ধাপে ধাপে।", "What to do before medical help arrives, step by step.")}</div>
 
       <div className="card" style={{ background: "var(--danger-bg)", borderColor: "var(--danger-line)", padding: "12px 14px" }}>

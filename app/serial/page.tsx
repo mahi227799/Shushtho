@@ -8,6 +8,7 @@ import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, PAY_ALL, PayPicker, Pills, SearchBox, Sheet, Stars, WeekStrip, nextDays, todayIdx, useDayLabel, useT, type L, type Pay } from "@/components/Dir";
 import { AREAS, DOCTORS, SPECS, SPEC_TONE, type Doctor, type Spec } from "@/lib/demo";
+import { Scene } from "@/components/Scene";
 
 type Mode = "video" | "audio" | "chamber";
 const MODES: { id: Mode; l: L; icon: string; tone: string; sub: L }[] = [
@@ -59,6 +60,7 @@ function Body() {
     <>
       <TopBack title={t("ডাক্তার ও সিরিয়াল", "Doctors & serial")} back="/services/" />
       <SearchBox value={q} onChange={setQ} placeholder={t("নাম, রোগ বা হাসপাতাল খুঁজুন", "Search name, specialty or hospital")} />
+      <Scene kind="doctors" />
       <DemoNote />
 
       <div style={{ padding: "0 18px 8px", fontWeight: 700 }}>{t("কীভাবে ডাক্তার দেখাতে চান?", "How do you want to see the doctor?")}</div>

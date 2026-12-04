@@ -6,6 +6,7 @@ import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
 import { I } from "@/components/Icon";
 import { Section } from "@/components/Dir";
+import { Scene } from "@/components/Scene";
 
 type Cat = "all" | "emergency" | "find" | "tests" | "track" | "women" | "money";
 const CATS: { id: Cat; bn: string; en: string }[] = [
@@ -97,6 +98,7 @@ function Body() {
       <div style={{ padding: "0 14px 10px" }}>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("সেবা খুঁজুন: টিকা, নার্স, টেস্ট…", "Search: vaccine, nurse, test…")} aria-label={t("সেবা খুঁজুন", "Search services")} />
       </div>
+      <Scene kind="services" />
       <div className="seg">
         {CATS.map((c) => (
           <button key={c.id} className={"pill" + (cat === c.id ? " on" : "")} onClick={() => setCat(c.id)} aria-pressed={cat === c.id}>{t(c.bn, c.en)}</button>

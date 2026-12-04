@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Disclaimer, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { useLang } from "@/lib/i18n";
+import { Scene } from "@/components/Scene";
 
 /* Rog Radar (demo data): which diseases are rising in each division, and a symptom checker
    that shows which of them the person's symptoms are similar to.
@@ -152,6 +153,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("রোগ রাডার", "Rog Radar")} right={<ListenButton />} />
+      <Scene kind="radar" />
 
       {/* Radar hero */}
       <div className="card radar-hero">

@@ -11,6 +11,7 @@ import { I, SlotIcon } from "@/components/Icon";
 import { BurnLogo } from "@/components/BurnLogo";
 import { HomeSearch } from "@/components/HomeSearch";
 import { useAccount } from "@/lib/account";
+import { Scene } from "@/components/Scene";
 
 const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
@@ -88,6 +89,7 @@ function HomeBody() {
 
       {/* Search with problem categories */}
       <HomeSearch />
+      <Scene kind="home" />
 
       {/* Emergency block: voice triage hero, burn unit and Rog Radar side by side, medicine reminders */}
       <Link href="/triage/" className="hx-hero-link">

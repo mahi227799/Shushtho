@@ -7,6 +7,7 @@ import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { I } from "@/components/Icon";
 import { HospSearch } from "@/components/HospSearch";
+import { Scene } from "@/components/Scene";
 
 type Traffic = "light" | "mid" | "heavy";
 const TRAFFIC: { id: Traffic; bn: string; en: string }[] = [
@@ -141,6 +142,7 @@ function HospitalBody() {
       {/* Search a hospital or a test, at the top */}
       <div style={{ height: 10 }} />
       {q !== null && <HospSearch ref={searchRef} key={q} initialQ={q} />}
+      <Scene kind="hospital" />
 
       {/* Traffic */}
       <div className="row" style={{ padding: "12px 14px 10px", gap: 8 }}>

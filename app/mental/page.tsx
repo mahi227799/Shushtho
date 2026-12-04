@@ -7,6 +7,7 @@ import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, Pills, Sheet, WeekStrip, nextDays, todayIdx, useDayLabel, useT, type L } from "@/components/Dir";
 import { AREAS, PSYCHS, PSYCH_ROLE, type Psych } from "@/lib/demo";
+import { Scene } from "@/components/Scene";
 
 type Mode = "video" | "audio" | "chamber";
 const MODES: { id: Mode; l: L; icon: string }[] = [
@@ -36,6 +37,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("মানসিক স্বাস্থ্য", "Mental health")} back="/services/" />
+      <Scene kind="mental" />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(179,140,255,.16), rgba(var(--fade-rgb),.9))", borderColor: "rgba(179,140,255,.3)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-purple"><I n="care" size={20} /></span>

@@ -11,6 +11,7 @@ import { CameraCapture } from "@/components/CameraCapture";
 import { DemoNote, Section, Sheet, Tabs, useFmtDate, useT, type L } from "@/components/Dir";
 import { daysSince, isoDay, useStored } from "@/lib/store";
 import { DEMO, schedule, status, type Person, type Remind, type Row } from "@/lib/vax";
+import { Scene } from "@/components/Scene";
 
 export default function Vaccine() {
   return (
@@ -85,6 +86,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("টিকার সময়সূচি", "Vaccine schedule")} back="/services/" />
+      <Scene kind="vaccine" />
       <DemoNote what={["ডেমো: আয়ানের তথ্য বানানো। আপনার যোগ করা তথ্য শুধু এই ফোনে থাকে।", "Demo: Ayaan's record is made up. What you add stays on this phone only."]} />
 
       <div className="seg" role="group" aria-label={t("কার টিকা", "Whose vaccines")}>

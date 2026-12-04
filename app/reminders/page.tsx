@@ -6,6 +6,7 @@ import { Pill3D, Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { I, SlotIcon } from "@/components/Icon";
+import { Scene } from "@/components/Scene";
 
 const FOOD = [
   { bn: "খাবারের আগে", en: "Before food" },
@@ -40,6 +41,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("ওষুধের অ্যালার্ম", "Medicine alarms")} />
+      <Scene kind="alarms" />
 
       {/* Next dose hero */}
       <div style={{ margin: "0 14px 12px" }}>

@@ -9,6 +9,7 @@ import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoNote, Section, Tabs, useFmtDate, useT, type L } from "@/components/Dir";
 import { isoDay, useStored } from "@/lib/store";
+import { Scene } from "@/components/Scene";
 
 type Kind = "sugar" | "bp";
 type When = "fasting" | "after" | "random";
@@ -141,6 +142,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("সুগার ও প্রেশার", "Sugar & BP")} back="/services/" />
+      <Scene kind="ncd" />
       {hasDemo && <DemoNote what={["কিছু ডেমো রিডিং আগে থেকে দেওয়া আছে। আপনার রিডিং শুধু এই ফোনে থাকে।", "Some demo readings are filled in. Your readings stay on this phone only."]} />}
       <Tabs items={[{ id: "sugar", l: ["সুগার", "Sugar"], icon: "droplet" }, { id: "bp", l: ["প্রেশার", "Blood pressure"], icon: "heart" }]} value={kind} onChange={(k) => { setKind(k); setLast(null); }} />
 
