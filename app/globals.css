@@ -617,8 +617,8 @@ html[data-theme="light"] .on-dark, html[data-theme="light"] .burn-pop {
 /* ---------- Home emergency block (hero, burn unit + Rog Radar pair, medicine reminders) ---------- */
 .hx-hero-link { display: block; margin: 4px 14px 12px; }
 .hx-hero { position: relative; overflow: hidden; border: none; padding: 18px 16px 18px 18px; border-radius: 24px;
-  background: radial-gradient(120% 160% at 90% 10%, #FF5A6C 0%, #D11F3C 45%, #8E0F26 100%); box-shadow: 0 18px 40px rgba(181,23,45,.35); }
-.hx-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(120,0,20,.35); color: #fff; }
+  background: radial-gradient(120% 160% at 90% 10%, #23b688 0%, #0d6e50 45%, #063a2c 100%); box-shadow: 0 18px 40px rgba(10,120,85,.3); }
+.hx-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(0,30,20,.35); color: #fff; }
 .hx-title { font-size: 27px; font-weight: 800; line-height: 1.1; margin-top: 6px; color: #fff; }
 .hx-sub { font-size: 14px; color: rgba(255,255,255,.92); margin-top: 4px; }
 .hx-ecg { position: absolute; right: 0; top: 50%; width: 52%; height: 60px; transform: translateY(-50%); z-index: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
@@ -626,8 +626,8 @@ html[data-theme="light"] .on-dark, html[data-theme="light"] .burn-pop {
 @keyframes ecgDraw { 0% { stroke-dashoffset: 320; } 55%, 100% { stroke-dashoffset: 0; } }
 .hx-mic { width: 86px; height: 86px; border-radius: 50%; flex: none; display: grid; place-items: center; margin-left: 8px;
   background: radial-gradient(circle at 38% 32%, #fff, #ffe6ea 60%, #ffc7cf);
-  box-shadow: 0 0 0 10px rgba(255,255,255,.14), 0 0 0 22px rgba(255,255,255,.07), 0 10px 24px rgba(90,0,20,.35); animation: micRing 2.4s ease-in-out infinite; }
-@keyframes micRing { 50% { box-shadow: 0 0 0 13px rgba(255,255,255,.18), 0 0 0 27px rgba(255,255,255,.05), 0 10px 24px rgba(90,0,20,.35); } }
+  box-shadow: 0 0 0 10px rgba(255,255,255,.14), 0 0 0 22px rgba(255,255,255,.07), 0 10px 24px rgba(0,40,28,.35); animation: micRing 2.4s ease-in-out infinite; }
+@keyframes micRing { 50% { box-shadow: 0 0 0 13px rgba(255,255,255,.18), 0 0 0 27px rgba(255,255,255,.05), 0 10px 24px rgba(0,40,28,.35); } }
 .hx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 14px 10px; }
 .hx-card { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 20px; border: 1px solid; min-width: 0; transition: transform .12s; }
 .hx-card:active { transform: scale(.98); }
@@ -635,26 +635,22 @@ html[data-theme="light"] .on-dark, html[data-theme="light"] .burn-pop {
 .hx-name { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--t); }
 .hx-desc { font-size: 12px; line-height: 1.35; color: var(--m); }
 .hx-chev { flex: none; }
-.hx-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; background: #d9f06a; box-shadow: 0 0 8px rgba(217,240,106,.7); }
-.hx-burn { background: linear-gradient(140deg, #5a2410 0%, #2c140c 100%); border-color: rgba(255,120,60,.55); box-shadow: 0 8px 22px rgba(255,90,40,.12); }
-.hx-burn .hx-label, .hx-burn .hx-chev { color: #ff9a5c; }
-.hx-radar { background: linear-gradient(140deg, #3b3d12 0%, #1d210d 100%); border-color: rgba(205,225,90,.5); box-shadow: 0 8px 22px rgba(190,210,60,.08); }
-.hx-radar .hx-label, .hx-radar .hx-chev { color: #d9f06a; }
-.hx-virus { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #a6e88f, #4fae4a); color: #12320f; flex: none; }
+.hx-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; background: #ffb547; box-shadow: 0 0 8px rgba(255,181,71,.6); }
+.hx-burn, .hx-radar { background: linear-gradient(140deg, #0f3a2e 0%, #0b231c 100%); border-color: rgba(34,211,155,.45); box-shadow: 0 8px 22px rgba(34,211,155,.08); }
+.hx-burn .hx-label, .hx-burn .hx-chev, .hx-radar .hx-label, .hx-radar .hx-chev { color: var(--g); }
+.hx-virus { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #7af0c6, #12a978); color: #053325; flex: none; box-shadow: 0 6px 14px rgba(20,170,120,.35); }
 .hx-meds { flex-direction: row; align-items: center; gap: 10px; margin: 0 14px 14px; padding: 12px 12px 12px 10px; background: linear-gradient(135deg, #0e3d2f 0%, #0a231c 100%); border-color: rgba(34,211,155,.5); }
 .hx-meds .hx-chev { color: var(--g); }
 .hx-pill { width: 38px; height: 38px; display: grid; place-items: center; color: #2be3a8; flex: none; }
 .hx-set { display: inline-flex; align-items: center; gap: 5px; flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
   background: linear-gradient(135deg, #2be3a8, #0fa97a); color: #03251b; box-shadow: 0 6px 16px rgba(34,211,155,.3); }
 @media (prefers-reduced-motion: reduce) { .hx-ecg path { animation: none; stroke-dashoffset: 0; } .hx-mic { animation: none; } }
-html[data-theme="light"] .hx-burn { background: linear-gradient(140deg, #ffe0cf 0%, #fff4ee 100%); border-color: rgba(230,100,50,.45); box-shadow: 0 6px 16px rgba(230,100,50,.12); }
-html[data-theme="light"] .hx-burn .hx-label, html[data-theme="light"] .hx-burn .hx-chev { color: #b4441a; }
-html[data-theme="light"] .hx-radar { background: linear-gradient(140deg, #eef5c6 0%, #fafce8 100%); border-color: #c9d97a; box-shadow: 0 6px 16px rgba(150,170,30,.12); }
-html[data-theme="light"] .hx-radar .hx-label, html[data-theme="light"] .hx-radar .hx-chev { color: #5f6e00; }
-html[data-theme="light"] .hx-dot { background: #8fb000; box-shadow: none; }
+html[data-theme="light"] .hx-burn, html[data-theme="light"] .hx-radar { background: linear-gradient(140deg, #d3f2e3 0%, #f2fbf6 100%); border-color: #93d6b9; box-shadow: 0 6px 16px rgba(6,127,87,.1); }
+html[data-theme="light"] .hx-burn .hx-label, html[data-theme="light"] .hx-burn .hx-chev, html[data-theme="light"] .hx-radar .hx-label, html[data-theme="light"] .hx-radar .hx-chev { color: #067f57; }
+html[data-theme="light"] .hx-dot { background: #d98a00; box-shadow: none; }
 html[data-theme="light"] .hx-meds { background: linear-gradient(135deg, #d3f2e3 0%, #f2fbf6 100%); border-color: #93d6b9; }
 html[data-theme="light"] .hx-pill { color: #0b9466; }
-html[data-theme="light"] .hx-hero { box-shadow: 0 14px 30px rgba(181,23,45,.25); }
+html[data-theme="light"] .hx-hero { background: radial-gradient(120% 160% at 90% 10%, #2cc493 0%, #0a8a60 45%, #055c42 100%); box-shadow: 0 14px 30px rgba(6,127,87,.28); }
 
 /* ---------- Flat, even tile grids: every tile in a row has the same height, no tilt on phones ---------- */
 .svc-grid, .grid3 { grid-auto-rows: 1fr; align-items: stretch; }

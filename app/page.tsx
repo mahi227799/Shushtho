@@ -99,7 +99,7 @@ function HomeBody() {
           </svg>
           <div className="row" style={{ position: "relative", zIndex: 1, alignItems: "center" }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <span className="hx-tag">{t("জরুরি সাহায্য · ২৪/৭", "Emergency help · 24/7")}</span>
+              <span className="hx-tag"><span className="live-dot" /> {t("জরুরি সাহায্য · ২৪/৭", "Emergency help · 24/7")}</span>
               <div className="hx-title">{t("কি হয়েছে বলুন", "Tell us what happened")}</div>
               <div className="hx-sub">{t("আমরা সঠিক হাসপাতাল খুঁজে দেব!", "We find the right hospital!")}</div>
             </div>
@@ -111,7 +111,7 @@ function HomeBody() {
       <div className="hx-pair">
         <Link href="/burn/" className="hx-card hx-burn">
           <div className="row" style={{ alignItems: "flex-start" }}>
-            <BurnLogo size={44} />
+            <BurnLogo size={44} tone="green" />
             <div className="sp" />
             <I n="chevron" size={18} className="hx-chev" />
           </div>
