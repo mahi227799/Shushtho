@@ -168,6 +168,7 @@ We list every AI tool, outside API and open-source tool used in this repo, and u
 |---|---|---|
 | Claude (Anthropic) | AI tool | Helped write the code and README of this static mockup from the team's design docs and reference screens. The demo data (hospitals, doctors, prices) was also drafted with Claude and is labelled "Demo data" on screen |
 | AI image generator | AI tool | Made the Sustho logo (green cross with a leaf figure, "Heal • Connect • Thrive"). We removed the background and cropped the symbol for the app icon. It is labelled "AI-generated logo" next to the logo in the app (welcome screen, home (small AI badge on the logo), Profile, laptop side panel, sign in, partner dashboard and Settings > About) |
+| Microsoft neural text-to-speech | AI tool | Made the English voiceover for the Round 1 video pitch (not part of the app). The video shows the label "AI-generated voiceover and logo" on screen the whole time; the app screens in it are real recordings of this mockup |
 | Next.js, React, React DOM | Open source (MIT) | Frontend framework and static export |
 | TypeScript | Open source (Apache 2.0) | Type checking |
 | Lucide icons (lucide-react) | Open source (ISC) | Line icons on buttons, tiles and the bottom bar |
@@ -175,7 +176,7 @@ We list every AI tool, outside API and open-source tool used in this repo, and u
 | Vercel | Hosting | Public static deployment of the mockup |
 | Browser features (camera, notifications, vibration, Web Audio, local storage) | Built into the browser | Camera scan, medicine alarms and saving settings on the phone. No data is sent anywhere |
 
-No outside APIs are called and no AI runs in this mockup. The only AI-generated image is the Sustho logo (`public/logo-mark.png`, `public/logo-full.png` and the app icons made from it), and it carries an "AI-generated logo" label in the app. There are no AI-generated videos in the repo; the other icons are Lucide line icons and hand-written SVG.
+No outside APIs are called and no AI runs in this mockup. The only AI-generated image is the Sustho logo (`public/logo-mark.png`, `public/logo-full.png` and the app icons made from it), and it carries an "AI-generated logo" label in the app. The Round 1 video pitch (not stored in this repo) uses an AI-generated voiceover made with Microsoft neural text-to-speech, and is labelled as such on screen. The other icons are Lucide line icons and hand-written SVG.
 
 ## Rulebook checklist for this mockup
 
