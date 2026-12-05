@@ -28,7 +28,7 @@ const SERVICES: Svc[] = [
   { id: "serial", cat: "find", icon: "steth", tone: "teal", bn: "ডাক্তার ও সিরিয়াল", en: "Doctors & serial", subBn: "ভিডিও · অডিও · চেম্বার", subEn: "Video · audio · chamber", href: "/serial/", keys: "doctor ডাক্তার video ভিডিও audio অডিও chamber চেম্বার serial সিরিয়াল telemed" },
   { id: "ambulance", cat: "emergency", icon: "ambulance", tone: "red", bn: "অ্যাম্বুলেন্স", en: "Ambulance", subBn: "কাছের অ্যাম্বুলেন্স", subEn: "Nearby ambulances", href: "/ambulance/" },
   { id: "blood", cat: "emergency", icon: "droplet", tone: "red", bn: "রক্ত ও অঙ্গদাতা", en: "Blood & organ donors", subBn: "দাতা · ব্লাড ব্যাংক · অঙ্গ", subEn: "Donors · blood banks · organs", href: "/blood/", keys: "blood রক্ত donor দাতা organ অঙ্গ kidney কিডনি" },
-  { id: "burn", cat: "emergency", icon: "flame", tone: "amber", bn: "জরুরি বার্ন ইউনিট", en: "Burn unit", subBn: "খালি বেড ও বিশেষজ্ঞ", subEn: "Free beds & specialists", href: "/burn/" },
+  { id: "burn", cat: "emergency", icon: "flame", tone: "orange", bn: "জরুরি বার্ন ইউনিট", en: "Burn unit", subBn: "খালি বেড ও বিশেষজ্ঞ", subEn: "Free beds & specialists", href: "/burn/" },
   { id: "firstaid", cat: "emergency", icon: "firstaid", tone: "red", bn: "প্রাথমিক চিকিৎসা", en: "First aid", subBn: "পোড়া, কাটা, মচকানো, সাপ", subEn: "Burns, cuts, sprains, snakes", href: "/first-aid/" },
   { id: "radar", cat: "emergency", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar", subBn: "এখন কোন রোগ ছড়াচ্ছে", subEn: "What is spreading now", href: "/radar/" },
   { id: "lab", cat: "tests", icon: "flask", tone: "blue", bn: "বাসায় টেস্ট", en: "Home lab test", subBn: "স্যাম্পল বাসা থেকে", subEn: "Sample from home", href: "/lab/" },

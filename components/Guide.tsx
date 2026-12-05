@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
-import { GUIDES, HEROES } from "@/lib/guides";
+import { GUIDES, HEROES, TONES } from "@/lib/guides";
 import { I } from "@/components/Icon";
 import { Scene, type Kind } from "@/components/Scene";
 
@@ -17,6 +17,7 @@ export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) 
   const { t, n } = useLang();
   const g = GUIDES[id];
   const hero = HEROES[id];
+  const tone = TONES[id] ?? "green";
   const urgent = !!g?.urgent || !hero;
   const key = "sustho-guide-" + id;
   const [open, setOpen] = useState(!urgent);
@@ -39,7 +40,7 @@ export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) 
       <ol className="steps2">
         {g.how.map((s, i) => (
           <li key={i}>
-            <span className={"step-circle tone-" + ["green", "blue", "amber", "pink"][i % 4]}>
+            <span className={"step-circle tone-" + tone}>
               <I n={s.icon} size={26} />
               <span className="step-no">{n(i + 1)}</span>
             </span>
@@ -94,7 +95,7 @@ export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) 
             <p>{t(...g.what)}</p>
             <button className="fhero-cta" onClick={jump}>{t(...hero.cta)} <I n="arrow" size={16} /></button>
           </div>
-          <span className="fhero-art" aria-hidden><I n={g.icon} size={40} stroke={1.7} /></span>
+          <span className={"fhero-art tone-" + tone} aria-hidden><I n={g.icon} size={40} stroke={1.7} /></span>
         </div>
         {scene && <div className="fhero-scene"><Scene kind={scene} /></div>}
       </section>

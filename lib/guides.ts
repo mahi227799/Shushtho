@@ -337,3 +337,11 @@ export const HEROES: Record<string, { q: L2; cta: L2 }> = {
   mother: { q: ["মা ও শিশুর যত্ন নিয়ে প্রশ্ন?", "Questions about mother or baby care?"], cta: ["গাইড দেখুন", "Open the guide"] },
   vault: { q: ["রিপোর্ট হারিয়ে যায়?", "Do your reports get lost?"], cta: ["রিপোর্ট রাখুন", "Save a report"] },
 };
+
+/** Each feature's colour, used for its banner icon and step circles. */
+export const TONES: Record<string, string> = {
+  triage: "red", hospital: "teal", prescription: "green", scan: "blue", reminders: "purple", serial: "blue", burn: "orange",
+  blood: "red", vaccine: "blue", ncd: "teal", period: "pink", nurse: "teal", probashi: "blue", cost: "slate", insurance: "green",
+  fund: "amber", firstaid: "red", radar: "amber", nosmart: "slate", partner: "blue", ambulance: "red", clinics: "green",
+  lab: "pink", mental: "purple", pharmacy: "green", mother: "pink", vault: "slate",
+};
