@@ -2,7 +2,7 @@
    (original art, no outside images). Colours come from CSS classes (.sc-*) so they follow the dark and
    light green themes. Decorative only: hidden from screen readers. */
 
-type Kind =
+export type Kind =
   | "home" | "hospital" | "services" | "mother" | "period" | "radar" | "burn" | "doctors" | "nosmart"
   | "ambulance" | "pharmacy" | "blood" | "clinic" | "vaccine" | "mental" | "alarms" | "nurse" | "lab"
   | "insurance" | "probashi" | "firstaid" | "ncd" | "fund";

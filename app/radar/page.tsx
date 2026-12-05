@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import { Disclaimer, ListenButton, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { useLang } from "@/lib/i18n";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 /* Rog Radar (demo data): which diseases are rising in each division, and a symptom checker
@@ -154,8 +153,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("রোগ রাডার", "Rog Radar")} right={<ListenButton />} />
-      <Scene kind="radar" />
-      <Guide id="radar" />
+      <Guide id="radar" scene="radar" />
 
       {/* Radar hero */}
       <div className="card radar-hero">

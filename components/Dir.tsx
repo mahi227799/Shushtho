@@ -206,3 +206,6 @@ export function Tabs<T extends string>({ items, value, onChange }: { items: { id
 export function rowTap(fn: () => void) {
   return { role: "button" as const, tabIndex: 0, onClick: fn, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } } };
 }
+
+/** First letters of a name after "Dr." / "ডা.", e.g. "FI". */
+export const initials = (name: string) => name.replace(/^(ডা\.|Dr\.)\s*/, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("");

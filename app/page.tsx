@@ -12,6 +12,8 @@ import { BurnLogo } from "@/components/BurnLogo";
 import { HomeSearch } from "@/components/HomeSearch";
 import { useAccount } from "@/lib/account";
 import { Scene } from "@/components/Scene";
+import { initials } from "@/components/Dir";
+import { DOCTORS, SPECS, SPEC_TONE, type Spec } from "@/lib/demo";
 
 const FAMILY = [
   { id: "amma", init: "আ", initEn: "M", bn: "আম্মা", en: "Mother", age: 62 },
@@ -30,7 +32,7 @@ export default function Home() {
 
 function HomeBody() {
   const toast = useToast();
-  const { t, n, lang } = useLang();
+  const { t, n, lang, money } = useLang();
   const { meds, taken, toggleTaken } = useAlarms();
   const fmt = useFmtTime();
   const [who, setWho] = useState(FAMILY[0]);
@@ -62,6 +64,7 @@ function HomeBody() {
         </button>
         <div className="row" style={{ gap: 8 }}>
           <LangSwitch compact />
+          <Link href="/reminders/" className="round-btn" aria-label={t("রিমাইন্ডার", "Reminders")}><I n="bell" size={19} /></Link>
           {/* Sustho logo mark; the small AI badge labels it as AI-generated (Rulebook 7.2) */}
           <span className="top-logo" title={t("সুস্থ লোগো · লোগোটি AI দিয়ে তৈরি", "Sustho logo · made with an AI image tool")}>
             <span className="logo"><img src="/logo-mark.png" alt={t("সুস্থ লোগো, AI দিয়ে তৈরি", "Sustho logo, AI-generated")} /></span>
@@ -157,27 +160,69 @@ function HomeBody() {
         <span className="hx-set"><I n="gift" size={15} /> {t("দান করুন", "Donate")}</span>
       </Link>
 
-      <div className="row" style={{ padding: "2px 18px 8px" }}>
-        <b style={{ fontSize: 16 }}>{t("কী করতে চান?", "What do you need?")}</b>
+      <div className="sec-row">
+        <b>{t("কী করতে চান?", "What do you need?")}</b>
         <div className="sp" />
-        <Link href="/services/" className="small" style={{ color: "var(--g)", fontWeight: 600 }}>{t("সব সেবা ›", "All services ›")}</Link>
+        <Link href="/services/" className="sec-link">{t("সব দেখুন", "See all")} <I n="chevron" size={16} /></Link>
       </div>
-      <div className="grid3 stagger">
+      <div className="round-grid stagger">
         {[
           { href: "/prescription/", icon: "file", tone: "green", bn: "প্রেসক্রিপশন বুঝুন", en: "Read prescription" },
           { href: "/scan/", icon: "camera", tone: "blue", bn: "ওষুধ স্ক্যান", en: "Scan medicine" },
           { href: "/reminders/", icon: "alarm", tone: "purple", bn: "ওষুধের অ্যালার্ম", en: "Medicine alarms" },
-          { href: "/radar/", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar" },
-          { href: "/serial/", icon: "steth", tone: "teal", bn: "ডাক্তার", en: "Doctor" },
           { href: "/blood/", icon: "droplet", tone: "red", bn: "রক্ত দরকার", en: "Need blood" },
+          { href: "/radar/", icon: "radar", tone: "teal", bn: "রোগ রাডার", en: "Rog Radar" },
+          { href: "/pharmacy/", icon: "pill", tone: "amber", bn: "ওষুধ বাসায়", en: "Medicine delivery" },
+          { href: "/lab/", icon: "flask", tone: "pink", bn: "বাসায় টেস্ট", en: "Home lab test" },
+          { href: "/vault/", icon: "folder", tone: "slate", bn: "হেলথ ভল্ট", en: "Health vault" },
         ].map((q) => (
-          <Link key={q.href} href={q.href} className="svc-link">
-            <div className={"tile tinted tone-" + q.tone}>
-              <div className={"ic z1 tone-" + q.tone}><I n={q.icon} size={20} /></div>
-              <div className="z1">{t(q.bn, q.en)}</div>
-            </div>
+          <Link key={q.href} href={q.href} className="round-tile">
+            <span className={"round-ic tone-" + q.tone}><I n={q.icon} size={26} /></span>
+            <span>{t(q.bn, q.en)}</span>
           </Link>
         ))}
+      </div>
+
+      {/* Doctors, laid out like a booking app: specialties as round tiles, then popular doctors */}
+      <div className="sec-row">
+        <b>{t("ডাক্তার খুঁজুন", "Find your doctor")}</b>
+        <div className="sp" />
+        <Link href="/serial/" className="sec-link">{t("সব দেখুন", "See all")} <I n="chevron" size={16} /></Link>
+      </div>
+      <div className="round-grid">
+        {SPECS.filter((x) => x.id !== "all").slice(0, 4).map((x) => (
+          <Link key={x.id} href={`/serial/?spec=${x.id}`} className="round-tile">
+            <span className={"round-ic tone-" + SPEC_TONE[x.id as Spec]}><I n={x.icon} size={26} /></span>
+            <span>{t(...x.l)}</span>
+          </Link>
+        ))}
+      </div>
+      <div className="sec-row">
+        <b>{t("জনপ্রিয় ডাক্তার", "Popular doctors")}</b>
+        <div className="sp" />
+        <Link href="/serial/" className="sec-link">{t("সব দেখুন", "See all")} <I n="chevron" size={16} /></Link>
+      </div>
+      <div className="doc-list">
+        {[...DOCTORS].sort((a, b) => b.rating - a.rating).slice(0, 3).map((d) => {
+          const sp = SPECS.find((x) => x.id === d.spec)!;
+          return (
+            <Link key={d.id} href={`/serial/?d=${d.id}`} className="doc-card">
+              <span className={"doc-av tone-" + SPEC_TONE[d.spec]}>
+                {initials(t(...d.name))}
+                {d.online && <span className="doc-on" />}
+              </span>
+              <span className="doc-mid">
+                <b>{t(...d.name)}</b>
+                <span className="doc-spec">{t(...sp.l)} · {t(...d.hosp)}</span>
+                <span className="doc-rate"><I n="star" size={15} className="doc-star" /> {n(d.rating.toFixed(1))} <span className="muted">· {t(`${n(d.exp)} বছর`, `${d.exp} yrs`)}</span></span>
+              </span>
+              <span className="doc-right">
+                <span className="doc-fee"><span className="muted">{t("ফি", "Fees")}</span> <b>{money(d.chamber)}</b></span>
+                <span className="doc-book">{t("বুক করুন", "Book Now")}</span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
 
       {/* Today's medicines, linked to the alarms */}

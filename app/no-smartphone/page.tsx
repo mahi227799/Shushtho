@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from "react";
 import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Section, useT, type L } from "@/components/Dir";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 /* "SUSTHO" spelled on a phone keypad. A made-up demo code, not live on any network. */
@@ -332,8 +331,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("স্মার্টফোন ছাড়াই সেবা", "No smartphone? No problem")} back="/services/" />
-      <Scene kind="nosmart" />
-      <Guide id="nosmart" />
+      <Guide id="nosmart" scene="nosmart" />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(34,211,155,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(34,211,155,.3)" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>
           <span className="ic tone-green"><I n="smartphone" size={20} /></span>

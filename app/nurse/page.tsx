@@ -9,7 +9,6 @@ import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, PAY_ALL, PayPicker, Pills, SearchBox, Sheet, Stars, useDayLabel, useT, type Pay, rowTap } from "@/components/Dir";
 import { AREAS } from "@/lib/demo";
 import { NURSES, NURSE_SVCS, SHIFTS, type Nurse, type NurseSvc, type Shift } from "@/lib/demo2";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 const SERVICE_FEE = 100;
@@ -43,8 +42,7 @@ function Body() {
     <>
       <TopBack title={t("বাসায় নার্স", "Home nurse")} back="/services/" />
       <SearchBox value={q} onChange={setQ} placeholder={t("নার্সের নাম খুঁজুন", "Search a nurse by name")} />
-      <Scene kind="nurse" />
-      <Guide id="nurse" />
+      <Guide id="nurse" scene="nurse" />
       <DemoNote />
       <Pills items={NURSE_SVCS} value={svc} onChange={setSvc} label={t("সেবা", "Service")} />
       <Pills items={[{ id: "any" as const, l: ["যেকোনো সময়", "Any shift"], icon: "clock" }, ...SHIFTS.map((s) => ({ id: s.id, l: s.l }))]} value={shift} onChange={setShift} label={t("শিফট", "Shift")} />
