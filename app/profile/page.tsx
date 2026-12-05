@@ -12,6 +12,7 @@ import { useTheme } from "@/lib/theme";
 import { initials, saveAccount, useAccount } from "@/lib/account";
 
 const ITEMS = [
+  { href: "/fund/", icon: "handcoins", tone: "green", bn: "দান ও আর্থিক সহায়তা", en: "Donation & Financial Support", subBn: "দান করুন, সহায়তার আবেদন, আমার রসিদ", subEn: "Donate, apply for help, my receipts" },
   { href: "/settings/", icon: "settings", tone: "teal", bn: "সেটিংস", en: "Settings", subBn: "ভাষা, থিম, নোটিফিকেশন, অ্যালার্ম", subEn: "Language, theme, notifications, alarms" },
   { href: "/settings/?s=privacy", icon: "lock", tone: "purple", bn: "গোপনীয়তা", en: "Privacy", subBn: "আপনার ডেটা, ডাউনলোড বা মুছে ফেলুন", subEn: "Your data, download or delete it" },
   { href: "/settings/?s=help", icon: "phonecall", tone: "green", bn: "সাহায্য ও হেল্পলাইন", en: "Help and helplines", subBn: "হেল্পলাইন নম্বর ও প্রশ্নোত্তর", subEn: "Helpline numbers and FAQ" },

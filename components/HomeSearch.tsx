@@ -34,6 +34,7 @@ const SERVICES: { href: string; l: L; icon: string; tone: string; keys: string }
   { href: "/no-smartphone/", l: ["স্মার্টফোন ছাড়াই সেবা (USSD, SMS)", "No smartphone? (USSD, SMS)"], icon: "smartphone", tone: "teal", keys: "ussd sms basic phone feature phone button phone বাটন ফোন স্মার্টফোন smartphone offline internet ইন্টারনেট community কমিউনিটি volunteer স্বেচ্ছাসেবী" },
   { href: "/probashi/", l: ["প্রবাসী কেয়ার", "Probashi care"], icon: "plane", tone: "blue", keys: "probashi প্রবাসী expat abroad বিদেশ family পরিবার connect" },
   { href: "/insurance/", l: ["ইন্স্যুরেন্স হাব", "Insurance Hub"], icon: "shieldok", tone: "green", keys: "insurance ইন্স্যুরেন্স বিমা bima takaful তাকাফুল claim ক্লেইম policy পলিসি premium প্রিমিয়াম cashless ক্যাশলেস" },
+  { href: "/fund/", l: ["দান ও আর্থিক সহায়তা", "Donation & Financial Support"], icon: "handcoins", tone: "green", keys: "donation donate দান অনুদান fund তহবিল charity সাহায্য সহায়তা financial aid আর্থিক free ফ্রি zakat যাকাত sadaqah সদকা poor গরিব" },
   { href: "/cost/", l: ["খরচ তুলনা", "Compare costs"], icon: "scale", tone: "amber", keys: "cost খরচ price দাম compare তুলনা admission ভর্তি bed বেড" },
 ];
 

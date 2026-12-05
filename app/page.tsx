@@ -148,6 +148,15 @@ function HomeBody() {
         <span className="hx-set"><I n="bell" size={15} /> {t("রিমাইন্ডার দিন", "Set reminder")}</span>
       </Link>
 
+      <Link href="/fund/" className="hx-card hx-meds">
+        <span className="hx-pill" aria-hidden><I n="handcoins" size={28} /></span>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <b className="hx-name" style={{ marginTop: 0 }}>{t("দান ও আর্থিক সহায়তা", "Donation & Financial Support")}</b>
+          <div className="hx-desc">{t("খরচ দিতে না পারলে সাহায্য নিন, বা অন্যকে দিন", "Get help if you cannot pay, or give to others")}</div>
+        </div>
+        <span className="hx-set"><I n="gift" size={15} /> {t("দান করুন", "Donate")}</span>
+      </Link>
+
       <div className="row" style={{ padding: "2px 18px 8px" }}>
         <b style={{ fontSize: 16 }}>{t("কী করতে চান?", "What do you need?")}</b>
         <div className="sp" />

@@ -5,7 +5,7 @@
 type Kind =
   | "home" | "hospital" | "services" | "mother" | "period" | "radar" | "burn" | "doctors" | "nosmart"
   | "ambulance" | "pharmacy" | "blood" | "clinic" | "vaccine" | "mental" | "alarms" | "nurse" | "lab"
-  | "insurance" | "probashi" | "firstaid" | "ncd";
+  | "insurance" | "probashi" | "firstaid" | "ncd" | "fund";
 
 const G = 84; // ground line
 
@@ -1080,11 +1080,48 @@ function Ncd() {
   );
 }
 
+/** Sustho Fund: donors drop coins into a shared jar; verified help goes straight to the hospital for a family. */
+function FundScene() {
+  return (
+    <>
+      <Sun x={326} y={20} r={8} />
+      <Cloud x={40} y={18} s={0.8} />
+      <Cloud x={196} y={14} s={0.6} />
+      <Land />
+      <Tree x={14} v={1} s={0.9} />
+      {/* donors with phones */}
+      <Person x={40} s={1.05} hair="scarf" scarf="acc" dress shirt="pink" arm="hold">
+        <PhoneS x={-0.5} y={-24} />
+      </Person>
+      <Person x={70} s={1.05} shirt="blue" arm="up" arm2="down" />
+      {/* coins flying in */}
+      {[[84, 40], [94, 30], [104, 36]].map(([x, y], i) => <ellipse key={i} className="sc-amber" cx={x} cy={y} rx="3.4" ry="3.4" style={{ stroke: "var(--sc-trunk)", strokeWidth: 0.6 }} />)}
+      {/* the shared jar */}
+      <Shadow x={124} w={34} />
+      <rect className="sc-wall" x="110" y="38" width="28" height="6" rx="2" strokeWidth="1" />
+      <path className="sc-win2" d="M108 46 h32 v34 a4 4 0 0 1 -4 4 h-24 a4 4 0 0 1 -4 -4 z" />
+      {[0, 1, 2, 3].map((i) => <ellipse key={i} className="sc-amber" cx={116 + (i % 2) * 8} cy={79 - i * 3.4} rx="5.5" ry="2.2" style={{ stroke: "var(--sc-trunk)", strokeWidth: 0.5 }} />)}
+      <Heart x={124} y={52} s={1.1} />
+      {/* verified path to the hospital */}
+      <path d="M144 56 C170 40 196 40 222 52" style={S("acc")} strokeWidth="1.4" strokeDasharray="3 4" strokeLinecap="round" fill="none" />
+      <Badge x={184} y={43} r={6} />
+      <Bush x={168} s={0.9} />
+      <Building x={232} w={62} h={46} cols={3} rows={1} sign={<SignBox x={263} y={30}><Plus x={263} y={30} s={0.9} /></SignBox>} />
+      {/* family walking in */}
+      <Person x={208} s={1.05} lungi="blue" shirt="amber" hair="white" arm="hold" flip />
+      <Person x={222} s={0.66} shirt="acc" arm="up" />
+      <Tree x={310} v={1} />
+      <Tree x={334} v={3} s={0.85} />
+      <Bush x={350} s={0.8} />
+    </>
+  );
+}
+
 const MAP: Record<Kind, () => React.ReactNode> = {
   home: Home, hospital: Hospital, services: Services, mother: Mother, period: Period, radar: Radar, burn: Burn,
   doctors: Doctors, nosmart: NoSmart, ambulance: AmbulanceScene, pharmacy: Pharmacy, blood: Blood, clinic: ClinicScene,
   vaccine: Vaccine, mental: Mental, alarms: Alarms, nurse: Nurse, lab: Lab, insurance: Insurance, probashi: Probashi,
-  firstaid: FirstAid, ncd: Ncd,
+  firstaid: FirstAid, ncd: Ncd, fund: FundScene,
 };
 
 export function Scene({ kind, className = "" }: { kind: Kind; className?: string }) {

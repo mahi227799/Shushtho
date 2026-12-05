@@ -29,6 +29,7 @@ export const SCREENS = [
   { href: "/probashi/", bn: "প্রবাসী কেয়ার", en: "Probashi care", icon: "plane" },
   { href: "/cost/", bn: "খরচ তুলনা", en: "Compare costs", icon: "scale" },
   { href: "/insurance/", bn: "ইন্স্যুরেন্স হাব", en: "Insurance Hub", icon: "shieldok" },
+  { href: "/fund/", bn: "দান ও আর্থিক সহায়তা", en: "Donation & Financial Support", icon: "handcoins" },
   { href: "/first-aid/", bn: "প্রাথমিক চিকিৎসা", en: "First aid", icon: "firstaid" },
   { href: "/radar/", bn: "রোগ রাডার", en: "Rog Radar", icon: "radar" },
   { href: "/no-smartphone/", bn: "স্মার্টফোন ছাড়াই সেবা", en: "No smartphone? No problem", icon: "smartphone" },
