@@ -1030,3 +1030,7 @@ html:not([data-theme="light"]) .cat-chip.on[class*="tone-"] { outline: 2px solid
 .guide-arrow { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--t); background: var(--s2); border: 1px solid var(--line); }
 .guide-arrow:active { transform: scale(.94); }
 html:not([data-theme="light"]) .sec-row .guide-arrow { background: #eef7ee; color: #02323a; border-color: #eef7ee; }
+
+/* ---------- Notifications (bell on Home) ---------- */
+.notif-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--g); flex: none; }
+.notif-dot.bell { position: absolute; top: 7px; right: 8px; background: #ff4d61; box-shadow: 0 0 0 2px var(--bg); }

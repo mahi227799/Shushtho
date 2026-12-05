@@ -45,6 +45,7 @@ This is the Round 1 frontend prototype for the Aethermind 2026 National Innovati
 | 10 | `/login/` | Sign in / create account | Phone number with a one-time code (demo code shown on screen, no SMS) or email and password (checks, strength meter). The account is kept only in the browser, no password is stored |
 | 11 | `/settings/` | Settings | Profile (name, phone, email, gender, birth date, blood group, district, emergency contact), language, theme (dark or light green), notifications, privacy toggles, download or delete my data, short privacy policy, helplines and FAQ, report a bug, report an issue, my reports, about and sign out |
 | 12 | `/profile/` | Profile (bottom bar) | Account card with edit, or sign in / create account; Dark / Light theme switch (light mode is light green, dark is the default, the choice stays on the phone); links to settings, privacy, help and helplines, report a bug, report an issue; sign out |
+| 13 | `/notifications/` | Notifications (bell on Home) | Only the list of notifications, grouped Today, Yesterday and Earlier (medicine time, serial confirmed, Rog Radar, report ready, vaccine due, blood request, insurance claim; demo data). Tap one to open its screen; unread ones are bold with a dot, and the bell shows a red dot while any are unread |
 
 The first time the app opens, a **welcome screen** asks for the language, who the app is for (myself, mother, father, child) and offers to turn on alarm notifications. It shows once; "Replay welcome screen" in the laptop side panel shows it again.
 
@@ -90,6 +91,7 @@ app/
   login/page.tsx      10. Sign in / create account
   settings/page.tsx   11. Settings
   profile/page.tsx    12. Profile
+  notifications/page.tsx  13. Notifications
 components/
   Phone.tsx           Phone frame, bottom nav, screen list, language switch, toast, alarm overlay
   Fx.tsx              3D tilt card, 3D orb, 3D capsule
@@ -131,6 +133,7 @@ lib/
   hospsearch.ts       Tests catalogue and places with hours and prices for the Thik Hospital search (all made up)
   store.ts            Small helpers to keep screen data in the browser and work with dates
   theme.ts            Dark or light green theme: saved choice, applied before the page paints
+  notifs.ts           Demo notifications for the bell and the Notifications screen
 ```
 
 ## Run locally

@@ -12,6 +12,8 @@ import { BurnLogo } from "@/components/BurnLogo";
 import { HomeSearch } from "@/components/HomeSearch";
 import { useAccount } from "@/lib/account";
 import { Scene } from "@/components/Scene";
+import { useStored } from "@/lib/store";
+import { NOTIFS, NOTIF_READ_KEY } from "@/lib/notifs";
 import { initials } from "@/components/Dir";
 import { DOCTORS, SPECS, SPEC_TONE, type Spec } from "@/lib/demo";
 
@@ -33,6 +35,8 @@ export default function Home() {
 function HomeBody() {
   const toast = useToast();
   const { t, n, lang, money } = useLang();
+  const [notifRead] = useStored<string[]>(NOTIF_READ_KEY, []);
+  const unreadN = NOTIFS.filter((x) => !notifRead.includes(x.id)).length;
   const { meds, taken, toggleTaken } = useAlarms();
   const fmt = useFmtTime();
   const [who, setWho] = useState(FAMILY[0]);
@@ -63,7 +67,7 @@ function HomeBody() {
           </div>
         </button>
         <div className="row" style={{ gap: 8 }}>
-          <Link href="/reminders/" className="round-btn" aria-label={t("রিমাইন্ডার", "Reminders")}><I n="bell" size={19} /></Link>
+          <Link href="/notifications/" className="round-btn" style={{ position: "relative" }} aria-label={unreadN ? t(`নোটিফিকেশন, ${n(unreadN)}টি নতুন`, `Notifications, ${unreadN} new`) : t("নোটিফিকেশন", "Notifications")}><I n="bell" size={19} />{unreadN > 0 && <span className="notif-dot bell" aria-hidden />}</Link>
           {/* Sustho logo mark; the small AI badge labels it as AI-generated (Rulebook 7.2) */}
           <span className="top-logo" title={t("সুস্থ লোগো · লোগোটি AI দিয়ে তৈরি", "Sustho logo · made with an AI image tool")}>
             <span className="logo"><img src="/logo-mark.png" alt={t("সুস্থ লোগো, AI দিয়ে তৈরি", "Sustho logo, AI-generated")} /></span>

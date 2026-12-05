@@ -37,6 +37,7 @@ export const SCREENS = [
   { href: "/profile/", bn: "প্রোফাইল", en: "Profile", icon: "user" },
   { href: "/login/", bn: "সাইন ইন", en: "Sign in", icon: "login" },
   { href: "/settings/", bn: "সেটিংস", en: "Settings", icon: "settings" },
+  { href: "/notifications/", bn: "নোটিফিকেশন", en: "Notifications", icon: "bell" },
 ];
 
 const ToastCtx = createContext<(msg: string) => void>(() => {});
