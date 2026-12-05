@@ -20,7 +20,7 @@ export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) 
   const tone = TONES[id] ?? "green";
   const urgent = !!g?.urgent || !hero;
   const key = "sustho-guide-" + id;
-  const [open, setOpen] = useState(!urgent);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const s = localStorage.getItem(key);
@@ -103,11 +103,13 @@ export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) 
       </section>
 
       <div className="sec-row">
-        <b>{t("কীভাবে ব্যবহার করবেন", "How to use it")}</b>
+        <span style={{ display: "grid", gap: 1 }}>
+          <b>{t("কীভাবে ব্যবহার করবেন", "How to use it")}</b>
+          {!open && <span className="muted small">{t("ধাপগুলো দেখতে তীর চিহ্নে চাপুন", "Tap the arrow to see the steps")}</span>}
+        </span>
         <div className="sp" />
-        <button className="sec-link" onClick={() => set(!open)} aria-expanded={open}>
-          {open ? t("লুকান", "Hide") : t("সব দেখুন", "See all")}
-          <I n="chevron" size={16} style={{ transform: open ? "rotate(-90deg)" : "rotate(90deg)" }} />
+        <button className="guide-arrow" onClick={() => set(!open)} aria-expanded={open} aria-label={open ? t("ধাপগুলো লুকান", "Hide the steps") : t("ধাপগুলো দেখুন", "Show the steps")}>
+          <I n="chevron" size={20} style={{ transform: open ? "rotate(-90deg)" : "rotate(90deg)" }} />
         </button>
       </div>
       {open && <div className="fade-in">{steps}</div>}
