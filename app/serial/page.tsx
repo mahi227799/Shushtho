@@ -6,9 +6,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
-import { DemoCall, DemoNote, Empty, KV, PAY_ALL, PayPicker, Pills, SearchBox, Sheet, Stars, WeekStrip, nextDays, todayIdx, useDayLabel, useT, type L, type Pay } from "@/components/Dir";
+import { DemoCall, DemoNote, initials, Empty, KV, PAY_ALL, PayPicker, Pills, SearchBox, Sheet, Stars, WeekStrip, nextDays, todayIdx, useDayLabel, useT, type L, type Pay } from "@/components/Dir";
 import { AREAS, DOCTORS, SPECS, SPEC_TONE, type Doctor, type Spec } from "@/lib/demo";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 type Mode = "video" | "audio" | "chamber";
@@ -60,9 +59,8 @@ function Body() {
   return (
     <>
       <TopBack title={t("ডাক্তার ও সিরিয়াল", "Doctors & serial")} back="/services/" />
+      <Guide id="serial" scene="doctors" />
       <SearchBox value={q} onChange={setQ} placeholder={t("নাম, রোগ বা হাসপাতাল খুঁজুন", "Search name, specialty or hospital")} />
-      <Scene kind="doctors" />
-      <Guide id="serial" />
       <DemoNote />
 
       <div style={{ padding: "0 18px 8px", fontWeight: 700 }}>{t("কীভাবে ডাক্তার দেখাতে চান?", "How do you want to see the doctor?")}</div>
@@ -85,33 +83,28 @@ function Body() {
         <button className={"pill" + (female ? " on" : "")} onClick={() => setFemale(!female)} aria-pressed={female}><I n="userround" size={14} /> {t("মহিলা", "Female")}</button>
       </div>
 
-      <div className="dir-list stagger" key={spec + area + String(today) + female + mode}>
+      <div className="doc-list stagger" key={spec + area + String(today) + female + mode}>
         {list.map((d) => {
           const sp = SPECS.find((s) => s.id === d.spec)!;
           const sitsToday = d.days.includes(tIdx);
           return (
-            <button key={d.id} className={"dept-row dir-row tone-" + SPEC_TONE[d.spec]} onClick={() => setOpen(d)}>
-              <span className="ic"><I n={sp.icon} size={22} /></span>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div className="row" style={{ gap: 6, alignItems: "flex-start" }}>
-                  <b style={{ flex: 1 }}>{tt(d.name)}</b>
-                  {d.online ? <span className="chip" style={{ fontSize: 10.5 }}>● {t("অনলাইন", "Online")}</span> : sitsToday ? <span className="chip a" style={{ fontSize: 10.5 }}>{t("আজ বসেন", "Today")}</span> : null}
-                </div>
-                <div className="small muted">{d.deg}</div>
-                <div className="small" style={{ color: "var(--tc)" }}>{tt(sp.l)} · {tt(d.hosp)}, {tt(AREAS[d.area])}</div>
-                <div className="dir-meta">
-                  <Stars v={d.rating} />
-                  <span>{t(`${n(d.exp)} বছর`, `${d.exp} yrs`)}</span>
-                  <span><I n="calendar" size={13} /> {days(d.days)}</span>
-                  <span><I n="clock" size={13} /> {tt(d.time)}</span>
-                </div>
-                <div className="dir-meta">
-                  {MODES.map((m) => fee(d, m.id) !== undefined && (
-                    <span key={m.id} className="row" style={{ gap: 3, color: mode === m.id ? "var(--t)" : undefined }}><I n={m.icon} size={13} />{money(fee(d, m.id)!)}</span>
-                  ))}
-                  <span>{t("ফলো-আপ", "Follow-up")} {money(d.follow)}</span>
-                </div>
-              </div>
+            <button key={d.id} className="doc-card" onClick={() => setOpen(d)}>
+              <span className={"doc-av tone-" + SPEC_TONE[d.spec]}>
+                {initials(tt(d.name))}
+                {d.online && <span className="doc-on" aria-label={t("অনলাইন", "Online")} />}
+              </span>
+              <span className="doc-mid">
+                <b>{tt(d.name)}</b>
+                <span className="doc-spec">{tt(sp.l)} · {d.deg.split(", ").slice(1).join(", ") || d.deg}</span>
+                <span className="doc-rate"><I n="star" size={15} className="doc-star" /> {n(d.rating.toFixed(1))} <span className="muted">· {t(`${n(d.exp)} বছর`, `${d.exp} yrs`)}</span></span>
+                <span className="doc-where"><I n="pin" size={12} /> {tt(d.hosp)}, {tt(AREAS[d.area])}</span>
+                <span className="doc-where"><I n="calendar" size={12} /> {days(d.days)} · {tt(d.time)}</span>
+              </span>
+              <span className="doc-right">
+                <span className="doc-fee"><span className="muted">{t("ফি", "Fees")}</span> <b>{money(fee(d, mode ?? "chamber") ?? d.chamber)}</b></span>
+                {d.online ? <span className="chip" style={{ fontSize: 10.5 }}>● {t("অনলাইন", "Online")}</span> : sitsToday ? <span className="chip a" style={{ fontSize: 10.5 }}>{t("আজ বসেন", "Today")}</span> : null}
+                <span className="doc-book">{t("বুক করুন", "Book Now")}</span>
+              </span>
             </button>
           );
         })}

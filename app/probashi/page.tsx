@@ -12,7 +12,6 @@ import { DemoCall, DemoNote, Section, Sheet, Tabs, useFmtDate, useT, type L } fr
 import { FAMILY_DEMO, PERMS, RELS, type FamilyProfile, type Perm, type Rel } from "@/lib/demo2";
 import { isoDay, useStored } from "@/lib/store";
 import { readAccount } from "@/lib/account";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 type Dir = "see" | "share";
@@ -85,8 +84,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("প্রবাসী কেয়ার", "Probashi care")} back="/services/" />
-      <Scene kind="probashi" />
-      <Guide id="probashi" />
+      <Guide id="probashi" scene="probashi" />
       <DemoNote what={["ডেমো: পরিবারের তথ্য বানানো। আসল অ্যাপে দুই পক্ষ রাজি হলে তবেই তথ্য দেখা যাবে।", "Demo: the family details are made up. In the real app details show only after both sides agree."]} />
 
       <div className="card" style={{ marginTop: 0, background: "linear-gradient(135deg, rgba(107,165,255,.16), rgba(var(--fade-rgb),.92))", borderColor: "rgba(107,165,255,.4)" }}>

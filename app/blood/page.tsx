@@ -12,7 +12,6 @@ import { AREAS } from "@/lib/demo";
 import { BLOOD_BANKS, CAN_GET, COMP_L, DONORS, DONOR_GAP, GROUPS, ORGANS, ORGAN_HOSPS, type BloodBank, type Donor, type Group, type Organ, type OrganHosp } from "@/lib/demo2";
 import { daysSince, isoDay, useStored } from "@/lib/store";
 import { readAccount, validBdPhone } from "@/lib/account";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 type MyDonor = { id: string; name: string; phone: string; group: Group; area: number; lastIso: string | null; show: boolean; since: string };
@@ -31,8 +30,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("রক্ত ও অঙ্গদাতা", "Blood & organ donors")} back="/services/" />
-      <Scene kind="blood" />
-      <Guide id="blood" />
+      <Guide id="blood" scene="blood" />
       <DemoNote />
       <Tabs items={[{ id: "blood", l: ["রক্ত", "Blood"], icon: "droplet" }, { id: "organ", l: ["অঙ্গ", "Organs"], icon: "bean" }]} value={tab} onChange={setTab} />
       {tab === "blood" ? <BloodTab /> : <OrganTab />}

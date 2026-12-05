@@ -7,7 +7,6 @@ import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoNote, Empty, PayPicker, Pills, SearchBox, Sheet, useT, type Pay } from "@/components/Dir";
 import { AREAS, MEDS, MED_CATS, PHARMACIES, type Med, type MedCat } from "@/lib/demo";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 type Item = { med: string; ph: string; qty: number };
@@ -49,8 +48,7 @@ function Body() {
     <>
       <TopBack title={t("ওষুধ বাসায়", "Medicine delivery")} back="/services/" />
       <SearchBox value={q} onChange={setQ} placeholder={t("ওষুধের নাম বা রোগ লিখুন", "Search medicine or condition")} />
-      <Scene kind="pharmacy" />
-      <Guide id="pharmacy" />
+      <Guide id="pharmacy" scene="pharmacy" />
       <DemoNote />
       <Pills items={MED_CATS} value={cat} onChange={setCat} label={t("ধরন", "Category")} />
       <div className="small muted" style={{ padding: "0 18px 10px" }}>{t(`${n(list.length)}টি ওষুধ · ${n(PHARMACIES.length)}টি ফার্মেসি থেকে`, `${list.length} medicines · from ${PHARMACIES.length} pharmacies`)}</div>

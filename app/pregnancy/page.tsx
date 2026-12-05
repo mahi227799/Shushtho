@@ -12,7 +12,6 @@ import { I } from "@/components/Icon";
 import { Pills, SearchBox, Section, useT, type L } from "@/components/Dir";
 import { ProblemList, ProblemResults, SpecialChild } from "@/components/MchFinder";
 import { Anchor, ChildTools, JumpChips, MotherTools } from "@/components/MchTools";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 
 type Stage = "newborn" | "m6" | "m12" | "y2" | "y5";
@@ -105,8 +104,7 @@ function Body() {
     <>
       <TopBack title={t("মা ও শিশুর যত্ন", "Mother & child care")} back="/services/" />
       <SearchBox value={q} onChange={setQ} placeholder={t("সমস্যা খুঁজুন: জ্বর, বমি, কথা দেরি…", "Search a problem: fever, vomiting, late talking…")} />
-      <Scene kind="mother" />
-      <Guide id="mother" />
+      <Guide id="mother" scene="mother" />
       {q.trim() ? <ProblemResults q={q} /> : (<>
       <div className="row" style={{ padding: "0 14px 12px", gap: 8 }}>
         <button className={"btn sm " + (tab === "mother" ? "g" : "o")} style={{ flex: 1 }} onClick={() => setTab("mother")} aria-pressed={tab === "mother"}><I n="heart" size={16} /> {t("মা", "Mother")}</button>

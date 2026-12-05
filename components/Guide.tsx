@@ -1,19 +1,25 @@
 "use client";
 
-/* "Easy guide" card at the top of every feature screen:
-   What is it? · Why it helps · How to use (numbered steps with icons).
-   It can be folded; the choice is remembered per screen on this phone. */
+/* Top of every feature screen, laid out like a clean booking app:
+   1. A green banner: a short question, what the feature is, one button that jumps to it, and the scene art.
+   2. "How to use it": numbered steps as round pastel icon tiles.
+   3. "Why it helps" as two short lines.
+   Emergency screens skip the banner and keep a one-tap bar, so the main button stays on top.
+   The steps can be hidden; the choice is remembered per screen on this phone. */
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
-import { GUIDES } from "@/lib/guides";
+import { GUIDES, HEROES } from "@/lib/guides";
 import { I } from "@/components/Icon";
+import { Scene, type Kind } from "@/components/Scene";
 
-export function Guide({ id }: { id: keyof typeof GUIDES }) {
+export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) {
   const { t, n } = useLang();
   const g = GUIDES[id];
+  const hero = HEROES[id];
+  const urgent = !!g?.urgent || !hero;
   const key = "sustho-guide-" + id;
-  const [open, setOpen] = useState(!g?.urgent);
+  const [open, setOpen] = useState(!urgent);
 
   useEffect(() => {
     const s = localStorage.getItem(key);
@@ -26,63 +32,83 @@ export function Guide({ id }: { id: keyof typeof GUIDES }) {
     setOpen(v);
     localStorage.setItem(key, v ? "open" : "closed");
   };
+  const jump = () => document.getElementById("feature-start")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  if (!open) {
+  const steps = (
+    <>
+      <ol className="steps2">
+        {g.how.map((s, i) => (
+          <li key={i}>
+            <span className={"step-circle tone-" + ["green", "blue", "amber", "pink"][i % 4]}>
+              <I n={s.icon} size={26} />
+              <span className="step-no">{n(i + 1)}</span>
+            </span>
+            <span className="step-t">{t(...s.l)}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="why2">
+        <div className="why2-h"><I n="heart" size={15} /> {t("কেন দরকার?", "Why it helps")}</div>
+        {g.why.map((w, i) => (
+          <div key={i} className="why2-i"><I n="check" size={15} /> <span>{t(...w)}</span></div>
+        ))}
+      </div>
+    </>
+  );
+
+  if (urgent) {
     return (
-      <button className="guide-bar" onClick={() => set(true)} aria-expanded={false}>
-        <span className="guide-ic tone-green"><I n="help" size={18} /></span>
-        <span className="guide-bar-t">
-          <b>{t("এটা কী, কীভাবে ব্যবহার করবেন?", "What is this, and how do I use it?")}</b>
-          <span className="muted small">{t("সহজ গাইড দেখতে চাপুন", "Tap to see the easy guide")}</span>
-        </span>
-        <I n="chevron" size={18} style={{ transform: "rotate(90deg)", color: "var(--m)" }} />
-      </button>
+      <>
+        {!open ? (
+          <button className="guide-bar" onClick={() => set(true)} aria-expanded={false}>
+            <span className="guide-ic tone-green"><I n="help" size={18} /></span>
+            <span className="guide-bar-t">
+              <b>{t("এটা কী, কীভাবে ব্যবহার করবেন?", "What is this, and how do I use it?")}</b>
+              <span className="muted small">{t("সহজ গাইড দেখতে চাপুন", "Tap to see the easy guide")}</span>
+            </span>
+            <I n="chevron" size={18} style={{ transform: "rotate(90deg)", color: "var(--m)" }} />
+          </button>
+        ) : (
+          <section className="guide fade-in" aria-label={t("সহজ গাইড", "Easy guide")}>
+            <div className="guide-head">
+              <span className="guide-ic tone-green"><I n={g.icon} size={18} /></span>
+              <b style={{ flex: 1, fontSize: 15, lineHeight: 1.35 }}>{t(...g.what)}</b>
+              <button className="guide-x" onClick={() => set(false)} aria-expanded={true}>
+                {t("লুকান", "Hide")} <I n="chevron" size={15} style={{ transform: "rotate(-90deg)" }} />
+              </button>
+            </div>
+            {steps}
+          </section>
+        )}
+        <div id="feature-start" />
+      </>
     );
   }
 
   return (
-    <section className="guide fade-in" aria-label={t("সহজ গাইড", "Easy guide")}>
-      <div className="guide-head">
-        <span className="guide-badge"><I n="sparkles" size={14} /> {t("সহজ গাইড", "Easy guide")}</span>
+    <>
+      <section className="fhero" aria-label={t(...hero.q)}>
+        <div className="fhero-top">
+          <div className="fhero-txt">
+            <h2>{t(...hero.q)}</h2>
+            <p>{t(...g.what)}</p>
+            <button className="fhero-cta" onClick={jump}>{t(...hero.cta)} <I n="arrow" size={16} /></button>
+          </div>
+          <span className="fhero-art" aria-hidden><I n={g.icon} size={40} stroke={1.7} /></span>
+        </div>
+        {scene && <div className="fhero-scene"><Scene kind={scene} /></div>}
+      </section>
+
+      <div className="sec-row">
+        <b>{t("কীভাবে ব্যবহার করবেন", "How to use it")}</b>
         <div className="sp" />
-        <button className="guide-x" onClick={() => set(false)} aria-expanded={true}>
-          {t("লুকান", "Hide")} <I n="chevron" size={15} style={{ transform: "rotate(-90deg)" }} />
+        <button className="sec-link" onClick={() => set(!open)} aria-expanded={open}>
+          {open ? t("লুকান", "Hide") : t("সব দেখুন", "See all")}
+          <I n="chevron" size={16} style={{ transform: open ? "rotate(-90deg)" : "rotate(90deg)" }} />
         </button>
       </div>
-
-      <div className="guide-what">
-        <span className="guide-ic big tone-green"><I n={g.icon} size={24} /></span>
-        <div>
-          <div className="guide-lbl">{t("এটা কী?", "What is it?")}</div>
-          <div className="guide-what-t">{t(...g.what)}</div>
-        </div>
-      </div>
-
-      <div className="guide-why">
-        <div className="guide-lbl"><I n="heart" size={15} /> {t("কেন দরকার?", "Why it helps")}</div>
-        <ul>
-          {g.why.map((w, i) => (
-            <li key={i}><I n="check" size={15} /> <span>{t(...w)}</span></li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="guide-how">
-        <div className="guide-lbl"><I n="hand" size={15} /> {t("কীভাবে ব্যবহার করবেন", "How to use it")}</div>
-        <ol>
-          {g.how.map((s, i) => (
-            <li key={i}>
-              <span className="guide-num">{n(i + 1)}</span>
-              <span className="guide-step">{t(...s.l)}</span>
-              <span className="guide-ic tone-blue"><I n={s.icon} size={18} /></span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <button className="btn g sm guide-ok" onClick={() => set(false)}>
-        <I n="check" size={17} /> {t("বুঝেছি, শুরু করি", "Got it, let's start")}
-      </button>
-    </section>
+      {open && <div className="fade-in">{steps}</div>}
+      <div id="feature-start" style={{ scrollMarginTop: 12 }} />
+    </>
   );
 }

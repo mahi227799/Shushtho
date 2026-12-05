@@ -10,7 +10,6 @@ import { useEffect, useState } from "react";
 import { Disclaimer, Phone, TopBack } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { DemoNote, KV, PayPicker, Section, Sheet, Tabs, useFmtDate, useT, type L, type Pay } from "@/components/Dir";
-import { Scene } from "@/components/Scene";
 import { Guide } from "@/components/Guide";
 import { daysSince, isoDay, useStored } from "@/lib/store";
 import { readAccount } from "@/lib/account";
@@ -54,8 +53,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("দান ও আর্থিক সহায়তা", "Donation & Financial Support")} back="/services/" />
-      <Scene kind="fund" />
-      <Guide id="fund" />
+      <Guide id="fund" scene="fund" />
       <DemoNote what={["ডেমো: কোনো টাকা কাটা বা পাঠানো হবে না। সংখ্যা, নাম ও পার্টনার বানানো।", "Demo: no money is taken or sent. Numbers, names and partners are made up."]} />
       <Tabs items={[{ id: "give", l: ["দান করুন", "Donate"], icon: "gift" }, { id: "help", l: ["সহায়তা নিন", "Get help"], icon: "handcoins" }, { id: "open", l: ["হিসাব", "Open books"], icon: "receipt" }]} value={tab} onChange={setTab} />
       {tab === "give" && <GiveTab />}

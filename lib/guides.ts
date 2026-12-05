@@ -310,3 +310,30 @@ export const GUIDES: Record<string, Guide> = {
     ],
   },
 };
+
+/** Green banner at the top of each feature screen, in the style of the example layout:
+    a short question and one button that jumps to the feature. [Bangla, English] */
+export const HEROES: Record<string, { q: L2; cta: L2 }> = {
+  prescription: { q: ["প্রেসক্রিপশন পড়তে পারছেন না?", "Can't read your prescription?"], cta: ["ছবি তুলুন", "Take a photo"] },
+  scan: { q: ["এই ওষুধটা কী?", "What is this medicine?"], cta: ["স্ক্যান করুন", "Scan it"] },
+  reminders: { q: ["ওষুধ খেতে ভুলে যান?", "Do you forget your medicine?"], cta: ["অ্যালার্ম দিন", "Set an alarm"] },
+  serial: { q: ["কোন ডাক্তার দেখাবেন?", "Looking for the right doctor?"], cta: ["ডাক্তার খুঁজুন", "Find a doctor"] },
+  blood: { q: ["জরুরি রক্ত দরকার?", "Need blood urgently?"], cta: ["রক্তদাতা খুঁজুন", "Find donors"] },
+  vaccine: { q: ["টিকার তারিখ মনে থাকে না?", "Can't remember vaccine dates?"], cta: ["সময়সূচি দেখুন", "See schedule"] },
+  ncd: { q: ["সুগার আর প্রেশার ঠিক আছে তো?", "Are your sugar and BP okay?"], cta: ["মাপ লিখুন", "Add a reading"] },
+  period: { q: ["পরের মাসিক কবে?", "When is your next period?"], cta: ["ট্র্যাক করুন", "Track it"] },
+  nurse: { q: ["বাসায় নার্স দরকার?", "Need a nurse at home?"], cta: ["নার্স খুঁজুন", "Find a nurse"] },
+  probashi: { q: ["বিদেশ থেকে পরিবারের খোঁজ নিতে চান?", "Caring for family from abroad?"], cta: ["যুক্ত হোন", "Connect"] },
+  cost: { q: ["কোথায় খরচ কম?", "Where does it cost less?"], cta: ["দাম মিলান", "Compare prices"] },
+  insurance: { q: ["বড় হাসপাতাল বিলের ভয়?", "Worried about big hospital bills?"], cta: ["প্ল্যান দেখুন", "See plans"] },
+  fund: { q: ["কারও চিকিৎসায় সাহায্য করবেন?", "Want to help someone get care?"], cta: ["দান করুন", "Donate"] },
+  radar: { q: ["এখন কোন রোগ ছড়াচ্ছে?", "What is spreading right now?"], cta: ["রাডার দেখুন", "See the radar"] },
+  nosmart: { q: ["স্মার্টফোন নেই?", "No smartphone?"], cta: ["কীভাবে দেখুন", "See how"] },
+  partner: { q: ["কোন রোগী আসছে?", "Which patients are coming?"], cta: ["তালিকা দেখুন", "See the list"] },
+  clinics: { q: ["ফ্রি চিকিৎসা খুঁজছেন?", "Looking for free care nearby?"], cta: ["ক্লিনিক খুঁজুন", "Find a clinic"] },
+  lab: { q: ["বাসায় বসে টেস্ট করাবেন?", "Want a test from home?"], cta: ["টেস্ট বেছে নিন", "Pick a test"] },
+  mental: { q: ["মন ভালো নেই?", "Not feeling okay?"], cta: ["কথা বলুন", "Talk to someone"] },
+  pharmacy: { q: ["ওষুধ বাসায় চান?", "Need medicine at home?"], cta: ["ওষুধ খুঁজুন", "Find medicine"] },
+  mother: { q: ["মা ও শিশুর যত্ন নিয়ে প্রশ্ন?", "Questions about mother or baby care?"], cta: ["গাইড দেখুন", "Open the guide"] },
+  vault: { q: ["রিপোর্ট হারিয়ে যায়?", "Do your reports get lost?"], cta: ["রিপোর্ট রাখুন", "Save a report"] },
+};
