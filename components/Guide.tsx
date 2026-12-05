@@ -61,14 +61,16 @@ export function Guide({ id, scene }: { id: keyof typeof GUIDES; scene?: Kind }) 
     return (
       <>
         {!open ? (
-          <button className="guide-bar" onClick={() => set(true)} aria-expanded={false}>
+          <div className="guide-bar">
             <span className="guide-ic tone-green"><I n="help" size={18} /></span>
             <span className="guide-bar-t">
               <b>{t("এটা কী, কীভাবে ব্যবহার করবেন?", "What is this, and how do I use it?")}</b>
-              <span className="muted small">{t("সহজ গাইড দেখতে চাপুন", "Tap to see the easy guide")}</span>
+              <span className="muted small">{t("সহজ গাইড দেখতে তীর চিহ্নে চাপুন", "Tap the arrow to see the easy guide")}</span>
             </span>
-            <I n="chevron" size={18} style={{ transform: "rotate(90deg)", color: "var(--m)" }} />
-          </button>
+            <button className="guide-arrow" onClick={() => set(true)} aria-expanded={false} aria-label={t("সহজ গাইড খুলুন", "Open the easy guide")}>
+              <I n="chevron" size={20} style={{ transform: "rotate(90deg)" }} />
+            </button>
+          </div>
         ) : (
           <section className="guide fade-in" aria-label={t("সহজ গাইড", "Easy guide")}>
             <div className="guide-head">
