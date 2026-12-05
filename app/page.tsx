@@ -106,7 +106,7 @@ function HomeBody() {
               <div className="hx-title">{t("কি হয়েছে বলুন", "Tell us what happened")}</div>
               <div className="hx-sub">{t("আমরা সঠিক হাসপাতাল খুঁজে দেব!", "We find the right hospital!")}</div>
             </div>
-            <span className="hx-mic" aria-hidden><MicIcon color="#D61F3A" size={32} /></span>
+            <span className="hx-mic" aria-hidden><MicIcon color="#D61F3A" size={24} /></span>
           </div>
         </Tilt>
       </Link>
@@ -114,7 +114,7 @@ function HomeBody() {
       <div className="hx-pair">
         <Link href="/burn/" className="hx-card hx-burn">
           <div className="row" style={{ alignItems: "flex-start" }}>
-            <BurnLogo size={44} tone="green" />
+            <BurnLogo size={34} />
             <div className="sp" />
             <I n="chevron" size={18} className="hx-chev" />
           </div>
@@ -125,7 +125,7 @@ function HomeBody() {
         <Link href="/radar/" className="hx-card hx-radar">
           <div className="row" style={{ alignItems: "flex-start" }}>
             <span className="hx-virus" aria-hidden>
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
                 <circle cx="12" cy="12" r="5" />
                 <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8" />
                 <circle cx="10.5" cy="11" r=".9" fill="currentColor" stroke="none" /><circle cx="13.6" cy="13.2" r=".9" fill="currentColor" stroke="none" />

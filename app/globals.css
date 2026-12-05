@@ -766,3 +766,29 @@ html[data-theme="light"] .doc-book { background: #2c7f6b; }
 .round-tile:active .round-ic { transform: scale(.94); }
 .round-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; border: 1px solid var(--line); background: var(--s1); color: var(--t); }
 a.doc-card { color: inherit; }
+
+/* Home: smaller red emergency card, smaller burn (orange) and Rog Radar (amber) cards */
+.hx-hero-link { margin: 4px 14px 10px; }
+.hx-hero { padding: 12px 14px; border-radius: 20px; background: radial-gradient(120% 160% at 90% 10%, #ff6b7d 0%, #d7263d 50%, #8e1024 100%); box-shadow: 0 10px 24px rgba(215,38,61,.3); }
+.hx-tag { font-size: 11px; padding: 2px 9px; background: rgba(60,0,10,.3); }
+.hx-title { font-size: 20px; margin-top: 4px; }
+.hx-sub { font-size: 12.5px; margin-top: 2px; }
+.hx-ecg { height: 44px; }
+.hx-mic { width: 58px; height: 58px; box-shadow: 0 0 0 6px rgba(255,255,255,.16), 0 0 0 13px rgba(255,255,255,.07), 0 8px 18px rgba(80,0,15,.35); animation: micRingSm 2.4s ease-in-out infinite; }
+@keyframes micRingSm { 50% { box-shadow: 0 0 0 8px rgba(255,255,255,.2), 0 0 0 16px rgba(255,255,255,.05), 0 8px 18px rgba(80,0,15,.35); } }
+html[data-theme="light"] .hx-hero { background: radial-gradient(120% 160% at 90% 10%, #ff7a8a 0%, #e0263d 50%, #a8142b 100%); box-shadow: 0 10px 22px rgba(208,35,58,.25); }
+
+.hx-pair .hx-card { padding: 10px 11px; border-radius: 18px; gap: 2px; }
+.hx-pair .hx-label { font-size: 11px; margin-top: 6px; }
+.hx-pair .hx-name { font-size: 13.5px; }
+.hx-pair .hx-desc { font-size: 11px; }
+.hx-pair .hx-virus { width: 34px; height: 34px; }
+.hx-burn { background: linear-gradient(140deg, #3d1d0c 0%, #1f120b 100%); border-color: rgba(255,138,61,.5); box-shadow: 0 6px 18px rgba(255,120,40,.1); }
+.hx-burn .hx-label, .hx-burn .hx-chev { color: #ff9a52; }
+.hx-radar { background: linear-gradient(140deg, #3a2c0c 0%, #1d170b 100%); border-color: rgba(255,190,70,.5); box-shadow: 0 6px 18px rgba(255,181,71,.1); }
+.hx-radar .hx-label, .hx-radar .hx-chev { color: #ffc35c; }
+.hx-radar .hx-virus { background: radial-gradient(circle at 35% 30%, #ffe08a, #e89a12); color: #3a2400; box-shadow: 0 5px 12px rgba(232,154,18,.35); }
+html[data-theme="light"] .hx-burn { background: linear-gradient(140deg, #ffe6d4 0%, #fff6ef 100%); border-color: #f5b98c; box-shadow: 0 6px 14px rgba(220,100,30,.12); }
+html[data-theme="light"] .hx-burn .hx-label, html[data-theme="light"] .hx-burn .hx-chev { color: #c2520f; }
+html[data-theme="light"] .hx-radar { background: linear-gradient(140deg, #fff0cc 0%, #fffaee 100%); border-color: #ecc77f; box-shadow: 0 6px 14px rgba(200,140,20,.12); }
+html[data-theme="light"] .hx-radar .hx-label, html[data-theme="light"] .hx-radar .hx-chev { color: #9c5d00; }

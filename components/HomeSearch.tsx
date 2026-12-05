@@ -104,24 +104,11 @@ export function HomeSearch() {
               <I n="chevron" size={16} style={{ color: "var(--m)" }} />
             </Link>
           ))}
-          {nothing && <div className="small muted" style={{ padding: "10px 12px" }}>{t("মেলেনি। নিচের বিভাগ থেকে বেছে নিন, বা জরুরি হলে এখনই হাসপাতালে যান।", "No match. Pick a category below, or go to hospital now in an emergency.")}</div>}
+          {nothing && <div className="small muted" style={{ padding: "10px 12px" }}>{t("মেলেনি। অন্যভাবে লিখে দেখুন, বা জরুরি হলে এখনই হাসপাতালে যান।", "No match. Try other words, or go to hospital now in an emergency.")}</div>}
           <div className="small muted" style={{ padding: "6px 12px 8px" }}>{t("এটি রোগ নির্ণয় নয়, শুধু কোথায় দেখবেন তা দেখায়।", "This is not a diagnosis, it only shows where to look.")}</div>
         </div>
       )}
 
-      <div className="row" style={{ padding: "10px 4px 6px" }}>
-        <b style={{ fontSize: 13.5 }}>{t("কোন ধরনের সমস্যা?", "What kind of problem?")}</b>
-        <div className="sp" />
-        <span className="small muted">{t(`${n(CATEGORIES.length)}টি বিভাগ`, `${CATEGORIES.length} categories`)}</span>
-      </div>
-      <div className="cat-row">
-        {CATEGORIES.map((c) => (
-          <Link key={c.id} href={`/care/?c=${c.id}`} className={"cat-chip tone-" + c.tone}>
-            <span className="ic"><I n={c.icon} size={20} /></span>
-            <span>{tt(c.l).split(" (")[0]}</span>
-          </Link>
-        ))}
-      </div>
     </div>
   );
 }
