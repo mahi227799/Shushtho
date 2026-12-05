@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { LangSwitch } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
 import { AiTag } from "@/components/AiTag";
+import { Guide } from "@/components/Guide";
 
 type T2 = [string, string];
 type Alert = { id: number; tone: "r" | "a"; tag: T2; who: T2; detail: T2; secs: number; status: "new" | "accepted" | "redirected" };
@@ -75,6 +76,7 @@ export default function Partner() {
           <span className="demo">{t("ডেমো ডেটা · স্ট্যাটিক প্রোটোটাইপ", "Demo data · Static prototype")}</span>
           <LangSwitch compact />
         </div>
+        <div className="guide-wide"><Guide id="partner" /></div>
 
         <div className="kpis">
           {[

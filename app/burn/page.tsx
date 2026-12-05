@@ -14,6 +14,7 @@ import { BURN_DOCS, BURN_UNITS, type BurnDoc, type BurnUnit } from "@/lib/demo";
 import { LocationChip } from "@/components/LocationPicker";
 import { locLabels, roadKm, useLocation } from "@/lib/location";
 import { Scene } from "@/components/Scene";
+import { Guide } from "@/components/Guide";
 
 const STEPS: { icon: string; l: L }[] = [
   { icon: "flame", l: ["আগুন বা গরম জিনিস থেকে সরান। কাপড়ে আগুন লাগলে থামুন, শুয়ে পড়ুন, গড়াগড়ি দিন।", "Move away from the heat. Clothes on fire: stop, drop and roll."] },
@@ -121,6 +122,7 @@ function Body() {
       {bar && <FirstAidBar onClose={() => setBar(false)} />}
       <TopBack title={t("জরুরি বার্ন ইউনিট", "Emergency burn unit")} right={!bar ? <button className="btn r sm" style={{ width: "auto", paddingInline: 12 }} onClick={() => setBar(true)}><I n="firstaid" size={16} /> {t("প্রাথমিক চিকিৎসা", "First aid")}</button> : undefined} />
       <Scene kind="burn" />
+      <Guide id="burn" />
 
       <div className="card burn-hero">
         <div className="row">

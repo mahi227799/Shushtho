@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
 import { useLang } from "@/lib/i18n";
+import { Guide } from "@/components/Guide";
 import { useAlarms } from "@/lib/alarms";
 import { RxScanner, type Level, type RxMed } from "@/components/RxScanner";
 import { I } from "@/components/Icon";
@@ -95,6 +96,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("প্রেসক্রিপশন বুঝুন", "Your prescription")} right={<ListenButton />} />
+      <Guide id="prescription" />
 
       <RxScanner onAdd={onAdd} />
 
