@@ -672,14 +672,16 @@ html[data-theme="light"] .hx-hero { box-shadow: 0 14px 30px rgba(181,23,45,.25);
   --sc-wall: #cfe0d8; --sc-wall-line: #8fb0a3; --sc-roof: #3f9c7c; --sc-win: #e2bd6a; --sc-win2: #8fbfae;
   --sc-cloud: rgba(255,255,255,.10); --sc-sun: #e9be5c; --sc-glow: rgba(233,190,92,.16); --sc-bird: #6f8a80;
   --sc-acc: #22b886; --sc-red: #e5646f; --sc-blue: #6fb3e0; --sc-pink: #e79bb8; --sc-amber: #e2ac52; --sc-orange: #ee8a4a;
-  --sc-dark: #2a3935; --sc-lcd: #a9c99a; --sc-key: #5d6d68; --sc-skin: #d9a77f; }
+  --sc-dark: #2a3935; --sc-lcd: #a9c99a; --sc-key: #5d6d68; --sc-skin: #d9a77f;
+  --sc-hair: #3a2a22; --sc-hairw: #d9dedc; --sc-pants: #4b6478; --sc-purple: #a58ad8; --sc-coat: #dbe9e3; }
 html[data-theme="light"] .scene {
   --sc-hill1: #d3ecdf; --sc-hill2: #c2e4d2; --sc-ground: #dff1e7; --sc-road: #cde3d7; --sc-roadline: #ffffff;
   --sc-tree: #84d1b2; --sc-tree2: #5fbc99; --sc-trunk: #a28f77; --sc-shadow: rgba(30,90,65,.12);
   --sc-wall: #ffffff; --sc-wall-line: #c3dccf; --sc-roof: #9ad8bf; --sc-win: #f7d58c; --sc-win2: #c4e6d8;
   --sc-cloud: #ffffff; --sc-sun: #ffd16a; --sc-glow: rgba(255,209,106,.35); --sc-bird: #7c958c;
   --sc-acc: #15a874; --sc-red: #ef6b6b; --sc-blue: #8cc8f0; --sc-pink: #f5a6c3; --sc-amber: #f3be62; --sc-orange: #f6914f;
-  --sc-dark: #34443f; --sc-lcd: #bfe0ae; --sc-key: #7d8c87; --sc-skin: #f0c39c; }
+  --sc-dark: #34443f; --sc-lcd: #bfe0ae; --sc-key: #7d8c87; --sc-skin: #f0c39c;
+  --sc-hair: #4a372c; --sc-hairw: #d3d8d6; --sc-pants: #5d7690; --sc-purple: #b9a3f0; --sc-coat: #ffffff; }
 .sc-hill1 { fill: var(--sc-hill1); } .sc-hill2 { fill: var(--sc-hill2); } .sc-ground { fill: var(--sc-ground); }
 .sc-road { fill: var(--sc-road); } .sc-roadline { fill: none; stroke: var(--sc-roadline); }
 .sc-tree { fill: var(--sc-tree); } .sc-tree2 { fill: var(--sc-tree2); }
@@ -693,3 +695,5 @@ html[data-theme="light"] .scene {
 .sc-dark { fill: var(--sc-dark); } .sc-white { fill: #fff; } .sc-white-s { fill: none; stroke: #fff; }
 .sc-lcd { fill: var(--sc-lcd); } .sc-key { fill: var(--sc-key); } .sc-skin { fill: var(--sc-skin); }
 .sc-blue-s { fill: none; stroke: var(--sc-blue); }
+.sc-hair { fill: var(--sc-hair); } .sc-hairw { fill: var(--sc-hairw); } .sc-pants { fill: var(--sc-pants); } .sc-purple { fill: var(--sc-purple); }
+.sc-coat { fill: var(--sc-coat); stroke: var(--sc-wall-line); }
