@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   description: "সঠিক হাসপাতাল, সঠিক ওষুধ, সহজ বাংলায়। Round 1 static frontend mockup with demo data.",
 };
 
-export const viewport: Viewport = { themeColor: "#08110F", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#E8F5EE", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" suppressHydrationWarning>
+    <html lang="bn" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOVE_SAVED_DATA }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
