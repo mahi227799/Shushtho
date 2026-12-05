@@ -15,6 +15,7 @@ import {
   periodDaySet, togglePeriodDay, type Analysis, type Check, type DayLog, type Flow, type PeriodData, type PeriodPrefs, type Remind, type Stage,
 } from "@/lib/period";
 import { Scene } from "@/components/Scene";
+import { Guide } from "@/components/Guide";
 
 export default function PeriodPage() {
   return (
@@ -35,6 +36,7 @@ function Body() {
     <>
       <TopBack title={t("মাসিক ট্র্যাকার", "Period tracker")} back="/care/?c=gynae" />
       <Scene kind="period" />
+      <Guide id="period" />
       {data ? <Tracker data={data} setData={setStored} prefs={prefs} setPrefs={setPrefs} remind={remind} setRemind={setRemind} /> : <div style={{ height: 480 }} />}
     </>
   );

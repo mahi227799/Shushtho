@@ -13,6 +13,7 @@ import { CLAIM_DOCS, GLOSSARY, NET_HOSPS, PLANS, PLAN_KINDS, estimate, type Plan
 import { daysSince, isoDay, useStored } from "@/lib/store";
 import { readAccount } from "@/lib/account";
 import { Scene } from "@/components/Scene";
+import { Guide } from "@/components/Guide";
 
 type Tab = "plans" | "mine" | "claims";
 type Status = "submitted" | "review" | "approved" | "paid";
@@ -52,6 +53,7 @@ function Body() {
     <>
       <TopBack title={t("ইন্স্যুরেন্স হাব", "Insurance Hub")} back="/services/" />
       <Scene kind="insurance" />
+      <Guide id="insurance" />
       <DemoNote what={["ডেমো ডেটা: বিমা কোম্পানি, প্ল্যান ও দাম বানানো। আসল তথ্য আসবে নিবন্ধিত বিমা কোম্পানি থেকে।", "Demo data: insurers, plans and prices are made up. Real details will come from registered insurers."]} />
       <Tabs items={[{ id: "plans", l: ["প্ল্যান", "Plans"], icon: "shieldok" }, { id: "mine", l: ["আমার পলিসি", "My policy"], icon: "wallet" }, { id: "claims", l: ["ক্লেইম", "Claims"], icon: "file" }]} value={tab} onChange={setTab} />
       {tab === "plans" && <PlansTab onUse={(p) => { setPolicy({ planId: p.id, insurer: "", plan: "", no: "", member: readAccount()?.name ?? "", valid: isoDay(365), cover: p.cover, used: 0, people: 1, claims: [] }); setTab("mine"); }} />}

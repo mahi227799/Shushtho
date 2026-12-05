@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Disclaimer, Phone, TopBack } from "@/components/Phone";
+import { Guide } from "@/components/Guide";
 import { I } from "@/components/Icon";
 import { DemoNote, Pills, Section, Tabs, useT } from "@/components/Dir";
 import { COST_STAYS, COST_TESTS, FACILITIES, type Facility } from "@/lib/demo2";
@@ -66,6 +67,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("খরচ তুলনা", "Compare costs")} back="/services/" />
+      <Guide id="cost" />
       <DemoNote what={["ডেমো দাম: আনুমানিক, শুধু বোঝানোর জন্য। আসল দাম আসবে হাসপাতালের মূল্য তালিকা থেকে।", "Demo prices: rough, for illustration only. Real prices will come from hospital price lists."]} />
       <Tabs items={[{ id: "test", l: ["টেস্ট", "Tests"], icon: "flask" }, { id: "stay", l: ["ভর্তি ও অপারেশন", "Admission & surgery"], icon: "bed" }]} value={tab} onChange={setTab} />
 

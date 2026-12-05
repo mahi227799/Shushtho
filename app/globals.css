@@ -693,3 +693,35 @@ html[data-theme="light"] .scene {
 .sc-blue-s { fill: none; stroke: var(--sc-blue); }
 .sc-hair { fill: var(--sc-hair); } .sc-hairw { fill: var(--sc-hairw); } .sc-pants { fill: var(--sc-pants); } .sc-purple { fill: var(--sc-purple); }
 .sc-coat { fill: var(--sc-coat); stroke: var(--sc-wall-line); }
+
+/* ---------- Easy guide: What is it · Why it helps · How to use ---------- */
+.guide { margin: 0 14px 14px; padding: 14px; border-radius: 22px; background: var(--s1); border: 1px solid var(--ok-line); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.guide-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.guide-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--g); background: var(--gd); border-radius: 999px; padding: 4px 10px; }
+.guide-x { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--m); background: var(--s2); border: 1px solid var(--line); }
+.guide-lbl { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .2px; text-transform: uppercase; color: var(--m); margin-bottom: 4px; }
+.guide-ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; color: var(--tc); background: var(--tb); border: 1px solid var(--tl); }
+.guide-ic.big { width: 48px; height: 48px; border-radius: 15px; }
+.guide-what { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 16px; background: var(--ok-bg); border: 1px solid var(--ok-line); }
+.guide-what-t { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.guide-why { margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.guide-why .guide-lbl { color: var(--note-t); }
+.guide-why ul { list-style: none; display: grid; gap: 6px; }
+.guide-why li { display: flex; gap: 8px; align-items: flex-start; font-size: 14.5px; line-height: 1.4; }
+.guide-why li .lic { color: var(--g); margin-top: 3px; flex: none; }
+.guide-how { margin-top: 12px; }
+.guide-how .guide-lbl { padding: 0 2px; }
+.guide-how ol { list-style: none; display: grid; gap: 8px; margin-top: 6px; }
+.guide-how li { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px 10px; border-radius: 16px; background: var(--s2); border: 1px solid var(--line); }
+.guide-num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 800; font-size: 15px; color: #03251b; background: linear-gradient(135deg, #2be3a8, #0fa97a); }
+html[data-theme="light"] .guide-num { color: #fff; background: linear-gradient(135deg, #0b9466, #067f57); }
+.guide-step { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.guide-ok { margin-top: 12px; }
+.guide-bar { display: flex; align-items: center; gap: 12px; width: calc(100% - 28px); margin: 0 14px 12px; min-height: 58px; padding: 10px 12px; border-radius: 18px; text-align: left; background: var(--s1); border: 1px dashed var(--ok-line); }
+.guide-bar-t { flex: 1; display: grid; gap: 1px; font-size: 14px; }
+html[data-theme="light"] .guide { box-shadow: 0 6px 20px rgba(20,70,50,.08); }
+.guide-wide .guide, .guide-wide .guide-bar { margin: 0 0 18px; max-width: 760px; }
+.guide-wide .guide-bar { width: 100%; }
+/* Bigger, easier taps for choice chips and pills */
+button.pill { min-height: 38px; padding: 7px 14px; }
+button.chip { min-height: 36px; padding: 6px 12px; font-size: 13px; }

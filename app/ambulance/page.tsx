@@ -9,6 +9,7 @@ import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, Pills, Sheet, useT, type L } from "@/components/Dir";
 import { AMBS, AMB_TYPES, type Amb, type AmbType } from "@/lib/demo";
 import { Scene } from "@/components/Scene";
+import { Guide } from "@/components/Guide";
 
 const TONE: Record<AmbType, string> = { ac: "blue", nonac: "slate", icu: "red", freezer: "purple" };
 const DEST: { l: L; km: number }[] = [
@@ -37,6 +38,7 @@ function Body() {
     <>
       <TopBack title={t("অ্যাম্বুলেন্স", "Ambulance")} back="/services/" />
       <Scene kind="ambulance" />
+      <Guide id="ambulance" />
       <DemoNote />
 
       <div className="row" style={{ padding: "0 18px 10px", fontSize: 13.5 }}>

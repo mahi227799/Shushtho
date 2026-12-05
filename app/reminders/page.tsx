@@ -7,6 +7,7 @@ import { useLang } from "@/lib/i18n";
 import { useAlarms, useFmtTime } from "@/lib/alarms";
 import { I, SlotIcon } from "@/components/Icon";
 import { Scene } from "@/components/Scene";
+import { Guide } from "@/components/Guide";
 
 const FOOD = [
   { bn: "খাবারের আগে", en: "Before food" },
@@ -42,6 +43,7 @@ function Body() {
     <>
       <TopBack title={t("ওষুধের অ্যালার্ম", "Medicine alarms")} />
       <Scene kind="alarms" />
+      <Guide id="reminders" />
 
       {/* Next dose hero */}
       <div style={{ margin: "0 14px 12px" }}>

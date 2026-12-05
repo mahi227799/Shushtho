@@ -5,6 +5,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Disclaimer, Phone, TopBack, useToast } from "@/components/Phone";
+import { Guide } from "@/components/Guide";
 import { I } from "@/components/Icon";
 import { CameraCapture } from "@/components/CameraCapture";
 import { Pills, SearchBox, Sheet, useT, type L } from "@/components/Dir";
@@ -118,6 +119,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("হেলথ ভল্ট", "Health vault")} back="/services/" />
+      <Guide id="vault" />
       <SearchBox value={q} onChange={setQ} placeholder={t("ডকুমেন্ট খুঁজুন", "Search documents")} />
       <div className="card" style={{ background: "linear-gradient(135deg, rgba(185,200,195,.1), rgba(var(--fade-rgb),.9))" }}>
         <div className="row" style={{ alignItems: "flex-start" }}>

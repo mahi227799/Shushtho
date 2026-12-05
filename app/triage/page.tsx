@@ -6,6 +6,7 @@ import { Disclaimer, LangSwitch, Phone } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
+import { Guide } from "@/components/Guide";
 
 /* Demo only: a hard-coded lookup so the screen reacts to taps.
    The real red-flag rules engine is built after Dec 11, 12:00 PM. */
@@ -100,6 +101,8 @@ export default function Triage() {
           <div style={{ fontSize: 22, fontWeight: 700 }}>{t("কি হয়েছে বলুন", "Tell us what happened")}</div>
           <div className="muted" style={{ fontSize: 14 }}>{t("বাংলায় বলুন, টাইপ করতে হবে না", "Just speak, no typing needed")}</div>
         </div>
+        <div style={{ height: 10 }} />
+        <Guide id="triage" />
 
         <div className={"mic-wrap" + (live ? " live" : "")}>
           <div className="ring r1" style={{ width: 150, height: 150 }} />

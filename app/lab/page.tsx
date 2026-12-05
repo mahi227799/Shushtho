@@ -8,6 +8,7 @@ import { I } from "@/components/Icon";
 import { DemoCall, DemoNote, Empty, KV, PayChips, PayPicker, Pills, Sheet, Stars, useT, type Pay } from "@/components/Dir";
 import { AREAS, LABS, TESTS, type Lab } from "@/lib/demo";
 import { Scene } from "@/components/Scene";
+import { Guide } from "@/components/Guide";
 
 export default function LabPage() {
   return (
@@ -32,6 +33,7 @@ function Body() {
     <>
       <TopBack title={t("বাসায় টেস্ট", "Home lab test")} back="/services/" />
       <Scene kind="lab" />
+      <Guide id="lab" />
       <DemoNote />
       <div className="card tinted tone-blue" style={{ background: "linear-gradient(135deg, rgba(90,184,255,.14), rgba(var(--fade-rgb),.9))", borderColor: "rgba(90,184,255,.3)" }}>
         <div className="row">

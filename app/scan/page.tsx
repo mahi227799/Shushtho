@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Disclaimer, ListenButton, Phone, TopBack, useToast } from "@/components/Phone";
 import { Pill3D } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
+import { Guide } from "@/components/Guide";
 import { useAlarms } from "@/lib/alarms";
 import { I } from "@/components/Icon";
 
@@ -122,6 +123,7 @@ function Body() {
   return (
     <>
       <TopBack title={t("ওষুধ স্ক্যান", "Scan medicine")} right={phase === "result" ? <ListenButton /> : undefined} />
+      {phase === "idle" && <Guide id="scan" />}
       <div className="muted small" style={{ padding: "0 18px 10px" }}>
         {t("পাতা বা বাক্সটা ফ্রেমের মধ্যে ধরুন। নাম, মাত্রা আর ঠিক আছে কি না দেখাবো।", "Hold the strip or box inside the frame. We show the name, strength and whether it looks OK.")}
       </div>
