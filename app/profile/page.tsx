@@ -4,7 +4,7 @@
    (settings, privacy, help and helplines, bug and issue reports, sign in or sign out). Stored only in this browser. */
 
 import Link from "next/link";
-import { Phone, ThemeSwitch, TopBack, useToast } from "@/components/Phone";
+import { LangSwitch, Phone, ThemeSwitch, TopBack, useToast } from "@/components/Phone";
 import { I } from "@/components/Icon";
 import { AiTag } from "@/components/AiTag";
 import { useLang } from "@/lib/i18n";
@@ -73,6 +73,11 @@ function Body() {
           <span className={"ic tone-" + (theme === "light" ? "amber" : "blue")}><I n={theme === "light" ? "sun" : "moon"} size={18} /></span>
           <span style={{ flex: 1, minWidth: 0 }}>{t("থিম", "Theme")}<small>{t("ডার্ক বা হালকা সবুজ", "Dark or light green")}</small></span>
           <ThemeSwitch />
+        </div>
+        <div className="set-row" style={{ borderTop: "1px solid var(--line)" }}>
+          <span className="ic tone-teal"><I n="globe" size={18} /></span>
+          <span style={{ flex: 1, minWidth: 0 }}>{t("ভাষা", "Language")}<small>{t("বাংলা বা ইংরেজি", "Bangla or English")}</small></span>
+          <LangSwitch compact />
         </div>
       </div>
 
