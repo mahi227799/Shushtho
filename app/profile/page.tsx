@@ -74,6 +74,7 @@ function Body() {
           <span style={{ flex: 1, minWidth: 0 }}>{t("থিম", "Theme")}<small>{t("ডার্ক বা হালকা সবুজ", "Dark or light green")}</small></span>
           <ThemeSwitch />
         </div>
+        {/* Language switch lives here (moved from the Home header) */}
         <div className="set-row" style={{ borderTop: "1px solid var(--line)" }}>
           <span className="ic tone-teal"><I n="globe" size={18} /></span>
           <span style={{ flex: 1, minWidth: 0 }}>{t("ভাষা", "Language")}<small>{t("বাংলা বা ইংরেজি", "Bangla or English")}</small></span>
