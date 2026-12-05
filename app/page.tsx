@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LangSwitch, Phone, useToast } from "@/components/Phone";
+import { Phone, useToast } from "@/components/Phone";
 import { MicIcon } from "@/components/MicIcon";
 import { Tilt } from "@/components/Fx";
 import { useLang } from "@/lib/i18n";
@@ -63,7 +63,6 @@ function HomeBody() {
           </div>
         </button>
         <div className="row" style={{ gap: 8 }}>
-          <LangSwitch compact />
           <Link href="/reminders/" className="round-btn" aria-label={t("রিমাইন্ডার", "Reminders")}><I n="bell" size={19} /></Link>
           {/* Sustho logo mark; the small AI badge labels it as AI-generated (Rulebook 7.2) */}
           <span className="top-logo" title={t("সুস্থ লোগো · লোগোটি AI দিয়ে তৈরি", "Sustho logo · made with an AI image tool")}>
