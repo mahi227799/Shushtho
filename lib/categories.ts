@@ -72,7 +72,7 @@ export const CATEGORIES: Category[] = [
     links: [{ href: "/vaccine/", l: ["টিকার সময়সূচি", "Vaccine schedule"], icon: "syringe", tone: "blue" }, { href: "/pregnancy/?t=child", l: ["শিশুর সমস্যা ও যত্ন", "Child problems and care"], icon: "baby", tone: "pink" }, { href: "/pregnancy/?t=special", l: ["বিশেষ শিশু", "Special child"], icon: "handheart", tone: "purple" }],
   },
   {
-    id: "burn", l: ["পোড়া (বার্ন)", "Burns"], icon: "flame", tone: "amber", sub: ["আগুন, গরম পানি, বিদ্যুৎ, কেমিক্যাল", "Fire, hot water, electric, chemical"],
+    id: "burn", l: ["পোড়া (বার্ন)", "Burns"], icon: "flame", tone: "orange", sub: ["আগুন, গরম পানি, বিদ্যুৎ, কেমিক্যাল", "Fire, hot water, electric, chemical"],
     keys: ["burn", "পোড়া", "পুড়ে", "আগুন", "fire", "গরম পানি", "scald", "ফোসকা", "blister", "acid", "এসিড", "কেমিক্যাল", "chemical"],
     red: {
       title: ["বড় পোড়ায় এখনই বার্ন ইউনিট বা হাসপাতালে যান", "Big burn: go to a burn unit or hospital now"],
